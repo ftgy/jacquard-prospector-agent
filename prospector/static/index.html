@@ -515,6 +515,9 @@
   .crow-phone { text-align: right; font-family: var(--mono); font-size: 13px; white-space: nowrap; }
   .crow-phone a { font-weight: 600; text-decoration: none; }
   .crow-phone .none { color: var(--muted); font-size: 12px; }
+  .crow-phone .crow-web { display: block; max-width: 200px; margin: 2px 0 0 auto; overflow: hidden;
+    text-overflow: ellipsis; font-size: 11.5px; font-weight: 400; color: var(--ink-2); }
+  .crow-phone .crow-web:hover { color: var(--ink); text-decoration: underline; }
   .ctags { display: flex; gap: 5px; justify-content: flex-end; flex-wrap: wrap; margin-top: 3px; }
   .ctag { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
   .ctag.ok { color: var(--tier-a); } .ctag.warn { color: var(--tier-c); } .ctag.stop { color: var(--tier-d); }
@@ -899,6 +902,17 @@ function phoneCell(c){
     a.href = "tel:" + c.phone.replace(/[^\d+]/g, "");
     a.onclick = e => e.stopPropagation();
     cell.appendChild(a);
+  }
+  if (c.domain){
+    // Their website, to check the signal before dialling. Always https://,
+    // so a stored value can never become a script link.
+    const host = c.domain.replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+    const web = el("a", "crow-web", esc(host) + " ↗");
+    web.href = "https://" + host;
+    web.target = "_blank"; web.rel = "noopener";
+    web.title = "Abrir su web en una pestaña nueva";
+    web.onclick = e => e.stopPropagation();
+    cell.appendChild(web);
   }
   const tags = el("div", "ctags");
   if (c.phone && isMobilePhone(c.phone)) tags.appendChild(el("span", "ctag stop", "móvil · no llamar"));
