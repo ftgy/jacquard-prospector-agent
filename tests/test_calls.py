@@ -175,17 +175,17 @@ def test_auto_queue_does_not_start_while_archived(monkeypatch):
 
 
 @pytest.mark.parametrize("one_line,summary,flags,expected", [
-    (None, "* **Plantilla:** Entre **25 y 30 empleados** directos.", None, "25–30 people"),
-    (None, "* **Staff Size:** Approximately 1 to 10 employees.", None, "1–10 people"),
-    (None, "* **Plantilla:** Entre 1.000 y 1.200 trabajadores.", None, "1,000–1,200 people"),
-    ("Agencia de 27 empleados.", None, None, "27 people"),
-    (None, "* **Grupo matriz:** Euroports (más de 800 empleados).", None, "800 in group"),
-    (None, "El grupo tiene 700 empleados.\n* **Plantilla:** 40 empleados directos.", None, "40 people"),
+    (None, "* **Plantilla:** Entre **25 y 30 empleados** directos.", None, "25–30 personas"),
+    (None, "* **Staff Size:** Approximately 1 to 10 employees.", None, "1–10 personas"),
+    (None, "* **Plantilla:** Entre 1.000 y 1.200 trabajadores.", None, "1.000–1.200 personas"),
+    ("Agencia de 27 empleados.", None, None, "27 personas"),
+    (None, "* **Grupo matriz:** Euroports (más de 800 empleados).", None, "800 en el grupo"),
+    (None, "El grupo tiene 700 empleados.\n* **Plantilla:** 40 empleados directos.", None, "40 personas"),
     # "Group" elsewhere in the sentence doesn't make a direct headcount a group total.
-    (None, None, json.dumps(["Plantilla directa de solo 4-6 trabajadores, por debajo del rango de 10 personas, aunque el grupo operativo es mayor"]), "4–6 people"),
-    (None, "* **Empleados:** Entre 700 y 800 trabajadores a nivel consolidado de grupo.", None, "700–800 in group"),
+    (None, None, json.dumps(["Plantilla directa de solo 4-6 trabajadores, por debajo del rango de 10 personas, aunque el grupo operativo es mayor"]), "4–6 personas"),
+    (None, "* **Empleados:** Entre 700 y 800 trabajadores a nivel consolidado de grupo.", None, "700–800 en el grupo"),
     # Encoded dashes in the stored JSON must not fuse "2–9" into 20139.
-    (None, None, json.dumps(["Size is 2–9 employees."]), "2–9 people"),
+    (None, None, json.dumps(["Size is 2–9 employees."]), "2–9 personas"),
     # Our own target band, quoted in a red flag, isn't the company's size.
     (None, None, json.dumps(["Por debajo del rango típico de 10-500 empleados del ICP"]), None),
     # A year isn't a headcount, and "groups of 8 people" isn't staff.
@@ -201,10 +201,10 @@ def test_call_list_includes_size(client, guides):
     cat, run = _niche()
     db.insert_prospect(make_record("Alpha", one_line="Agencia de 27 empleados."), run_id=run)
     row = client.get(f"/api/calls/niches/{cat['id']}").json()["companies"][0]
-    assert row["size"] == "27 people"
+    assert row["size"] == "27 personas"
 
 
 def test_research_list_and_detail_include_size(client):
     pid = db.insert_prospect(make_record("Alpha", one_line="Agencia de 27 empleados."))
-    assert client.get("/api/prospects").json()[0]["size"] == "27 people"
-    assert client.get(f"/api/prospects/{pid}").json()["size"] == "27 people"
+    assert client.get("/api/prospects").json()[0]["size"] == "27 personas"
+    assert client.get(f"/api/prospects/{pid}").json()["size"] == "27 personas"

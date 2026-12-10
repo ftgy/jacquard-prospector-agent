@@ -44,8 +44,8 @@ EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$")
 def require_email_outreach() -> None:
     """Refuse a route that drafts or sends email while that feature is archived."""
     if not email_outreach_enabled():
-        raise HTTPException(410, "Email outreach is archived. "
-                                 "Set EMAIL_OUTREACH_ENABLED=1 to restore it.")
+        raise HTTPException(410, "El contacto por correo está archivado. "
+                                 "Pon EMAIL_OUTREACH_ENABLED=1 para recuperarlo.")
 
 
 EMAIL_ROUTE = [Depends(require_email_outreach)]
@@ -167,21 +167,21 @@ def api_prospect(prospect_id: int):
     from .service import next_draft_language
     rec = db.get_prospect(prospect_id)
     if not rec:
-        raise HTTPException(404, "prospect not found")
+        raise HTTPException(404, "empresa no encontrada")
     return {**rec, "next_language": next_draft_language(rec)}
 
 
 @app.delete("/api/prospects/{prospect_id}")
 def api_delete_prospect(prospect_id: int):
     if not db.delete_prospect(prospect_id):
-        raise HTTPException(404, "prospect not found")
+        raise HTTPException(404, "empresa no encontrada")
     return {"deleted": prospect_id}
 
 
 @app.put("/api/prospects/{prospect_id}/notes")
 def api_set_notes(prospect_id: int, req: NotesRequest):
     if not db.set_prospect_notes(prospect_id, req.notes):
-        raise HTTPException(404, "prospect not found")
+        raise HTTPException(404, "empresa no encontrada")
     return {"id": prospect_id, "notes": req.notes.strip() or None}
 
 
@@ -191,7 +191,7 @@ def api_set_approval(prospect_id: int, req: ApprovalRequest):
     (the drawer's status selector), or go back to the review's verdict.
     Returns the prospect's resulting Pipeline status."""
     if not db.set_draft_approved(prospect_id, req.approved):
-        raise HTTPException(404, "prospect not found")
+        raise HTTPException(404, "empresa no encontrada")
     return {"id": prospect_id, "approved": req.approved,
             "status": db.get_prospect(prospect_id)["draft_status"]}
 
@@ -201,7 +201,7 @@ def api_set_language(prospect_id: int, req: LanguageRequest):
     """Pick the language the prospect's next draft is written in (the drawer's
     EN/ES switch). The current draft is left as it is until it's redrafted."""
     if not db.set_draft_language(prospect_id, req.language):
-        raise HTTPException(404, "prospect not found")
+        raise HTTPException(404, "empresa no encontrada")
     return {"id": prospect_id, "language": req.language}
 
 
@@ -210,7 +210,7 @@ def api_set_queued(prospect_id: int, req: QueueRequest):
     """Mark (or unmark) a prospect "to contact" — the auto-draft job
     (scripts/draft_queued.py) writes and reviews emails for marked prospects."""
     if not db.set_queued(prospect_id, req.queued):
-        raise HTTPException(404, "prospect not found")
+        raise HTTPException(404, "empresa no encontrada")
     return {"id": prospect_id, "queued": req.queued}
 
 
@@ -226,7 +226,7 @@ def api_draft_email(prospect_id: int, req: EmailRequest | None = None):
     try:
         return draft_email_for(prospect_id, language)
     except LookupError:
-        raise HTTPException(404, "prospect not found")
+        raise HTTPException(404, "empresa no encontrada")
     except ValueError as e:
         raise HTTPException(400, str(e))
     except SystemExit as e:  # make_client() with no API key
@@ -244,7 +244,7 @@ def api_draft_followup(prospect_id: int):
     try:
         return draft_followup_for(prospect_id)
     except LookupError:
-        raise HTTPException(404, "prospect not found")
+        raise HTTPException(404, "empresa no encontrada")
     except ValueError as e:
         raise HTTPException(400, str(e))
     except SystemExit as e:  # make_client() with no API key
@@ -260,7 +260,7 @@ def api_discard_followup(prospect_id: int):
     try:
         discard_followup_for(prospect_id)
     except LookupError:
-        raise HTTPException(404, "prospect not found")
+        raise HTTPException(404, "empresa no encontrada")
     except ValueError as e:
         raise HTTPException(400, str(e))
     return {"id": prospect_id, "followup": False}
@@ -274,7 +274,7 @@ def api_save_email(prospect_id: int, req: EmailEditRequest):
     try:
         return save_email_edits(prospect_id, req.subject, req.body)
     except LookupError:
-        raise HTTPException(404, "prospect not found")
+        raise HTTPException(404, "empresa no encontrada")
     except ValueError as e:
         raise HTTPException(400, str(e))
 
@@ -291,7 +291,7 @@ def api_redraft_subject(prospect_id: int, req: SendRequest | None = None):
     try:
         return redraft_subject_for(prospect_id, req.body, req.subject)
     except LookupError:
-        raise HTTPException(404, "prospect not found")
+        raise HTTPException(404, "empresa no encontrada")
     except ValueError as e:
         raise HTTPException(400, str(e))
     except SystemExit as e:  # make_client() with no API key
@@ -313,7 +313,7 @@ def api_redraft_body(prospect_id: int, req: SendRequest | None = None):
     try:
         return redraft_body_for(prospect_id, req.subject, req.body)
     except LookupError:
-        raise HTTPException(404, "prospect not found")
+        raise HTTPException(404, "empresa no encontrada")
     except ValueError as e:
         raise HTTPException(400, str(e))
     except SystemExit as e:  # make_client() with no API key
@@ -334,7 +334,7 @@ def api_find_contact(prospect_id: int):
     try:
         return {"id": prospect_id, "contact": find_contact_for(prospect_id)}
     except LookupError:
-        raise HTTPException(404, "prospect not found")
+        raise HTTPException(404, "empresa no encontrada")
     except SystemExit as e:  # make_client() with no API key
         raise HTTPException(400, str(e))
     except Exception as e:
@@ -348,11 +348,11 @@ def api_edit_contact(prospect_id: int, req: ContactEditRequest):
     Returns {id, contact}, shaped like the search's answer."""
     email = req.email.strip()
     if email and not EMAIL_RE.match(email):
-        raise HTTPException(400, f"“{email}” doesn't look like an email address")
+        raise HTTPException(400, f"«{email}» no parece una dirección de correo")
     try:
         contact = db.edit_prospect_contact(prospect_id, email, req.phone, req.website)
     except LookupError:
-        raise HTTPException(404, "prospect not found")
+        raise HTTPException(404, "empresa no encontrada")
     return {"id": prospect_id, "contact": contact}
 
 
@@ -370,7 +370,7 @@ def api_send_outreach(prospect_id: int, req: SendRequest | None = None):
     try:
         return send_outreach(prospect_id, subject=req.subject, body=req.body)
     except LookupError:
-        raise HTTPException(404, "prospect not found")
+        raise HTTPException(404, "empresa no encontrada")
     except ValueError as e:
         raise HTTPException(400, str(e))
     except GmailNotConfigured as e:
@@ -392,7 +392,7 @@ def api_schedule_outreach(prospect_id: int, req: ScheduleRequest | None = None):
     try:
         return schedule_outreach(prospect_id, (req or ScheduleRequest()).send_at)
     except LookupError:
-        raise HTTPException(404, "prospect not found")
+        raise HTTPException(404, "empresa no encontrada")
     except ValueError as e:
         raise HTTPException(400, str(e))
     except SchedulerUnavailable as e:
@@ -411,7 +411,7 @@ def api_unschedule_outreach(prospect_id: int):
     try:
         return unschedule_outreach(prospect_id)
     except LookupError:
-        raise HTTPException(404, "prospect not found")
+        raise HTTPException(404, "empresa no encontrada")
     except ValueError as e:
         raise HTTPException(400, str(e))
     except SchedulerUnavailable as e:
@@ -553,7 +553,7 @@ def api_call_niche(category_id: int):
     """One niche's companies, phone numbers and call guide."""
     detail = calls.niche_detail(category_id)
     if detail is None:
-        raise HTTPException(404, "category not found")
+        raise HTTPException(404, "nicho no encontrado")
     return detail
 
 
@@ -590,7 +590,7 @@ def api_rename_category(category_id: int, req: CategoryRequest):
     except ValueError as e:
         raise HTTPException(400, str(e))
     if cat is None:
-        raise HTTPException(404, "category not found")
+        raise HTTPException(404, "nicho no encontrado")
     calls.move_guide(old["slug"], cat["slug"])
     return cat
 
@@ -599,7 +599,7 @@ def api_rename_category(category_id: int, req: CategoryRequest):
 def api_delete_category(category_id: int):
     """Delete a category with every search and prospect filed under it."""
     if not db.delete_category(category_id):
-        raise HTTPException(404, "category not found")
+        raise HTTPException(404, "nicho no encontrado")
     return {"deleted": category_id}
 
 
@@ -618,7 +618,7 @@ def api_set_run_category(run_id: int, req: RunCategoryRequest):
     else:
         category_id = req.category_id
         if category_id is not None and db.get_category(category_id) is None:
-            raise HTTPException(404, "category not found")
+            raise HTTPException(404, "nicho no encontrado")
     if not db.set_run_category(run_id, category_id):
         raise HTTPException(404, "run not found")
     return {"id": run_id, "category_id": category_id}

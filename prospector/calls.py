@@ -18,7 +18,7 @@ GUIDES = Path(__file__).parent / "guides"
 # Companies researched by name belong to no niche. They get their own list, under
 # an id no category can have (category ids start at 1).
 UNFILED_ID = 0
-UNFILED_NAME = "Companies researched by name"
+UNFILED_NAME = "Empresas investigadas por nombre"
 
 
 def _guide_path(slug: str) -> Path:
@@ -47,7 +47,11 @@ def niches() -> list[dict]:
     the list of companies with no niche, then the most numbers to dial."""
     rows = db.call_niches()
     for n in rows:
-        n["has_guide"] = _guide_path(n["slug"]).exists()
+        guide = load_guide(n["slug"])
+        n["has_guide"] = guide is not None
+        # The guide's title is the niche's Spanish name; the category name stays
+        # as research named it, since new runs match categories by that name.
+        n["title"] = guide.get("title") if guide else None
     unfiled = db.call_list(None)
     if unfiled:
         rows.append({"id": UNFILED_ID, "name": UNFILED_NAME, "slug": "", "has_guide": False,

@@ -1,4 +1,5 @@
-<title>Prospector — qualification console</title>
+<html lang="es">
+<title>Prospector — consola de cualificación</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5fd6'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23fff'/%3E%3C/svg%3E">
@@ -573,88 +574,88 @@
 <div class="wrap">
   <div class="tabbar">
     <nav class="tabs" id="tabs">
-      <button data-tab="niches">Niches</button>
-      <button data-tab="research">Research</button>
-      <button data-tab="outreach">Outreach</button>
+      <button data-tab="niches">Nichos</button>
+      <button data-tab="research">Investigación</button>
+      <button data-tab="outreach">Contacto</button>
     </nav>
     <button class="budget" id="budget" hidden></button>
-    <button class="icon-btn" id="themeBtn" title="Toggle theme">◐<span class="lbl"> Theme</span></button>
+    <button class="icon-btn" id="themeBtn" title="Cambiar tema">◐<span class="lbl"> Tema</span></button>
   </div>
 
   <!-- filters (research result views only; relocated into the active view on switch) -->
   <div class="filters" id="filters">
-    <span class="chip on" data-tier="">All</span>
+    <span class="chip on" data-tier="">Todas</span>
     <span class="chip" data-tier="A"><span class="swatch" style="background:var(--tier-a)"></span>A</span>
     <span class="chip" data-tier="B"><span class="swatch" style="background:var(--tier-b)"></span>B</span>
     <span class="chip" data-tier="C"><span class="swatch" style="background:var(--tier-c)"></span>C</span>
-    <span class="chip" data-tier="disqualified"><span class="swatch" style="background:var(--tier-d)"></span>DQ</span>
-    <div class="slider">min fit <input type="range" id="minScore" min="0" max="100" value="0" step="5"><b id="minScoreV" style="color:var(--ink-2);font-family:var(--mono)">0</b></div>
+    <span class="chip" data-tier="disqualified"><span class="swatch" style="background:var(--tier-d)"></span>Descartadas</span>
+    <div class="slider">encaje mín. <input type="range" id="minScore" min="0" max="100" value="0" step="5"><b id="minScoreV" style="color:var(--ink-2);font-family:var(--mono)">0</b></div>
     <span class="grow"></span>
-    <input type="text" id="search" placeholder="Search company…">
+    <input type="text" id="search" placeholder="Buscar empresa…">
   </div>
 
   <!-- Tab 1: Niches -->
   <section class="tabpane" id="pane-niches">
     <div class="panel">
-      <h2>Suggest niches for a city</h2>
+      <h2>Sugerir nichos para una ciudad</h2>
       <div class="run-row">
-        <input type="text" id="cityInput" placeholder="Enter a city or region — e.g. Valencia, Spain">
-        <input type="number" id="cityCount" value="8" min="1" max="20" title="How many niches">
-        <button class="icon-btn primary" id="nicheBtn">✦ Suggest niches</button>
+        <input type="text" id="cityInput" placeholder="Ciudad o región — p. ej. Valencia, España">
+        <input type="number" id="cityCount" value="8" min="1" max="20" title="Cuántos nichos">
+        <button class="icon-btn primary" id="nicheBtn">✦ Sugerir nichos</button>
       </div>
-      <div class="run-hint">A fast idea pass grounded in the city's economy and your ICP — no web search, no cost to the pipeline.</div>
+      <div class="run-hint">Una pasada rápida de ideas basada en la economía de la ciudad y tu cliente ideal (ICP), sin búsqueda web ni coste para el pipeline.</div>
       <div class="niche-results" id="nicheResults"></div>
     </div>
-    <p class="pane-hint">Pick a niche to load it into Research → “Research a niche”, then run discovery.</p>
+    <p class="pane-hint">Elige un nicho para cargarlo en Investigación → «Investigar un nicho» y lanza la búsqueda.</p>
   </section>
 
   <!-- Tab 2: Research — subtabs: a niche, specific companies, statistics -->
   <section class="tabpane" id="pane-research">
     <div class="subtabs" id="r-subtabs">
-      <button class="chip" data-view="niche">Research a niche <span class="tnum" id="cnt-niche"></span></button>
-      <button class="chip" data-view="companies">Research companies <span class="tnum" id="cnt-companies"></span></button>
-      <button class="chip" data-view="rstats">Statistics</button>
+      <button class="chip" data-view="niche">Investigar un nicho <span class="tnum" id="cnt-niche"></span></button>
+      <button class="chip" data-view="companies">Investigar empresas <span class="tnum" id="cnt-companies"></span></button>
+      <button class="chip" data-view="rstats">Estadísticas</button>
     </div>
 
     <div class="subpane" id="view-niche">
     <div class="panel">
-      <h2>Research a niche</h2>
+      <h2>Investigar un nicho</h2>
       <div class="run-row">
-        <input type="text" id="nicheQuery" placeholder="e.g. independent recruiting agencies in Barcelona">
-        <input type="number" id="nicheCount" value="8" min="1" max="50" title="How many companies to discover">
-        <button class="icon-btn primary" id="nicheRunBtn">▶ Discover &amp; qualify</button>
+        <input type="text" id="nicheQuery" placeholder="p. ej. agencias de selección independientes en Barcelona">
+        <input type="number" id="nicheCount" value="8" min="1" max="50" title="Cuántas empresas buscar">
+        <button class="icon-btn primary" id="nicheRunBtn">▶ Buscar y cualificar</button>
       </div>
-      <div class="run-hint">Finds real companies in the niche, then researches &amp; qualifies each against your ICP.</div>
+      <div class="run-hint">Encuentra empresas reales del nicho y luego investiga y cualifica cada una según tu cliente ideal (ICP).</div>
     </div>
     <div class="groups" id="niche-groups"></div>
     </div>
 
     <div class="subpane" id="view-companies">
     <div class="panel">
-      <h2>Research specific companies</h2>
+      <h2>Investigar empresas concretas</h2>
       <div class="run-row">
-        <input type="text" id="companyQuery" placeholder="Company names, comma-separated — e.g. Acme Inc, Globex, Initech">
-        <label class="toggle" title="Deeper pass: more web searches and a longer summary. Slower and costs more.">
-          <input type="checkbox" id="companyThorough"> Thorough
+        <input type="text" id="companyQuery" placeholder="Nombres de empresas, separados por comas — p. ej. Acme, Globex, Initech">
+        <label class="toggle" title="Pasada más a fondo: más búsquedas web y un resumen más largo. Más lenta y más cara.">
+          <input type="checkbox" id="companyThorough"> A fondo
         </label>
-        <button class="icon-btn primary" id="companyRunBtn">▶ Research &amp; qualify</button>
+        <button class="icon-btn primary" id="companyRunBtn">▶ Investigar y cualificar</button>
       </div>
-      <div class="run-hint">Researches &amp; qualifies exactly the companies you name. Re-running a company you already have replaces its old record. Thorough = deeper, slower, pricier.</div>
+      <div class="run-hint">Investiga y cualifica exactamente las empresas que indiques. Volver a lanzar una empresa que ya tienes sustituye su ficha anterior. A fondo = más profundo, más lento y más caro.</div>
     </div>
     <div class="groups" id="companies-groups"></div>
     </div>
 
     <div class="subpane" id="view-rstats">
-    <section class="stats" id="stats" aria-label="Pipeline summary">
-      <div class="stat"><div class="k">Prospects</div><div class="v" id="s-total">—</div></div>
-      <div class="stat tierA"><div class="k">Tier A</div><div class="v" id="s-a">—</div></div>
-      <div class="stat tierB"><div class="k">Tier B</div><div class="v" id="s-b">—</div></div>
-      <div class="stat tierC"><div class="k">Tier C</div><div class="v" id="s-c">—</div></div>
-      <div class="stat tierD"><div class="k">Disqualified</div><div class="v" id="s-d">—</div></div>
+    <section class="stats" id="stats" aria-label="Resumen del pipeline">
+      <div class="stat"><div class="k">Empresas</div><div class="v" id="s-total">—</div></div>
+      <div class="stat tierA"><div class="k">Nivel A</div><div class="v" id="s-a">—</div></div>
+      <div class="stat tierB"><div class="k">Nivel B</div><div class="v" id="s-b">—</div></div>
+      <div class="stat tierC"><div class="k">Nivel C</div><div class="v" id="s-c">—</div></div>
+      <div class="stat tierD"><div class="k">Descartadas</div><div class="v" id="s-d">—</div></div>
       <div class="stat dist">
-        <div class="k">Avg fit · mix</div>
+        <div class="k">Encaje medio · reparto</div>
         <div class="v" id="s-avg" style="font-size:20px">—<small>/100</small></div>
-        <div class="distbar" id="distbar" title="Tier distribution"></div>
+        <div class="distbar" id="distbar" title="Reparto por nivel"></div>
       </div>
     </section>
     </div>
@@ -663,23 +664,23 @@
   <!-- Tab 3: Outreach -->
   <section class="tabpane" id="pane-outreach">
     <div class="subtabs" id="o-subtabs">
-      <button class="chip" data-sub="calls">Calls</button>
-      <button class="chip" data-sub="sent">Sent · archived <span class="tnum" id="cnt-sent"></span></button>
-      <button class="chip" data-sub="stats">Statistics · archived</button>
+      <button class="chip" data-sub="calls">Llamadas</button>
+      <button class="chip" data-sub="sent">Enviados · archivado <span class="tnum" id="cnt-sent"></span></button>
+      <button class="chip" data-sub="stats">Estadísticas · archivado</button>
       <!-- Email drafting is archived: these views stay in the page, unreachable, so restoring it is a small change. -->
-      <button class="chip" data-sub="todo" style="display:none">To do <span class="tnum" id="cnt-queue"></span></button>
-      <button class="chip" data-sub="blocked" style="display:none">Blocked drafts <span class="tnum" id="cnt-blocked"></span></button>
+      <button class="chip" data-sub="todo" style="display:none">Pendientes <span class="tnum" id="cnt-queue"></span></button>
+      <button class="chip" data-sub="blocked" style="display:none">Borradores bloqueados <span class="tnum" id="cnt-blocked"></span></button>
     </div>
 
     <div class="subpane" id="o-sub-calls">
       <div class="calls-bar">
-        <label for="c-niche">Niche</label>
+        <label for="c-niche">Nicho</label>
         <select id="c-niche"></select>
         <span class="calls-count" id="c-count"></span>
       </div>
       <div class="calls-grid">
         <div class="panel calls-list">
-          <h2>Companies</h2>
+          <h2>Empresas</h2>
           <div id="c-companies"></div>
         </div>
         <aside class="panel guide" id="c-guide"></aside>
@@ -687,89 +688,89 @@
     </div>
 
     <div class="subpane" id="o-sub-stats">
-    <p class="archived-note">Email sending is archived. This is the history of what went out; nothing can be drafted or sent from here.</p>
+    <p class="archived-note">El envío de correos está archivado. Esto es el historial de lo que salió; desde aquí no se puede redactar ni enviar nada.</p>
     <div id="gmail-status"></div>
     <div class="ostats">
-      <div class="ostat accent"><div class="k">Sent today</div><div class="v" id="o-today">—</div></div>
-      <div class="ostat"><div class="k">This week</div><div class="v" id="o-week">—</div></div>
-      <div class="ostat"><div class="k">Total sent</div><div class="v" id="o-total">—</div></div>
-      <div class="ostat good"><div class="k">Replies</div><div class="v" id="o-replies">—</div></div>
+      <div class="ostat accent"><div class="k">Enviados hoy</div><div class="v" id="o-today">—</div></div>
+      <div class="ostat"><div class="k">Esta semana</div><div class="v" id="o-week">—</div></div>
+      <div class="ostat"><div class="k">Total enviados</div><div class="v" id="o-total">—</div></div>
+      <div class="ostat good"><div class="k">Respuestas</div><div class="v" id="o-replies">—</div></div>
     </div>
 
     <div class="panel">
       <div style="display:flex;align-items:baseline;gap:12px">
-        <h2>Last 14 days</h2>
+        <h2>Últimos 14 días</h2>
         <span class="grow" style="flex:1"></span>
-        <button class="icon-btn" id="refreshRepliesBtn" title="Check sent threads for new replies">↻ Check replies</button>
+        <button class="icon-btn" id="refreshRepliesBtn" title="Buscar respuestas nuevas en los hilos enviados">↻ Buscar respuestas</button>
       </div>
       <div class="obars" id="o-bars"></div>
-      <div class="legend"><span><i style="background:var(--accent)"></i>Sent</span><span><i style="background:var(--tier-a)"></i>Replied</span></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>Enviados</span><span><i style="background:var(--tier-a)"></i>Respondidos</span></div>
     </div>
-    <p class="pane-hint">Sends and replies are tracked through your connected Gmail account. Counts are by local day.</p>
+    <p class="pane-hint">Los envíos y las respuestas se siguen a través de tu cuenta de Gmail conectada. Los recuentos son por día local.</p>
     </div>
 
     <div class="subpane" id="o-sub-todo">
 
     <div class="panel">
       <div style="display:flex;align-items:baseline;gap:12px">
-        <h2>To do</h2>
+        <h2>Pendientes</h2>
         <span class="draft-prog" id="draftProgress"></span>
         <span style="flex:1"></span>
-        <button class="icon-btn primary" id="draftNowBtn" title="Write and review emails for the ticked companies, or the whole queue if none are ticked (nothing is sent)">✎ Draft all</button>
+        <button class="icon-btn primary" id="draftNowBtn" title="Redacta y revisa los correos de las empresas marcadas, o de toda la cola si no hay ninguna marcada (no se envía nada)">✎ Redactar todos</button>
         <span class="draft-prog" id="queueProgress"></span>
-        <button class="icon-btn" id="queueAllBtn" title="Hand the ticked companies' drafts, or every draft that's ready if none are ticked, to the scheduler. It sends them in its send windows, a few minutes apart, up to its daily cap.">◷ Queue all</button>
+        <button class="icon-btn" id="queueAllBtn" title="Pasa al programador los borradores de las empresas marcadas, o todos los que estén listos si no hay ninguna marcada. Los envía en sus franjas de envío, con unos minutos de separación, hasta su límite diario.">◷ Programar todos</button>
       </div>
       <div class="scroll"><table class="otable oqueue" data-list="todo">
-        <thead><tr><th class="pick"><input type="checkbox" id="o-pick-all" title="Select all"></th><th class="sortable" data-sort="company">Company</th><th class="sortable" data-sort="contact">Contact</th><th class="sortable" data-sort="draft">Draft</th></tr></thead>
+        <thead><tr><th class="pick"><input type="checkbox" id="o-pick-all" title="Seleccionar todas"></th><th class="sortable" data-sort="company">Empresa</th><th class="sortable" data-sort="contact">Contacto</th><th class="sortable" data-sort="draft">Borrador</th></tr></thead>
         <tbody id="o-active"></tbody>
       </table></div>
     </div>
 
-    <p class="pane-hint">Companies marked “to contact” that haven't been emailed yet. <code>scripts/draft_queued.py</code> drafts and reviews their emails.</p>
+    <p class="pane-hint">Empresas marcadas «para contactar» a las que aún no se ha escrito. <code>scripts/draft_queued.py</code> redacta y revisa sus correos.</p>
     </div>
 
     <div class="subpane" id="o-sub-sent">
-    <p class="archived-note">Email sending is archived. This is the history of what went out; nothing can be drafted or sent from here.</p>
+    <p class="archived-note">El envío de correos está archivado. Esto es el historial de lo que salió; desde aquí no se puede redactar ni enviar nada.</p>
     <div class="panel">
-      <h2>Sent</h2>
+      <h2>Enviados</h2>
       <div class="scroll"><table class="otable oqueue" data-list="sent">
-        <thead><tr><th class="sortable" data-sort="company">Company</th><th class="sortable" data-sort="contact">Contact</th><th class="sortable" data-sort="sent">Last sent</th><th class="sortable" data-sort="reply">Reply</th></tr></thead>
+        <thead><tr><th class="sortable" data-sort="company">Empresa</th><th class="sortable" data-sort="contact">Contacto</th><th class="sortable" data-sort="sent">Último envío</th><th class="sortable" data-sort="reply">Respuesta</th></tr></thead>
         <tbody id="o-sent"></tbody>
       </table></div>
     </div>
-    <p class="pane-hint">Everyone already emailed, most recent send first. Open a company to see its full send history.</p>
+    <p class="pane-hint">Todas las empresas a las que ya se escribió, el envío más reciente primero. Abre una empresa para ver su historial completo.</p>
     </div>
 
     <div class="subpane" id="o-sub-blocked">
     <div class="panel">
-      <h2>Blocked drafts</h2>
+      <h2>Borradores bloqueados</h2>
       <div class="oblocked"><div class="rchips" id="o-blocked-rules"></div>
       <ul class="orecent" id="o-blocked"></ul></div>
     </div>
-    <p class="pane-hint">Unsent drafts that failed the review or still break a playbook rule. Tick them in To do and “Draft selected” to redo them.</p>
+    <p class="pane-hint">Borradores sin enviar que no pasaron la revisión o aún incumplen una regla del playbook. Márcalos en Pendientes y usa «Redactar seleccionados» para rehacerlos.</p>
     </div>
   </section>
 </div>
 
 <!-- drawer -->
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Prospect detail">
+<aside class="drawer" id="drawer" aria-label="Ficha de la empresa">
   <div class="dhead">
     <div class="row">
       <span class="tier" id="d-tier">—</span>
       <div><h3 id="d-company">—</h3><div class="verdict" id="d-oneline"></div></div>
-      <button class="close" id="d-close" aria-label="Close">×</button>
+      <button class="close" id="d-close" aria-label="Cerrar">×</button>
     </div>
     <div class="fit">
       <span class="num" id="d-score">—</span>
       <div class="meter"><i id="d-meter"></i></div>
-      <span class="conf">conf <b id="d-conf">—</b></span>
-      <span class="csize" id="d-size" title="Estimated from the research"></span>
+      <span class="conf">conf. <b id="d-conf">—</b></span>
+      <span class="csize" id="d-size" title="Estimado a partir de la investigación"></span>
     </div>
   </div>
   <div class="dbody" id="d-body"></div>
   <div class="dfoot">
-    <button class="icon-btn danger" id="d-delete">🗑 Delete entry</button>
+    <button class="icon-btn danger" id="d-delete">🗑 Borrar ficha</button>
   </div>
 </aside>
 
@@ -780,7 +781,7 @@ const $ = s => document.querySelector(s);
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
 const esc = s => (s ?? "").toString().replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tierClass = t => t === 'disqualified' ? 'disqualified' : (t || 'err');
-const tierLabel = t => t === 'disqualified' ? 'DQ' : (t || '!');
+const tierLabel = t => t === 'disqualified' ? '✕' : (t || '!');
 const fitColor = t => t==='A'?'var(--tier-a)':t==='B'?'var(--tier-b)':t==='C'?'var(--tier-c)':'var(--tier-d)';
 const plural = (n, one, many) => `${n} ${n===1?one:many}`;
 
@@ -847,7 +848,7 @@ async function loadStats(){
   const cls = {A:"sA",B:"sB",C:"sC",disqualified:"sD"};
   for (const t of ["A","B","C","disqualified"]){
     const n = s.by_tier[t]; if (!n) continue;
-    const seg = el("span", cls[t]); seg.style.flex = n; seg.title = `Tier ${t}: ${n}`; bar.appendChild(seg);
+    const seg = el("span", cls[t]); seg.style.flex = n; seg.title = `Nivel ${t}: ${n}`; bar.appendChild(seg);
   }
 }
 
@@ -863,15 +864,15 @@ $("#c-niche").onchange = e => { callState.niche = +e.target.value; loadNiche(cal
 async function loadCalls(){
   let niches;
   try { niches = await fetch("/api/calls/niches").then(r=>r.json()); }
-  catch { toast("Couldn't load the call list."); return; }
+  catch { toast("No se pudo cargar la lista de llamadas."); return; }
   const select = $("#c-niche"); select.innerHTML = "";
   for (const n of niches){
-    const opt = el("option", null, esc(`${n.name} · ${plural(n.with_phone, "number", "numbers")}${n.has_guide ? " · guide" : ""}`));
+    const opt = el("option", null, esc(`${n.title || n.name} · ${plural(n.with_phone, "número", "números")}${n.has_guide ? " · guía" : ""}`));
     opt.value = n.id; select.appendChild(opt);
   }
   if (!niches.some(n => n.id === callState.niche)) callState.niche = niches[0]?.id ?? null;
   if (callState.niche == null){
-    $("#c-companies").innerHTML = "<p class='calls-empty'>No researched companies yet.</p>";
+    $("#c-companies").innerHTML = "<p class='calls-empty'>Aún no hay empresas investigadas.</p>";
     return;
   }
   select.value = callState.niche;
@@ -881,10 +882,10 @@ async function loadCalls(){
 async function loadNiche(id){
   let d;
   try { d = await fetch("/api/calls/niches/" + id).then(r=>r.json()); }
-  catch { toast("Couldn't load that niche."); return; }
+  catch { toast("No se pudo cargar ese nicho."); return; }
   if (id !== callState.niche) return;   // the picker moved on while this loaded
   const dial = d.companies.filter(c => c.phone).length;
-  $("#c-count").textContent = `${plural(d.companies.length, "company", "companies")}, ${dial} with a number`;
+  $("#c-count").textContent = `${plural(d.companies.length, "empresa", "empresas")}, ${dial} con número`;
   const host = $("#c-companies"); host.innerHTML = "";
   d.companies.forEach(c => host.appendChild(callRow(c)));
   renderGuide(d.guide);
@@ -892,7 +893,7 @@ async function loadNiche(id){
 
 function phoneCell(c){
   const cell = el("div", "crow-phone");
-  if (!c.phone){ cell.appendChild(el("span", "none", "no number")); }
+  if (!c.phone){ cell.appendChild(el("span", "none", "sin número")); }
   else {
     const a = el("a", null, esc(c.phone));
     a.href = "tel:" + c.phone.replace(/[^\d+]/g, "");
@@ -900,10 +901,10 @@ function phoneCell(c){
     cell.appendChild(a);
   }
   const tags = el("div", "ctags");
-  if (c.phone && isMobilePhone(c.phone)) tags.appendChild(el("span", "ctag stop", "mobile · don't call"));
-  if (c.phone_status === "confirmed") tags.appendChild(el("span", "ctag ok", "✓ on their site"));
-  if (c.phone_status === "unconfirmed") tags.appendChild(el("span", "ctag warn", "unconfirmed"));
-  if (c.emailed) tags.appendChild(el("span", "ctag", "emailed"));
+  if (c.phone && isMobilePhone(c.phone)) tags.appendChild(el("span", "ctag stop", "móvil · no llamar"));
+  if (c.phone_status === "confirmed") tags.appendChild(el("span", "ctag ok", "✓ en su web"));
+  if (c.phone_status === "unconfirmed") tags.appendChild(el("span", "ctag warn", "sin confirmar"));
+  if (c.emailed) tags.appendChild(el("span", "ctag", "correo enviado"));
   if (tags.children.length) cell.appendChild(tags);
   return cell;
 }
@@ -919,7 +920,7 @@ function callRow(c){
   main.appendChild(name);
   if (c.size){
     const size = el("span", "csize", esc(c.size));
-    size.title = "Estimated from the research";
+    size.title = "Estimado a partir de la investigación";
     main.appendChild(size);
   }
   main.append(el("div", "crow-line", esc(c.one_line || "")), note);
@@ -937,12 +938,12 @@ function callRow(c){
 function callCard(c, onNote){
   const card = el("div", "crow-card");
   const field = (k, v) => { if (v) card.append(el("div", "k", esc(k)), el("p", null, esc(v))); };
-  field("Why call them", c.angle);
-  field("Likely pain", c.pain?.pain);
-  field("Signal to check", c.signal);
-  field("Watch out for", c.red_flag);
+  field("Por qué llamarles", c.angle);
+  field("Problema probable", c.pain?.pain);
+  field("Señal a comprobar", c.signal);
+  field("Ojo con", c.red_flag);
   card.appendChild(notesSection(c.id, c.notes || "", saved => { c.notes = saved.trim() || null; onNote(); }));
-  const full = el("button", "icon-btn full", "Full research");
+  const full = el("button", "icon-btn full", "Investigación completa");
   full.onclick = () => openDrawer(c.id);
   card.appendChild(full);
   return card;
@@ -968,8 +969,8 @@ function guideBlock(b){
 function renderGuide(g){
   const host = $("#c-guide"); host.innerHTML = "";
   if (!g){
-    host.append(el("h2", null, "Call guide"),
-                el("p", "calls-empty", "This list doesn't have a call guide yet."));
+    host.append(el("h2", null, "Guía de llamada"),
+                el("p", "calls-empty", "Esta lista aún no tiene guía de llamada."));
     return;
   }
   host.appendChild(el("h2", null, esc(g.title)));
@@ -1007,7 +1008,7 @@ async function loadOutreach(){
     drawQueueJob(j); if (j.running) watchQueueJob(); }).catch(()=>{});
   let s;
   try { s = await fetch("/api/outreach").then(r=>r.json()); }
-  catch { toast("Couldn't load outreach stats."); return; }
+  catch { toast("No se pudieron cargar las estadísticas de contacto."); return; }
   $("#o-today").textContent = s.sent_today;
   $("#o-week").textContent = s.sent_week;
   $("#o-total").textContent = s.total_sent;
@@ -1021,20 +1022,20 @@ async function loadGmailStatus(){
   let st; try { st = await fetch("/api/gmail/status").then(r=>r.json()); } catch { return; }
   const b = el("div", "gmail-banner " + (st.connected ? "ok" : "off"));
   if (st.connected){
-    b.appendChild(el("span", null, "✓ Gmail connected"));
+    b.appendChild(el("span", null, "✓ Gmail conectado"));
     b.appendChild(el("span", "who", esc(st.email || "")));
   } else {
-    b.appendChild(el("span", null, "⚠ Gmail not connected — sending is disabled."));
+    b.appendChild(el("span", null, "⚠ Gmail no conectado: el envío está desactivado."));
     b.appendChild(el("span", "grow"));
-    b.appendChild(el("span", "who", "Run "));
+    b.appendChild(el("span", "who", "Ejecuta "));
     b.appendChild(el("code", null, "python scripts/gmail_auth.py"));
   }
   host.appendChild(b);
 }
 
-const QUEUE_LABEL = { ready: "ready to send", "needs-review": "⚠ check draft",
-  "no-contact": "no contact", waiting: "waiting for draft", "followup-due": "↻ follow-up due",
-  scheduled: "◷ queued", sent: "✉ sent" };
+const QUEUE_LABEL = { ready: "listo para enviar", "needs-review": "⚠ revisar borrador",
+  "no-contact": "sin contacto", waiting: "esperando borrador", "followup-due": "↻ toca seguimiento",
+  scheduled: "◷ programado", sent: "✉ enviado" };
 // Ticked unsent companies: "Draft all" becomes "Draft N selected". Kept across
 // table refreshes; ids that got sent or left the list drop out.
 const picked = new Set();
@@ -1045,12 +1046,12 @@ function drawPicks(){
   all.indeterminate = n > 0 && n < pickable.length;
   all.disabled = !pickable.length;
   const btn = $("#draftNowBtn");
-  if (!btn.textContent.includes("Drafting")) btn.textContent = draftLabel();
+  if (!btn.textContent.includes("Redactando")) btn.textContent = draftLabel();
   const queue = $("#queueAllBtn");
-  if (!queue.textContent.includes("Queueing")) queue.textContent = queueLabel();
+  if (!queue.textContent.includes("Programando")) queue.textContent = queueLabel();
 }
-const draftLabel = () => picked.size ? `✎ Draft ${picked.size} selected` : "✎ Draft all";
-const queueLabel = () => picked.size ? `◷ Queue ${picked.size} selected` : "◷ Queue all";
+const draftLabel = () => picked.size ? `✎ Redactar ${picked.size} seleccionados` : "✎ Redactar todos";
+const queueLabel = () => picked.size ? `◷ Programar ${picked.size} seleccionados` : "◷ Programar todos";
 $("#o-pick-all").onclick = e => {
   e.stopPropagation();
   const on = e.target.checked;
@@ -1118,21 +1119,21 @@ function drawTodo(rows){
   const host = $("#o-active");
   host.innerHTML = "";
   if (!rows.length){
-    host.appendChild(el("tr", null, "<td class='empty' colspan='4'>Nothing to do — mark companies “to contact” with the ☆ in the research tables.</td>"));
+    host.appendChild(el("tr", null, "<td class='empty' colspan='4'>Nada pendiente: marca empresas «para contactar» con la ☆ en las tablas de investigación.</td>"));
     return;
   }
   for (const r of sortedRows(rows, listSort.todo)){
     const tr = el("tr");
     tr.innerHTML = `
       <td class="pick"></td>
-      <td class="co">${esc(r.company)}${r.followup ? `<span class="fu-tag" title="A follow-up to the emails already sent, going out in the same thread">follow-up</span>` : ""}<span class="line">${esc(r.subject || "")}</span></td>
+      <td class="co">${esc(r.company)}${r.followup ? `<span class="fu-tag" title="Un seguimiento de los correos ya enviados, que sale en el mismo hilo">seguimiento</span>` : ""}<span class="line">${esc(r.subject || "")}</span></td>
       <td><span class="to">${esc(r.contact_email || "—")}</span></td>
       <td><span class="qstat ${esc(r.status)}">${esc(QUEUE_LABEL[r.status] || r.status)}</span>${
-        r.status === "scheduled" ? `<span class="sched-when" title="Goes out at ${esc(localStamp(r.scheduled_at))}, whether or not this laptop is on">${esc(localStamp(r.scheduled_at))}</span>`
-        : r.approved ? `<span class="fixes" title="Approved by hand despite the review">✓ approved</span>`
-        : r.fixes ? `<span class="fixes">${esc(plural(r.fixes, "fix", "fixes"))}</span>` : ""}</td>`;
+        r.status === "scheduled" ? `<span class="sched-when" title="Sale el ${esc(localStamp(r.scheduled_at))}, esté o no encendido este portátil">${esc(localStamp(r.scheduled_at))}</span>`
+        : r.approved ? `<span class="fixes" title="Aprobado a mano pese a la revisión">✓ aprobado</span>`
+        : r.fixes ? `<span class="fixes">${esc(plural(r.fixes, "corrección", "correcciones"))}</span>` : ""}</td>`;
     const cb = el("input"); cb.type = "checkbox"; cb.checked = picked.has(r.id);
-    cb.title = "Select to draft or send";
+    cb.title = "Selecciona para redactar o enviar";
     cb.onclick = e => { e.stopPropagation(); cb.checked ? picked.add(r.id) : picked.delete(r.id); drawPicks(); };
     const cell = tr.querySelector("td.pick");
     cell.onclick = e => { if (e.target === cell){ e.stopPropagation(); cb.click(); } };  // easier target
@@ -1147,17 +1148,17 @@ function drawSent(rows){
   const host = $("#o-sent");
   host.innerHTML = "";
   if (!rows.length){
-    host.appendChild(el("tr", null, "<td class='empty' colspan='4'>Nothing sent yet.</td>"));
+    host.appendChild(el("tr", null, "<td class='empty' colspan='4'>Aún no se ha enviado nada.</td>"));
     return;
   }
   for (const r of sortedRows(rows, listSort.sent)){
     const tr = el("tr");
-    const reply = r.replied_at ? `<span class="rep" title="Replied ${esc(r.replied_at.slice(0,10))}">↩ replied</span>`
-                               : `<span class="wait">awaiting</span>`;
+    const reply = r.replied_at ? `<span class="rep" title="Respondió el ${esc(r.replied_at.slice(0,10))}">↩ respondió</span>`
+                               : `<span class="wait">esperando</span>`;
     tr.innerHTML = `
       <td class="co">${esc(r.company)}<span class="line">${esc(r.subject || "")}</span></td>
       <td><span class="to">${esc(r.contact_email || "—")}</span></td>
-      <td><span class="when" title="Sent ${esc(r.sent_at.slice(0,10))}">${esc(relTime(r.sent_at))}</span></td>
+      <td><span class="when" title="Enviado el ${esc(r.sent_at.slice(0,10))}">${esc(relTime(r.sent_at))}</span></td>
       <td>${reply}</td>`;
     tr.onclick = () => openDrawer(r.id, {sentOnly: true});
     host.appendChild(tr);
@@ -1179,17 +1180,17 @@ $("#draftNowBtn").onclick = async () => {
     document.querySelectorAll("#o-active .pick input").forEach(c => c.checked = false);
     drawDraftJob(await res.json());
     watchDraftJob(true);
-  } catch (e){ toast("Couldn't start drafting: " + e.message); btn.disabled = false; }
+  } catch (e){ toast("No se pudo empezar a redactar: " + e.message); btn.disabled = false; }
 };
 function drawDraftJob(j){
   const prog = $("#draftProgress"), btn = $("#draftNowBtn");
   prog.classList.toggle("on", !!j.running);
   if (j.running){
-    btn.disabled = true; btn.textContent = "✎ Drafting…";
-    prog.textContent = j.total ? `${j.done}/${j.total}${j.current ? " · " + j.current : ""}` : "starting…";
+    btn.disabled = true; btn.textContent = "✎ Redactando…";
+    prog.textContent = j.total ? `${j.done}/${j.total}${j.current ? " · " + j.current : ""}` : "empezando…";
   } else {
     btn.disabled = !!j.locked_elsewhere; btn.textContent = draftLabel();
-    prog.textContent = j.locked_elsewhere ? "a cron/terminal draft run is in progress" : "";
+    prog.textContent = j.locked_elsewhere ? "hay una redacción en curso desde cron o la terminal" : "";
   }
 }
 async function watchDraftJob(started = false){
@@ -1204,9 +1205,9 @@ async function watchDraftJob(started = false){
     clearInterval(draftPoll);
     loadActive(); loadBlocked();
     if (!ours) return;                       // not our job — no summary to show
-    if (j.error) toast("Drafting failed: " + j.error);
-    else if (!j.total) toast("Nothing to draft — every marked company already has a reviewed draft.");
-    else toast(`Drafted ${j.done}: ${j.ok} ready, ${j.blocked} blocked, ${j.failed} failed` + (j.aborted ? " (stopped early — endpoint down?)" : "") + ".");
+    if (j.error) toast("Falló la redacción: " + j.error);
+    else if (!j.total) toast("Nada que redactar: todas las empresas marcadas ya tienen un borrador revisado.");
+    else toast(`Redactados ${j.done}: ${j.ok} listos, ${j.blocked} bloqueados, ${j.failed} fallidos` + (j.aborted ? " (se paró antes de tiempo: ¿el endpoint está caído?)" : "") + ".");
   }, 2500);
 }
 
@@ -1223,8 +1224,8 @@ async function loadSchedulerStatus(){
   schedulerOn = !!s.connected;
   const btn = $("#queueAllBtn");
   btn.title = schedulerOn
-    ? `Hand the ticked companies' drafts, or every draft that's ready if none are ticked, to the scheduler. It sends them in its send windows, a few minutes apart, up to its daily cap — ${s.pending || 0} waiting now.`
-    : `The scheduler isn't reachable, so nothing can be queued: ${s.reason || "check SCHEDULER_URL"}`;
+    ? `Pasa al programador los borradores de las empresas marcadas, o todos los que estén listos si no hay ninguna marcada. Los envía en sus franjas de envío, con unos minutos de separación, hasta su límite diario. Ahora hay ${s.pending || 0} en espera.`
+    : `No se puede contactar con el programador, así que no se puede programar nada: ${s.reason || "revisa SCHEDULER_URL"}`;
 }
 
 // Ask the scheduler what became of everything queued, and record any that went
@@ -1232,20 +1233,20 @@ async function loadSchedulerStatus(){
 async function reconcileScheduled(quiet = true){
   let r; try { r = await fetch("/api/scheduler/reconcile", {method:"POST"}).then(x=>x.json()); }
   catch { return; }
-  if (r.sent) toast(`${plural(r.sent, "queued email", "queued emails")} went out.`);
+  if (r.sent) toast(r.sent === 1 ? "Salió 1 correo programado." : `Salieron ${r.sent} correos programados.`);
   // A skipped or failed job needs saying out loud — the email did NOT go.
   (r.notes || []).forEach(n => toast(n));
   // loadOutreach refreshes the tables and counters (it doesn't reconcile, so
   // there's no loop back into here).
   if (r.sent || (r.notes || []).length) loadOutreach();
-  else if (!quiet) toast(r.checked ? `${r.pending} still waiting to go out.` : "Nothing is queued.");
+  else if (!quiet) toast(r.checked ? `${r.pending} aún esperando para salir.` : "No hay nada programado.");
 }
 
 $("#queueAllBtn").onclick = async () => {
-  if (!schedulerOn){ toast("The scheduler isn't reachable — nothing was queued."); return; }
+  if (!schedulerOn){ toast("No se puede contactar con el programador: no se ha programado nada."); return; }
   const ready = activeRows.filter(r => r.status === "ready" && (!picked.size || picked.has(r.id)));
   if (!ready.length){
-    toast(picked.size ? "None of the selected companies is ready to send." : "Nothing is ready to send.");
+    toast(picked.size ? "Ninguna de las empresas seleccionadas está lista para enviar." : "No hay nada listo para enviar.");
     return;
   }
   const btn = $("#queueAllBtn"); btn.disabled = true;
@@ -1257,15 +1258,15 @@ $("#queueAllBtn").onclick = async () => {
     document.querySelectorAll("#o-active .pick input").forEach(c => c.checked = false);
     drawQueueJob(await res.json());
     watchQueueJob(true);
-  } catch (e){ toast("Couldn't queue: " + e.message); btn.disabled = false; }
+  } catch (e){ toast("No se pudo programar: " + e.message); btn.disabled = false; }
 };
 
 function drawQueueJob(j){
   const prog = $("#queueProgress"), btn = $("#queueAllBtn");
   prog.classList.toggle("on", !!j.running);
   if (j.running){
-    btn.disabled = true; btn.textContent = "◷ Queueing…";
-    prog.textContent = j.total ? `${j.done}/${j.total}${j.current ? " · " + j.current : ""}` : "starting…";
+    btn.disabled = true; btn.textContent = "◷ Programando…";
+    prog.textContent = j.total ? `${j.done}/${j.total}${j.current ? " · " + j.current : ""}` : "empezando…";
   } else {
     btn.disabled = false; btn.textContent = queueLabel(); prog.textContent = "";
   }
@@ -1281,14 +1282,14 @@ function watchQueueJob(started = false){
     clearInterval(queuePoll);
     loadActive(); loadSchedulerStatus();
     if (!ours) return;
-    if (j.error){ toast("Queueing failed: " + j.error); return; }
+    if (j.error){ toast("Falló la programación: " + j.error); return; }
     const when = !j.queued ? ""
-      : j.queued === 1 ? ` — it goes out ${localStamp(j.first_at)}`
-      : ` — going out from ${localStamp(j.first_at)} to ${localStamp(j.last_at)}`;
-    toast(`Queued ${j.queued} of ${j.total}${when}` +
-          (j.skipped ? `, ${j.skipped} already queued or sent` : "") +
-          (j.failed ? `, ${j.failed} failed — ${j.last_error}` : "") +
-          (j.aborted ? " (stopped early — scheduler down?)" : "") + ".");
+      : j.queued === 1 ? ` — sale el ${localStamp(j.first_at)}`
+      : ` — salen del ${localStamp(j.first_at)} al ${localStamp(j.last_at)}`;
+    toast(`Programados ${j.queued} de ${j.total}${when}` +
+          (j.skipped ? `, ${j.skipped} ya programados o enviados` : "") +
+          (j.failed ? `, ${j.failed} fallidos — ${j.last_error}` : "") +
+          (j.aborted ? " (se paró antes de tiempo: ¿el programador está caído?)" : "") + ".");
   }, 2000);
 }
 
@@ -1304,7 +1305,7 @@ function renderBlocked(){
   const chips = $("#o-blocked-rules"), host = $("#o-blocked");
   chips.innerHTML = ""; host.innerHTML = "";
   $("#cnt-blocked").textContent = blocked.items.length || "";
-  if (!blocked.items.length){ host.appendChild(el("li", null, "<span class='wait'>No blocked drafts — everything reviewed passed.</span>")); return; }
+  if (!blocked.items.length){ host.appendChild(el("li", null, "<span class='wait'>No hay borradores bloqueados: todo lo revisado pasó.</span>")); return; }
   for (const s of blocked.summary){
     const c = el("button", "rchip" + (s.rule === blockedRule ? " on" : ""), `${esc(s.rule)}<b>${s.count}</b>`);
     c.onclick = () => { blockedRule = blockedRule === s.rule ? null : s.rule; renderBlocked(); };
@@ -1316,8 +1317,8 @@ function renderBlocked(){
     const head = el("div", "bl-head");
     head.appendChild(el("span", "co", esc(it.company)));
     head.appendChild(el("span", "subj", esc(it.subject || "")));
-    if (it.queued) head.appendChild(el("span", "to", "★ queued"));
-    if (it.fixes) head.appendChild(el("span", "to", plural(it.fixes, "fix", "fixes")));
+    if (it.queued) head.appendChild(el("span", "to", "★ en cola"));
+    if (it.fixes) head.appendChild(el("span", "to", plural(it.fixes, "corrección", "correcciones")));
     head.appendChild(el("span", "when", (it.drafted_at || "").slice(0, 10)));
     li.appendChild(head);
     li.appendChild(el("ul", "bl-reasons", it.reasons.map(r =>
@@ -1343,22 +1344,22 @@ function renderBars(series){
     }
     bar.appendChild(col);
     const dt = new Date(d.date + "T00:00:00");
-    bar.appendChild(el("span", "lbl", dt.toLocaleDateString(undefined, {day:"numeric", month:"short"})));
+    bar.appendChild(el("span", "lbl", dt.toLocaleDateString("es-ES", {day:"numeric", month:"short"})));
     host.appendChild(bar);
   }
 }
 
 $("#refreshRepliesBtn").onclick = async () => {
   const btn = $("#refreshRepliesBtn"); btn.disabled = true; const was = btn.textContent;
-  btn.textContent = "Checking…";
+  btn.textContent = "Buscando…";
   try {
     const res = await fetch("/api/outreach/refresh-replies", {method:"POST"});
     if (!res.ok){ const e = await res.json().catch(()=>({})); throw new Error(e.detail || res.statusText); }
     const d = await res.json();
-    toast(d.new_replies ? `${plural(d.new_replies,"new reply","new replies")} found.`
-                        : `No new replies (checked ${d.checked}).`);
+    toast(d.new_replies ? (d.new_replies === 1 ? "Encontrada 1 respuesta nueva." : `Encontradas ${d.new_replies} respuestas nuevas.`)
+                        : `No hay respuestas nuevas (revisados ${d.checked}).`);
     loadOutreach();
-  } catch (e){ toast("Couldn't check replies: " + e.message); }
+  } catch (e){ toast("No se pudieron buscar respuestas: " + e.message); }
   finally { btn.disabled = false; btn.textContent = was; }
 };
 
@@ -1399,7 +1400,7 @@ function renderGroups(tab){
   const groups = data ? data.groups : [];
   if (!groups.length){
     container.appendChild(el("div", "empty",
-      "<b>No company research yet.</b><br>Add company names above to research them."));
+      "<b>Aún no has investigado ninguna empresa.</b><br>Añade nombres arriba para investigarlas."));
     return;
   }
   for (const g of groups) container.appendChild(groupCard(tab, g.run, g.prospects));
@@ -1413,7 +1414,7 @@ function renderNicheGroups(container, data){
   const ungrouped = data ? data.ungrouped : [];
   if (!cats.length && !unc.runs.length && !ungrouped.length){
     container.appendChild(el("div", "empty",
-      "<b>No niche research yet.</b><br>Run a niche above, or get ideas in the <b>Niches</b> tab."));
+      "<b>Aún no has investigado ningún nicho.</b><br>Lanza un nicho arriba o busca ideas en la pestaña <b>Nichos</b>."));
     return;
   }
   for (const c of cats) container.appendChild(nicheCard(c.category, c.runs, c.prospects));
@@ -1428,20 +1429,20 @@ function nicheCard(cat, runs, prospects){
   const filtered = filterProspects(prospects);
   const anyRunning = runs.some(r => r.status === "running");
   const isUnc = !cat;   // discovery searches not yet filed under a category
-  const meta = `${plural(prospects.length, "company", "companies")} · `
-             + plural(runs.length, "search", "searches");
+  const meta = `${plural(prospects.length, "empresa", "empresas")} · `
+             + plural(runs.length, "búsqueda", "búsquedas");
   const date = newestDate(runs);
 
   const head = el("div", "group-head", `
     <button class="group-toggle" aria-label="Collapse">▾</button>
-    <span class="kind-badge ${isUnc ? "imported" : ""}">${isUnc ? "uncategorized" : "niche"}</span>
-    <span class="group-query${isUnc ? "" : " cat-name"}" ${isUnc ? "" : 'title="Rename niche"'}>${esc(isUnc ? "Uncategorized" : cat.name)}</span>
+    <span class="kind-badge ${isUnc ? "imported" : ""}">${isUnc ? "sin categoría" : "nicho"}</span>
+    <span class="group-query${isUnc ? "" : " cat-name"}" ${isUnc ? "" : 'title="Renombrar nicho"'}>${esc(isUnc ? "Sin categoría" : cat.name)}</span>
     <span class="group-meta">${esc(meta)}${date ? ` · ${date}` : ""}</span>`);
   if (!isUnc){
     head.querySelector(".cat-name").onclick = e => { e.stopPropagation(); renameCategory(cat); };
     const del = el("button", "group-del", "🗑");
-    del.title = "Delete this niche and all its companies";
-    del.setAttribute("aria-label", "Delete niche");
+    del.title = "Borrar este nicho y todas sus empresas";
+    del.setAttribute("aria-label", "Borrar nicho");
     del.onclick = e => { e.stopPropagation(); deleteCategory(cat, prospects.length); };
     head.appendChild(del);
   }
@@ -1451,9 +1452,9 @@ function nicheCard(cat, runs, prospects){
   body.appendChild(runStrip(runs));
   if (!filtered.length){
     body.appendChild(el("div", "group-note", prospects.length
-      ? "No companies in this niche match the current filters."
-      : (anyRunning ? "Researching… companies appear here as each finishes."
-                    : "No companies yet.")));
+      ? "Ninguna empresa de este nicho cumple los filtros actuales."
+      : (anyRunning ? "Investigando… las empresas aparecen aquí a medida que terminan."
+                    : "Aún no hay empresas.")));
   } else {
     const scroll = el("div", "scroll"), table = el("table"), tb = el("tbody");
     for (const r of filtered) tb.appendChild(prospectRow(r));
@@ -1476,11 +1477,11 @@ function runStrip(runs){
     chip.appendChild(el("span", "cr-q", esc(run.query)));
     const total = run.total || 0, done = run.completed || 0;
     chip.appendChild(el("span", "cr-meta",
-      running ? (total ? `${done}/${total}` : "discovering…")
-              : (failed ? "failed" : (run.created_at || "").slice(0, 10))));
+      running ? (total ? `${done}/${total}` : "buscando…")
+              : (failed ? "falló" : (run.created_at || "").slice(0, 10))));
     if (!running){
       const x = el("button", "cr-del", "✕");
-      x.title = "Delete this search and its companies";
+      x.title = "Borrar esta búsqueda y sus empresas";
       x.onclick = e => { e.stopPropagation(); deleteRun("niche", run, null); };
       chip.appendChild(x);
     }
@@ -1490,7 +1491,7 @@ function runStrip(runs){
 }
 
 async function renameCategory(cat){
-  const name = prompt("Rename niche — naming it the same as another niche merges them:", cat.name);
+  const name = prompt("Renombrar nicho (si le pones el mismo nombre que otro, se fusionan):", cat.name);
   if (name == null) return;
   const trimmed = name.trim();
   if (!trimmed || trimmed === cat.name) return;
@@ -1498,21 +1499,21 @@ async function renameCategory(cat){
     const res = await fetch("/api/categories/" + cat.id, {method:"PUT",
       headers:{"Content-Type":"application/json"}, body: JSON.stringify({name: trimmed})});
     if (!res.ok){ const e = await res.json().catch(()=>({})); throw new Error(e.detail || res.statusText); }
-    toast("Niche renamed.");
+    toast("Nicho renombrado.");
     loadGroups("niche");
-  } catch (e){ toast("Couldn't rename niche: " + e.message); }
+  } catch (e){ toast("No se pudo renombrar el nicho: " + e.message); }
 }
 
 async function deleteCategory(cat, count){
-  const what = count ? `and all ${plural(count, "company", "companies")}` : "and its searches";
-  if (!confirm(`Delete the niche “${cat.name}” ${what}? This can't be undone.`)) return;
+  const what = count ? `y sus ${plural(count, "empresa", "empresas")}` : "y sus búsquedas";
+  if (!confirm(`¿Borrar el nicho «${cat.name}» ${what}? No se puede deshacer.`)) return;
   clearInterval(polls.niche);   // a search here may still be updating
   try {
     const res = await fetch("/api/categories/" + cat.id, {method:"DELETE"});
     if (!res.ok){ const e = await res.json().catch(()=>({})); throw new Error(e.detail || res.statusText); }
-    toast("Niche deleted.");
+    toast("Nicho borrado.");
     loadStats(); loadGroups("niche");
-  } catch (e){ toast("Couldn't delete niche: " + e.message); }
+  } catch (e){ toast("No se pudo borrar el nicho: " + e.message); }
 }
 
 function groupCard(tab, run, prospects, isUngrouped){
@@ -1523,17 +1524,17 @@ function groupCard(tab, run, prospects, isUngrouped){
   const filtered = filterProspects(prospects);
 
   const kindLabel = isUngrouped ? "imported" : (tab === "niche" ? "niche" : "companies");
-  const query = isUngrouped ? "Imported — no query" : run.query;
+  const query = isUngrouped ? "Importado, sin búsqueda" : run.query;
   const date = run ? (run.created_at || "").slice(0, 10) : "";
   let meta;
-  if (isUngrouped) meta = plural(prospects.length, "prospect", "prospects");
-  else if (running) meta = total ? `researching ${done}/${total}` : "discovering companies…";
-  else if (failed) meta = "failed";
-  else meta = plural(prospects.length, "result", "results");
+  if (isUngrouped) meta = plural(prospects.length, "empresa", "empresas");
+  else if (running) meta = total ? `investigando ${done}/${total}` : "buscando empresas…";
+  else if (failed) meta = "falló";
+  else meta = plural(prospects.length, "resultado", "resultados");
 
   const head = el("div", "group-head", `
     <button class="group-toggle" aria-label="Collapse">▾</button>
-    <span class="kind-badge ${kindLabel}">${kindLabel}</span>
+    <span class="kind-badge ${kindLabel}">${({imported: "importado", niche: "nicho", companies: "empresas"})[kindLabel]}</span>
     <span class="group-query">${esc(query)}</span>
     <span class="group-meta">${esc(meta)}${date ? ` · ${date}` : ""}</span>`);
   if (running){
@@ -1541,8 +1542,8 @@ function groupCard(tab, run, prospects, isUngrouped){
     head.appendChild(el("div", "group-prog", `<i style="width:${pct}%"></i>`));
   } else if (run){
     const del = el("button", "group-del", "🗑");
-    del.title = "Delete this search and its results";
-    del.setAttribute("aria-label", "Delete search");
+    del.title = "Borrar esta búsqueda y sus resultados";
+    del.setAttribute("aria-label", "Borrar búsqueda");
     del.onclick = e => { e.stopPropagation(); deleteRun(tab, run, prospects.length); };
     head.appendChild(del);
   }
@@ -1550,13 +1551,13 @@ function groupCard(tab, run, prospects, isUngrouped){
 
   const body = el("div", "group-body");
   if (failed){
-    body.appendChild(el("div", "group-note err", "Run failed: " + esc(run.error || "unknown error")));
+    body.appendChild(el("div", "group-note err", "La búsqueda falló: " + esc(run.error || "error desconocido")));
   } else if (!prospects.length && running){
-    body.appendChild(el("div", "group-note", "Researching… results appear here as each company finishes."));
+    body.appendChild(el("div", "group-note", "Investigando… los resultados aparecen aquí a medida que termina cada empresa."));
   } else if (!filtered.length){
     body.appendChild(el("div", "group-note", prospects.length
-      ? "No prospects in this group match the current filters."
-      : "No results."));
+      ? "Ninguna empresa de este grupo cumple los filtros actuales."
+      : "Sin resultados."));
   } else {
     const scroll = el("div", "scroll"), table = el("table"), tb = el("tbody");
     for (const r of filtered) tb.appendChild(prospectRow(r));
@@ -1569,15 +1570,15 @@ function groupCard(tab, run, prospects, isUngrouped){
 }
 
 async function deleteRun(tab, run, count){
-  const what = count ? `and all ${plural(count, "result", "results")}` : "and its results";
-  if (!confirm(`Delete the search “${run.query}” ${what}? This can't be undone.`)) return;
+  const what = count ? `y sus ${plural(count, "resultado", "resultados")}` : "y sus resultados";
+  if (!confirm(`¿Borrar la búsqueda «${run.query}» ${what}? No se puede deshacer.`)) return;
   clearInterval(polls[tab]);   // stop polling in case this run was still updating
   try {
     const res = await fetch("/api/runs/" + run.id, {method:"DELETE"});
     if (!res.ok){ const e = await res.json().catch(()=>({})); throw new Error(e.detail || res.statusText); }
-    toast("Search deleted.");
+    toast("Búsqueda borrada.");
     loadStats(); loadGroups(tab);
-  } catch (e){ toast("Couldn't delete search: " + e.message); }
+  } catch (e){ toast("No se pudo borrar la búsqueda: " + e.message); }
 }
 
 // "3d", "yesterday", "today", or a short date for older sends.
@@ -1588,10 +1589,10 @@ function relTime(iso){
   // email sent late yesterday still reads "today" until that hour comes round.
   const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
   const days = Math.round((startOfDay(now) - startOfDay(then)) / 86400000);
-  if (days <= 0) return "today";
-  if (days === 1) return "yesterday";
-  if (days < 30) return days + "d ago";
-  return then.toLocaleDateString(undefined, {day:"numeric", month:"short"});
+  if (days <= 0) return "hoy";
+  if (days === 1) return "ayer";
+  if (days < 30) return "hace " + days + " d";
+  return then.toLocaleDateString("es-ES", {day:"numeric", month:"short"});
 }
 
 // A scheduled moment in the reader's own time zone ("lun, 28 sept, 10:00"). The
@@ -1603,7 +1604,7 @@ function relTime(iso){
 // hour12, which renders midnight as "24:50".
 function localStamp(iso){
   if (!iso) return "";
-  return new Date(iso).toLocaleString(undefined,
+  return new Date(iso).toLocaleString("es-ES",
     {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit",
      hourCycle:"h23"});
 }
@@ -1614,7 +1615,7 @@ function prospectRow(r){
   const score = r.fit_score ?? 0;
   tr.innerHTML = `
     <td class="mark"></td>
-    <td class="co">${esc(r.company)}${r.size ? `<span class="csize" title="Estimated from the research">${esc(r.size)}</span>` : ""}<span class="line">${isErr ? "⚠ " + esc(r.error) : esc(r.one_line)}</span></td>
+    <td class="co">${esc(r.company)}${r.size ? `<span class="csize" title="Estimado a partir de la investigación">${esc(r.size)}</span>` : ""}<span class="line">${isErr ? "⚠ " + esc(r.error) : esc(r.one_line)}</span></td>
     <td><span class="tier ${isErr ? 'err' : tierClass(r.tier)}">${isErr ? '!' : tierLabel(r.tier)}</span></td>
     <td>${isErr ? '<span class="conf">—</span>' : `<div class="fit"><span class="num">${score}</span>
          <div class="meter"><i style="width:${score}%;background:${fitColor(r.tier)}"></i></div></div>`}</td>
@@ -1628,7 +1629,7 @@ function prospectRow(r){
 function starButton(r){
   const b = el("button", "star");
   const draw = () => { b.classList.toggle("on", !!r.queued_at); b.textContent = r.queued_at ? "★" : "☆";
-    b.title = r.queued_at ? "Marked to contact — click to unmark" : "Mark to contact"; };
+    b.title = r.queued_at ? "Marcada para contactar: haz clic para desmarcar" : "Marcar para contactar"; };
   draw();
   b.onclick = async e => {
     e.stopPropagation(); b.disabled = true;
@@ -1638,8 +1639,8 @@ function starButton(r){
         headers:{"Content-Type":"application/json"}, body: JSON.stringify({ queued })});
       if (!res.ok){ const x = await res.json().catch(()=>({})); throw new Error(x.detail || res.statusText); }
       r.queued_at = queued ? new Date().toISOString() : null; draw();
-      toast(queued ? `${r.company} marked to contact.` : `${r.company} removed from the queue.`);
-    } catch (err){ toast("Couldn't update: " + err.message); }
+      toast(queued ? `${r.company} marcada para contactar.` : `${r.company} quitada de la cola.`);
+    } catch (err){ toast("No se pudo actualizar: " + err.message); }
     finally { b.disabled = false; }
   };
   return b;
@@ -1668,7 +1669,7 @@ async function openDrawer(id, opts = {}){
 
   const body = $("#d-body"); body.innerHTML = "";
   if (isErr){
-    body.appendChild(sec("Research failed", `<div class="errbox">${esc(r.error)}</div>`));
+    body.appendChild(sec("La investigación falló", `<div class="errbox">${esc(r.error)}</div>`));
   } else if (sentOnly){
     const h = el("div", "sec");
     h.append(sendHistory(r.sends || []));
@@ -1677,21 +1678,21 @@ async function openDrawer(id, opts = {}){
     body.appendChild(emailSection(id, r.email, !!r.queued_at, r.next_language, !!r.approved_at,
                                   r.sends || []));
   } else {
-    if (r.outreach_angle) body.appendChild(sec("Outreach angle", `<div class="angle">${esc(r.outreach_angle)}</div>`));
+    if (r.outreach_angle) body.appendChild(sec("Ángulo de contacto", `<div class="angle">${esc(r.outreach_angle)}</div>`));
     if (r.pain_points?.length){
       const h = r.pain_points.map(p=>`<div class="pain"><div class="p">${esc(p.pain)}</div>
         <div class="ev">${esc(p.evidence)}</div>
-        <div class="sol"><b>Agent →</b> ${esc(p.agent_solution)}</div></div>`).join("");
-      body.appendChild(sec("Pain points an agent could solve", h));
+        <div class="sol"><b>Agente →</b> ${esc(p.agent_solution)}</div></div>`).join("");
+      body.appendChild(sec("Problemas que un agente podría resolver", h));
     }
     if (r.buying_signals?.length)
-      body.appendChild(sec("Buying signals", `<ul class="plain">${r.buying_signals.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`));
+      body.appendChild(sec("Señales de compra", `<ul class="plain">${r.buying_signals.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`));
     if (r.red_flags?.length)
-      body.appendChild(sec("Red flags", `<ul class="plain flags">${r.red_flags.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`));
+      body.appendChild(sec("Alertas", `<ul class="plain flags">${r.red_flags.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`));
     if (r.research_summary)
-      body.appendChild(sec("Research summary", `<div class="summary">${esc(r.research_summary)}</div>`));
+      body.appendChild(sec("Resumen de la investigación", `<div class="summary">${esc(r.research_summary)}</div>`));
     if (r.sources?.length)
-      body.appendChild(sec(`Sources (${r.sources.length})`,
+      body.appendChild(sec(`Fuentes (${r.sources.length})`,
         `<div class="sources">${r.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a>`).join("")}</div>`));
   }
   $("#scrim").classList.add("show"); $("#drawer").classList.add("show");
@@ -1703,26 +1704,26 @@ async function openDrawer(id, opts = {}){
 function followupBar(id, r){
   const bar = el("div", "fu-bar");
   if (r.replied_at){
-    bar.appendChild(el("span", "note", "They replied — answer them in Gmail."));
+    bar.appendChild(el("span", "note", "Han respondido: contéstales en Gmail."));
     return bar;
   }
   if (r.email && r.email.followup){       // opened from Sent while one is pending
-    bar.appendChild(el("span", "note", "A follow-up is already drafted — it's in To do."));
+    bar.appendChild(el("span", "note", "Ya hay un seguimiento redactado: está en Pendientes."));
     return bar;
   }
-  const btn = el("button", "icon-btn primary", "✎ Draft follow-up");
-  btn.title = "Write a short follow-up to send as a reply in this thread (nothing is sent yet)";
+  const btn = el("button", "icon-btn primary", "✎ Redactar seguimiento");
+  btn.title = "Escribe un seguimiento breve para enviar como respuesta en este hilo (aún no se envía nada)";
   btn.onclick = async () => {
-    btn.disabled = true; btn.textContent = "Drafting…";
+    btn.disabled = true; btn.textContent = "Redactando…";
     try {
       const res = await fetch(`/api/prospects/${id}/followup`, {method: "POST"});
       if (!res.ok){ const e = await res.json().catch(()=>({})); throw new Error(e.detail || res.statusText); }
-      toast("Follow-up drafted — it's in To do.");
+      toast("Seguimiento redactado: está en Pendientes.");
       refreshAfterDrawerChange();
       openDrawer(id, {emailOnly: true});
     } catch (e){
-      toast("Couldn't draft a follow-up: " + e.message);
-      btn.disabled = false; btn.textContent = "✎ Draft follow-up";
+      toast("No se pudo redactar el seguimiento: " + e.message);
+      btn.disabled = false; btn.textContent = "✎ Redactar seguimiento";
     }
   };
   bar.appendChild(btn);
@@ -1737,8 +1738,8 @@ function emailSection(id, existing, queued, language, approved, sends){
   // contact"; its draft is kept). Emailed companies stay listed, so no button.
   // A pending follow-up has "Discard follow-up" instead: its draft reverts to
   // the last email sent (the company stays in To do if a follow-up is due).
-  const discard = el("button", "icon-btn", "✕ Discard follow-up");
-  discard.title = "Drop this follow-up draft (nothing is sent)";
+  const discard = el("button", "icon-btn", "✕ Descartar seguimiento");
+  discard.title = "Descarta este borrador de seguimiento (no se envía nada)";
   discard.onclick = async () => {
     discard.disabled = true;
     try {
@@ -1747,12 +1748,12 @@ function emailSection(id, existing, queued, language, approved, sends){
       if (!res.ok){ const e = await res.json().catch(()=>({})); throw new Error(e.detail || res.statusText); }
       flushEmailSave = null;                   // don't autosave over the reverted draft
       closeDrawer();
-      toast("Follow-up discarded.");
+      toast("Seguimiento descartado.");
       refreshAfterDrawerChange();
-    } catch (e){ toast("Couldn't discard: " + e.message); discard.disabled = false; }
+    } catch (e){ toast("No se pudo descartar: " + e.message); discard.disabled = false; }
   };
-  const remove = el("button", "icon-btn", "✕ Remove");
-  remove.title = "Take this company off Active contacts (the draft is kept; re-mark it with ☆ in Research)";
+  const remove = el("button", "icon-btn", "✕ Quitar");
+  remove.title = "Quita esta empresa de los contactos activos (el borrador se conserva; vuelve a marcarla con ☆ en Investigación)";
   remove.onclick = async () => {
     remove.disabled = true;
     try {
@@ -1760,9 +1761,9 @@ function emailSection(id, existing, queued, language, approved, sends){
         headers:{"Content-Type":"application/json"}, body: JSON.stringify({ queued: false })});
       if (!res.ok){ const e = await res.json().catch(()=>({})); throw new Error(e.detail || res.statusText); }
       closeDrawer();
-      toast("Removed from Active contacts.");
+      toast("Quitada de los contactos activos.");
       refreshAfterDrawerChange();
-    } catch (e){ toast("Couldn't remove: " + e.message); remove.disabled = false; }
+    } catch (e){ toast("No se pudo quitar: " + e.message); remove.disabled = false; }
   };
   // Drafting lives in To do ("Draft all" / "Draft N selected"), not here.
   const out = el("div", "email-out");
@@ -1771,11 +1772,11 @@ function emailSection(id, existing, queued, language, approved, sends){
   const tools = el("span", "email-tools");
   if (existing) renderEmail(id, out, existing, tools);
   else out.appendChild(el("div", "email-none",
-    "No draft yet — tick this company in To do and use “Draft selected”."));
+    "Aún no hay borrador: marca esta empresa en Pendientes y usa «Redactar seleccionados»."));
   // EN/ES: the language the next draft (from To do) is written in. Saved on
   // click; the current draft stays as it is until it's redrafted.
   const seg = el("div", "lang-seg");
-  seg.title = "Language for the next draft";
+  seg.title = "Idioma del próximo borrador";
   for (const [val, label] of [["english", "EN"], ["spanish", "ES"]]){
     const b = el("button", "lang-opt" + (val === language ? " on" : ""), label);
     b.onclick = async () => {
@@ -1786,15 +1787,15 @@ function emailSection(id, existing, queued, language, approved, sends){
         if (!res.ok){ const e = await res.json().catch(()=>({})); throw new Error(e.detail || res.statusText); }
         language = val;
         seg.querySelectorAll(".lang-opt").forEach(x => x.classList.toggle("on", x === b));
-      } catch (e){ toast("Couldn't set the language: " + e.message); }
+      } catch (e){ toast("No se pudo cambiar el idioma: " + e.message); }
     };
     seg.appendChild(b);
   }
   // Draft status: "Auto" follows the review; "Approved" marks a draft that
   // broke a rule as ready to send anyway (a new draft or body clears it).
   const status = el("select", "status-sel");
-  status.title = "Approve this draft to send it despite the review's findings";
-  for (const [val, label] of [["auto", "Status: auto (review)"], ["approved", "✓ Approved to send"]]){
+  status.title = "Aprueba este borrador para enviarlo pese a lo que encontró la revisión";
+  for (const [val, label] of [["auto", "Estado: automático (revisión)"], ["approved", "✓ Aprobado para enviar"]]){
     const o = el("option", null, label); o.value = val; status.appendChild(o);
   }
   status.value = approved ? "approved" : "auto";
@@ -1806,11 +1807,11 @@ function emailSection(id, existing, queued, language, approved, sends){
       if (!res.ok){ const e = await res.json().catch(()=>({})); throw new Error(e.detail || res.statusText); }
       const data = await res.json();
       approved = want;
-      toast(!want ? "Status follows the review again."
-          : data.status === "no-contact" ? "Approved — find a contact address to send it."
-          : "Approved — ready to send.");
+      toast(!want ? "El estado vuelve a seguir la revisión."
+          : data.status === "no-contact" ? "Aprobado: busca una dirección de contacto para enviarlo."
+          : "Aprobado: listo para enviar.");
       refreshAfterDrawerChange();
-    } catch (e){ toast("Couldn't change the status: " + e.message); status.value = approved ? "approved" : "auto"; }
+    } catch (e){ toast("No se pudo cambiar el estado: " + e.message); status.value = approved ? "approved" : "auto"; }
   };
 
   const unsent = !(existing && existing.sent_at);
@@ -1842,16 +1843,16 @@ function renderEmail(id, out, email, tools){
   wrap.appendChild(status);
   function drawStatus(){
     const bits = [];
-    if (email.followup) bits.push("Follow-up");
-    if (email.generated_at) bits.push("Saved draft · " + email.generated_at.slice(0, 10));
-    if (email.language) bits.push(email.language.charAt(0).toUpperCase() + email.language.slice(1));
+    if (email.followup) bits.push("Seguimiento");
+    if (email.generated_at) bits.push("Borrador guardado · " + email.generated_at.slice(0, 10));
+    if (email.language) bits.push({english: "Inglés", spanish: "Español"}[email.language] || email.language);
     status.innerHTML = esc(bits.join(" · "));
     if (email.scheduled_at)
       status.appendChild(el("span", "sched-pill", "◷ " + localStamp(email.scheduled_at)));
     if (email.sent_at){
-      status.appendChild(el("span", "sent-pill", "✓ Sent " + email.sent_at.slice(0, 10)));
+      status.appendChild(el("span", "sent-pill", "✓ Enviado " + email.sent_at.slice(0, 10)));
       if (email.replied_at)
-        status.appendChild(el("span", "reply-pill", "↩ Replied " + email.replied_at.slice(0, 10)));
+        status.appendChild(el("span", "reply-pill", "↩ Respondido " + email.replied_at.slice(0, 10)));
     }
   }
 
@@ -1859,19 +1860,19 @@ function renderEmail(id, out, email, tools){
   const cardHost = el("div", "contact-host");
   wrap.appendChild(cardHost);
 
-  const subjWrap = el("div", "email-subj", `<span class="k">Subject</span>`);
+  const subjWrap = el("div", "email-subj", `<span class="k">Asunto</span>`);
   const subjInput = el("input", "subjtext");
   subjInput.type = "text"; subjInput.value = email.subject || "";
-  subjInput.placeholder = "Subject line…";
+  subjInput.placeholder = "Asunto…";
   if (email.followup){                           // it must match the thread's to stay in it
     subjInput.readOnly = true;
-    subjInput.title = "A follow-up keeps the thread's subject";
+    subjInput.title = "Un seguimiento mantiene el asunto del hilo";
   }
   // New subject only: written against the body as it is in the editor now.
-  const redo = el("button", "icon-btn", "↻ New subject");
-  redo.title = "Write a new subject for this email (the body stays as it is)";
+  const redo = el("button", "icon-btn", "↻ Nuevo asunto");
+  redo.title = "Escribe un asunto nuevo para este correo (el cuerpo no cambia)";
   redo.onclick = async () => {
-    redo.disabled = true; const was = redo.textContent; redo.textContent = "Drafting…";
+    redo.disabled = true; const was = redo.textContent; redo.textContent = "Redactando…";
     try {
       const res = await fetch(`/api/prospects/${id}/email/subject`, {method:"POST",
         headers:{"Content-Type":"application/json"},
@@ -1881,7 +1882,7 @@ function renderEmail(id, out, email, tools){
       subjInput.value = email.subject = data.subject;
       queueSave();                               // stores any unsaved body edits too
       refreshAfterDrawerChange();
-    } catch (e){ toast("Couldn't draft a subject: " + e.message); }
+    } catch (e){ toast("No se pudo redactar un asunto: " + e.message); }
     finally { redo.disabled = false; redo.textContent = was; }
   };
   subjWrap.append(subjInput);
@@ -1899,15 +1900,15 @@ function renderEmail(id, out, email, tools){
     clearTimeout(saveT); saveT = null;
     const subject = subjInput.value, body = ta.value, key = subject + "\0" + body;
     if (key === saved) return;
-    saveNote.textContent = "Saving…";
+    saveNote.textContent = "Guardando…";
     try {
       const res = await fetch(`/api/prospects/${id}/email`, {method:"PUT",
         headers:{"Content-Type":"application/json"}, body: JSON.stringify({ subject, body })});
       if (!res.ok){ const e = await res.json().catch(()=>({})); throw new Error(e.detail || res.statusText); }
       saved = key; email.subject = subject; email.body = body;
-      if (subjInput.value + "\0" + ta.value === key) saveNote.textContent = "Saved";
+      if (subjInput.value + "\0" + ta.value === key) saveNote.textContent = "Guardado";
       refreshAfterDrawerChange();
-    } catch (e){ saveNote.textContent = "Not saved — " + e.message; }
+    } catch (e){ saveNote.textContent = "No guardado: " + e.message; }
   }
   function queueSave(){ clearTimeout(saveT); saveT = setTimeout(saveEdits, 800); }
   subjInput.oninput = () => { saveNote.textContent = ""; queueSave(); };
@@ -1917,10 +1918,10 @@ function renderEmail(id, out, email, tools){
 
   // New body only: written for the subject in the editor, reviewed like a full
   // draft, and stored with that subject — then the email is redrawn with it.
-  const newBody = el("button", "icon-btn", "↻ New body");
-  newBody.title = "Write a new body for this email (the subject stays as it is)";
+  const newBody = el("button", "icon-btn", "↻ Nuevo cuerpo");
+  newBody.title = "Escribe un cuerpo nuevo para este correo (el asunto no cambia)";
   newBody.onclick = async () => {
-    newBody.disabled = true; const was = newBody.textContent; newBody.textContent = "Drafting…";
+    newBody.disabled = true; const was = newBody.textContent; newBody.textContent = "Redactando…";
     clearTimeout(saveT); saveT = null;          // the request carries the editor's text
     try {
       const res = await fetch(`/api/prospects/${id}/email/body`, {method:"POST",
@@ -1932,7 +1933,7 @@ function renderEmail(id, out, email, tools){
                             review: data.review}, tools);
       refreshAfterDrawerChange();
     } catch (e){
-      toast("Couldn't draft a new body: " + e.message);
+      toast("No se pudo redactar un cuerpo nuevo: " + e.message);
       newBody.disabled = false; newBody.textContent = was;
       queueSave();                              // keep any edits from before the click
     }
@@ -1959,24 +1960,24 @@ function renderEmail(id, out, email, tools){
   // offer the way back rather than letting edits fail on save.
   if (email.scheduled_at){
     subjInput.readOnly = ta.readOnly = true;
-    ta.title = subjInput.title = "Queued — cancel it to edit this email";
+    ta.title = subjInput.title = "Programado: cancélalo para editar este correo";
     tools.replaceChildren(contactSlot);           // no redrafting while queued
     const bar = el("div", "sched-bar");
     bar.appendChild(el("div", "txt",
-      `Queued for <b>${esc(localStamp(email.scheduled_at))}</b> — it goes out from the scheduler, even with this laptop closed.`));
-    const unsched = el("button", "icon-btn", "✕ Cancel");
-    unsched.title = "Take it off the scheduler so you can edit it, then queue it again";
+      `Programado para el <b>${esc(localStamp(email.scheduled_at))}</b>: sale desde el programador, aunque este portátil esté cerrado.`));
+    const unsched = el("button", "icon-btn", "✕ Cancelar");
+    unsched.title = "Sácalo del programador para poder editarlo y luego vuelve a programarlo";
     unsched.onclick = async () => {
       unsched.disabled = true;
       try {
         const res = await fetch(`/api/prospects/${id}/schedule`, {method: "DELETE"});
         if (!res.ok){ const e = await res.json().catch(()=>({})); throw new Error(e.detail || res.statusText); }
         renderEmail(id, out, {...email, scheduled_at: null, scheduler_job_id: null}, tools);
-        toast("Taken off the queue — the draft is editable again.");
+        toast("Quitado de la cola: el borrador se puede editar otra vez.");
         refreshAfterDrawerChange();
       } catch (e){
         // Most likely it already went out; a refresh will show it in Sent.
-        toast("Couldn't cancel: " + e.message);
+        toast("No se pudo cancelar: " + e.message);
         unsched.disabled = false;
         refreshAfterDrawerChange();
       }
@@ -1996,9 +1997,9 @@ function renderEmail(id, out, email, tools){
 // open unless openFirst is false.
 function sendHistory(sends, openFirst = true){
   const h = el("div", "send-hist");
-  if (!sends.length){ h.appendChild(el("div", "hh", "Nothing sent yet")); return h; }
-  h.appendChild(el("div", "hh", sends.length === 1 ? "Sent once"
-    : "Sent " + sends.length + " times"));
+  if (!sends.length){ h.appendChild(el("div", "hh", "Aún no se ha enviado nada")); return h; }
+  h.appendChild(el("div", "hh", sends.length === 1 ? "Enviado una vez"
+    : "Enviado " + sends.length + " veces"));
   sends.forEach((sd, i) => {
     const item = el("div", "sh");
     const head = el("div", "sh-head");
@@ -2007,9 +2008,9 @@ function sendHistory(sends, openFirst = true){
     head.appendChild(el("span", "date", (sd.sent_at || "").slice(0, 10)));
     if (sd.contact_email) head.appendChild(el("span", "to", esc(sd.contact_email)));
     head.appendChild(el("span", sd.replied_at ? "rep" : "wait",
-      sd.replied_at ? "↩ replied " + sd.replied_at.slice(0, 10) : "awaiting reply"));
+      sd.replied_at ? "↩ respondió el " + sd.replied_at.slice(0, 10) : "esperando respuesta"));
     const bodyEl = el("div", "sh-body"); bodyEl.hidden = !open;
-    bodyEl.appendChild(el("div", "subj", esc(sd.subject || "(no subject)")));
+    bodyEl.appendChild(el("div", "subj", esc(sd.subject || "(sin asunto)")));
     bodyEl.appendChild(el("div", "snap", esc(sd.body || "")));
     head.onclick = () => {
       bodyEl.hidden = !bodyEl.hidden;
@@ -2028,10 +2029,10 @@ function reviewPanel(rv, email){
   const warn = !!rv.error || remaining.length > 0 || rv.skipped;
   const box = el("div", "review " + (warn ? "warn" : "ok"));
   let title;
-  if (rv.error) title = "⚠ Not reviewed — " + rv.error.split("\n")[0];
-  else if (rv.skipped) title = remaining.length ? `⚠ Review off · ${plural(remaining.length, "rule", "rules")} broken` : "Review off · checks passed";
-  else if (remaining.length) title = `⚠ Reviewed · ${plural(remaining.length, "rule", "rules")} still broken`;
-  else title = issues.length ? `✓ Reviewed · Claude fixed ${plural(issues.length, "thing", "things")}` : "✓ Reviewed · no changes needed";
+  if (rv.error) title = "⚠ Sin revisar: " + rv.error.split("\n")[0];
+  else if (rv.skipped) title = remaining.length ? `⚠ Revisión desactivada · ${plural(remaining.length, "regla incumplida", "reglas incumplidas")}` : "Revisión desactivada · comprobaciones superadas";
+  else if (remaining.length) title = `⚠ Revisado · ${plural(remaining.length, "regla sigue incumplida", "reglas siguen incumplidas")}`;
+  else title = issues.length ? `✓ Revisado · Claude corrigió ${plural(issues.length, "cosa", "cosas")}` : "✓ Revisado · no hizo falta cambiar nada";
   const head = el("div", "rv-head", `<span class="caret">▸</span><span>${esc(title)}</span>`);
   if (rv.model) head.appendChild(el("span", "rv-meta", esc(rv.model)));
   const body = el("div", "rv-body"); body.hidden = !warn;
@@ -2042,13 +2043,13 @@ function reviewPanel(rv, email){
     body.appendChild(el("h5", null, esc(h)));
     body.appendChild(el("ul", null, items.map(i => `<li><b>${esc(i.rule)}</b> ${esc(i.detail)}</li>`).join("")));
   };
-  list("Still broken", remaining);
-  list("Fixed by Claude", issues);
+  list("Sigue incumplido", remaining);
+  list("Corregido por Claude", issues);
   if (rv.changed && rv.original){
-    body.appendChild(el("h5", null, "Changes from the original draft"));
+    body.appendChild(el("h5", null, "Cambios respecto al borrador original"));
     const d = el("div", "diff");
-    d.innerHTML = wordDiff(`Subject: ${rv.original.subject}\n\n${rv.original.body}`,
-                           `Subject: ${email.subject}\n\n${email.body}`);
+    d.innerHTML = wordDiff(`Asunto: ${rv.original.subject}\n\n${rv.original.body}`,
+                           `Asunto: ${email.subject}\n\n${email.body}`);
     body.appendChild(d);
   }
   box.append(head, body);
@@ -2085,14 +2086,14 @@ function refreshAfterDrawerChange(){
 function contactCard(contact, id, onSave){
   const found = contact && contact.email;
   const c = el("div", "email-contact" + (found ? "" : " none"));
-  const edit = el("button", "contact-edit", found ? "Edit" : "✎ Add by hand");
-  edit.title = found ? "Correct these contact details by hand" : "Type the contact details yourself";
+  const edit = el("button", "contact-edit", found ? "Editar" : "✎ Añadir a mano");
+  edit.title = found ? "Corrige estos datos de contacto a mano" : "Escribe tú los datos de contacto";
   edit.onclick = () => c.replaceWith(contactForm(contact, id, onSave));
 
   if (found){
     const addr = el("a", "contact-to", esc(contact.email));
     addr.href = "mailto:" + encodeURIComponent(contact.email);
-    c.append(el("span", "k", "Send to"), addr);
+    c.append(el("span", "k", "Enviar a"), addr);
     const meta = [];
     if (contact.phone) meta.push(esc(contact.phone));
     if (contact.website){
@@ -2100,11 +2101,11 @@ function contactCard(contact, id, onSave){
       meta.push(`<a href="${esc(w)}" target="_blank" rel="noopener">${esc(contact.website)}</a>`);
     }
     if (contact.source)
-      meta.push(`<a href="${esc(contact.source)}" target="_blank" rel="noopener">source</a>`);
+      meta.push(`<a href="${esc(contact.source)}" target="_blank" rel="noopener">fuente</a>`);
     c.appendChild(edit);
     if (meta.length) c.appendChild(el("span", "contact-meta", meta.join(" · ")));
   } else {
-    c.append(el("span", "contact-empty", "No contact address found."), edit);
+    c.append(el("span", "contact-empty", "No se encontró dirección de contacto."), edit);
   }
   return c;
 }
@@ -2115,9 +2116,9 @@ function contactCard(contact, id, onSave){
 function contactForm(contact, id, onSave){
   const f = el("div", "email-contact editing");
   const fields = {};
-  for (const [key, label, ph] of [["email", "Send to", "name@company.com"],
-                                  ["phone", "Phone", "+34 …"],
-                                  ["website", "Website", "company.com"]]){
+  for (const [key, label, ph] of [["email", "Enviar a", "nombre@empresa.com"],
+                                  ["phone", "Teléfono", "+34 …"],
+                                  ["website", "Web", "empresa.com"]]){
     const row = el("label", "contact-field", `<span class="k">${label}</span>`);
     const inp = el("input"); inp.type = "text"; inp.placeholder = ph;
     inp.value = (contact && contact[key]) || "";
@@ -2125,8 +2126,8 @@ function contactForm(contact, id, onSave){
   }
   const err = el("div", "contact-err");
   const actions = el("div", "contact-actions");
-  const save = el("button", "icon-btn primary", "Save");
-  const cancel = el("button", "icon-btn", "Cancel");
+  const save = el("button", "icon-btn primary", "Guardar");
+  const cancel = el("button", "icon-btn", "Cancelar");
   cancel.onclick = () => f.replaceWith(contactCard(contact, id, onSave));
   save.onclick = async () => {
     save.disabled = cancel.disabled = true; err.textContent = "";
@@ -2137,7 +2138,7 @@ function contactForm(contact, id, onSave){
                                website: fields.website.value })});
       if (!res.ok){ const e = await res.json().catch(()=>({})); throw new Error(e.detail || res.statusText); }
       const data = await res.json();
-      toast(data.contact ? "Contact saved." : "Contact cleared.");
+      toast(data.contact ? "Contacto guardado." : "Contacto borrado.");
       onSave(data.contact || null);
     } catch (e){
       err.textContent = e.message;
@@ -2154,27 +2155,27 @@ function contactForm(contact, id, onSave){
 // The drawer toolbar's contact search: "New contact info" once one is known,
 // else "Find contact". `onFound` gets the new contact (or null) to redraw with.
 function contactButton(id, contact, onFound){
-  const btn = el("button", "icon-btn", contact && contact.email ? "↻ New contact info" : "🔍 Find contact");
+  const btn = el("button", "icon-btn", contact && contact.email ? "↻ Nuevo contacto" : "🔍 Buscar contacto");
   btn.onclick = async () => {
-    btn.disabled = true; const was = btn.textContent; btn.textContent = "Searching…";
+    btn.disabled = true; const was = btn.textContent; btn.textContent = "Buscando…";
     try {
       const res = await fetch(`/api/prospects/${id}/contact`, {method:"POST"});
       if (!res.ok){ const e = await res.json().catch(()=>({})); throw new Error(e.detail || res.statusText); }
       const data = await res.json();
       toast(data.contact && data.contact.email
-        ? "Found: " + data.contact.email
-        : "No address found — try the company's website.");
+        ? "Encontrado: " + data.contact.email
+        : "No se encontró dirección: prueba en la web de la empresa.");
       onFound(data.contact || null);
-    } catch (e){ toast("Contact search failed: " + e.message); btn.disabled = false; btn.textContent = was; }
+    } catch (e){ toast("Falló la búsqueda de contacto: " + e.message); btn.disabled = false; btn.textContent = was; }
   };
   return btn;
 }
 
 function notesSection(id, notes, onSaved){
-  const s = el("div", "sec notes", `<h4>Your notes</h4>`);
-  const ta = el("textarea"); ta.placeholder = "Add a note — outreach status, context, reminders…"; ta.value = notes;
+  const s = el("div", "sec notes", `<h4>Tus notas</h4>`);
+  const ta = el("textarea"); ta.placeholder = "Añade una nota: cómo fue la llamada, contexto, recordatorios…"; ta.value = notes;
   const actions = el("div", "notes-actions");
-  const save = el("button", "icon-btn primary", "Save note");
+  const save = el("button", "icon-btn primary", "Guardar nota");
   const status = el("span", "notes-saved");
   save.onclick = async () => {
     save.disabled = true; const prev = ta.value;
@@ -2182,8 +2183,8 @@ function notesSection(id, notes, onSaved){
       const res = await fetch(`/api/prospects/${id}/notes`, {method:"PUT",
         headers:{"Content-Type":"application/json"}, body: JSON.stringify({ notes: prev })});
       if (!res.ok){ const e = await res.json().catch(()=>({})); throw new Error(e.detail || res.statusText); }
-      status.textContent = "Saved"; toast("Note saved."); onSaved?.(prev);
-    } catch (e){ toast("Couldn't save note: " + e.message); }
+      status.textContent = "Guardada"; toast("Nota guardada."); onSaved?.(prev);
+    } catch (e){ toast("No se pudo guardar la nota: " + e.message); }
     finally { save.disabled = false; }
   };
   ta.oninput = () => { status.textContent = ""; };
@@ -2202,15 +2203,15 @@ addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
 $("#d-delete").onclick = async () => {
   const id = openDrawer._id, name = $("#d-company").textContent;
   if (id == null) return;
-  if (!confirm(`Delete “${name}” from the results? This can't be undone.`)) return;
+  if (!confirm(`¿Borrar «${name}» de los resultados? No se puede deshacer.`)) return;
   const btn = $("#d-delete"); btn.disabled = true;
   try {
     const res = await fetch("/api/prospects/" + id, {method:"DELETE"});
     if (!res.ok){ const e = await res.json().catch(()=>({})); throw new Error(e.detail || res.statusText); }
     closeDrawer();
-    toast("Entry deleted.");
+    toast("Ficha borrada.");
     loadStats(); if (isResultsView(state.tab)) loadGroups(state.tab);
-  } catch (e){ toast("Couldn't delete: " + e.message); }
+  } catch (e){ toast("No se pudo borrar: " + e.message); }
   finally { btn.disabled = false; }
 };
 
@@ -2227,33 +2228,33 @@ let searchT; $("#search").oninput = e => { clearTimeout(searchT); state.q = e.ta
 // --- niche suggestion (tab 1) ---
 $("#nicheBtn").onclick = async () => {
   const location = $("#cityInput").value.trim();
-  if (!location){ toast("Enter a city first."); return; }
+  if (!location){ toast("Escribe primero una ciudad."); return; }
   const btn = $("#nicheBtn"), box = $("#nicheResults");
-  btn.disabled = true; btn.textContent = "✦ Thinking…"; box.innerHTML = "";
+  btn.disabled = true; btn.textContent = "✦ Pensando…"; box.innerHTML = "";
   try {
     const res = await fetch("/api/niches", {method:"POST", headers:{"Content-Type":"application/json"},
       body: JSON.stringify({ location, count: +$("#cityCount").value || 8 })});
     if (!res.ok){ const e = await res.json().catch(()=>({})); throw new Error(e.detail || res.statusText); }
     renderNiches((await res.json()).niches, location);
-  } catch (e){ toast("Couldn't suggest niches: " + e.message); }
-  finally { btn.disabled = false; btn.textContent = "✦ Suggest niches"; }
+  } catch (e){ toast("No se pudieron sugerir nichos: " + e.message); }
+  finally { btn.disabled = false; btn.textContent = "✦ Sugerir nichos"; }
 };
 $("#cityInput").addEventListener("keydown", e => { if (e.key === "Enter") $("#nicheBtn").click(); });
 
 function renderNiches(niches, location){
   const box = $("#nicheResults"); box.innerHTML = "";
   if (!niches || !niches.length){
-    box.innerHTML = `<span class="nf-note">No niches came back for “${esc(location)}”. Try a bigger city or region.</span>`;
+    box.innerHTML = `<span class="nf-note">No salió ningún nicho para «${esc(location)}». Prueba con una ciudad o región más grande.</span>`;
     return;
   }
-  box.appendChild(el("span","nf-note",`${niches.length} niches for ${esc(location)} — click one to research it:`));
+  box.appendChild(el("span","nf-note",`${niches.length} nichos para ${esc(location)}. Haz clic en uno para investigarlo:`));
   for (const n of niches){
     const chip = el("button","niche-chip",`<span class="plus">+</span><span class="txt">${esc(n.niche)}</span>`);
     chip.title = [n.why, n.local_angle].filter(Boolean).join("\n\n");
     chip.onclick = () => {
       switchTab("niche");
       const q = $("#nicheQuery"); q.value = n.niche; q.focus();
-      toast("Niche loaded — set a count and run discovery.");
+      toast("Nicho cargado: elige cuántas empresas y lanza la búsqueda.");
     };
     box.appendChild(chip);
   }
@@ -2262,7 +2263,7 @@ function renderNiches(niches, location){
 // --- launching runs ---
 $("#nicheRunBtn").onclick = () => startRun("niche", {
   kind: "discover", query: $("#nicheQuery").value.trim(), count: +$("#nicheCount").value || 8,
-  btn: $("#nicheRunBtn"), empty: "Enter a niche to research first.",
+  btn: $("#nicheRunBtn"), empty: "Escribe primero un nicho para investigar.",
 });
 $("#nicheQuery").addEventListener("keydown", e => { if (e.key === "Enter") $("#nicheRunBtn").click(); });
 
@@ -2272,7 +2273,7 @@ $("#companyRunBtn").onclick = () => {
     kind: "companies", query: $("#companyQuery").value.trim(),
     count: Math.min(Math.max(names.length, 1), 50),
     thorough: $("#companyThorough").checked,
-    btn: $("#companyRunBtn"), empty: "Enter at least one company name.",
+    btn: $("#companyRunBtn"), empty: "Escribe al menos un nombre de empresa.",
   });
 };
 $("#companyQuery").addEventListener("keydown", e => { if (e.key === "Enter") $("#companyRunBtn").click(); });
@@ -2288,7 +2289,7 @@ async function startRun(tab, o){
     const { run_id } = await res.json();
     await loadGroups(tab);                 // the new run shows immediately as a group
     pollRun(tab, run_id, o.btn);
-  } catch (e){ toast("Couldn't start run: " + e.message); o.btn.disabled = false; }
+  } catch (e){ toast("No se pudo lanzar la búsqueda: " + e.message); o.btn.disabled = false; }
 }
 
 // Find a run by id in either tab's payload — companies group by run, niche by
@@ -2311,7 +2312,7 @@ function pollRun(tab, runId, btn){
     const run = findRunById(tab, runId);
     if (!run || run.status === "running") return;
     clearInterval(polls[tab]); btn.disabled = false;
-    toast(run.status === "error" ? (run.error || "Run failed") : "Run complete.");
+    toast(run.status === "error" ? (run.error || "La búsqueda falló") : "Búsqueda terminada.");
     loadStats();
   }, 2500);
 }
@@ -2324,15 +2325,15 @@ async function loadBudget(refresh){
   b.hidden = false;
   const money = v => "$" + v.toFixed(2);
   if (r.remaining == null){
-    b.innerHTML = `${money(r.spend)}<span class="lbl"> LLM spend</span>`;
+    b.innerHTML = `${money(r.spend)}<span class="lbl"> gastado en LLM</span>`;
     b.className = "budget";
   } else {
-    b.innerHTML = `${money(r.remaining)}<span class="lbl"> of ${money(r.max_budget)} LLM budget left</span>`;
+    b.innerHTML = `${money(r.remaining)}<span class="lbl"> de ${money(r.max_budget)} de presupuesto LLM restante</span>`;
     b.className = "budget" + (r.remaining <= 0 ? " out"
       : r.remaining < Math.max(1, r.max_budget * .2) ? " low" : "");
   }
-  b.title = `LiteLLM key budget, shared by all models. Spent ${money(r.spend)}`
-    + (r.max_budget != null ? ` of ${money(r.max_budget)}` : "") + ". Click to refresh.";
+  b.title = `Presupuesto de la clave de LiteLLM, compartido por todos los modelos. Gastado: ${money(r.spend)}`
+    + (r.max_budget != null ? ` de ${money(r.max_budget)}` : "") + ". Haz clic para actualizar.";
 }
 $("#budget").onclick = () => loadBudget(true);
 

@@ -67,10 +67,11 @@ def _flag_lines(red_flags: str | None) -> str:
 
 
 def estimate_size(one_line: str | None, summary: str | None, red_flags: str | None) -> str | None:
-    """A short label like "27 people", "10–15 people" or "800 in group", or None."""
+    """A short label like "27 personas", "10–15 personas" or "800 en el grupo", or None."""
     figures = [*_figures(summary, 0), *_figures(one_line, 2), *_figures(_flag_lines(red_flags), 2)]
     if not figures:
         return None
     _, group, _, lo, hi = max(figures, key=lambda f: (f[0], f[2]))
-    count = f"{lo:,}" if hi is None else f"{lo:,}–{hi:,}"
-    return f"{count} in group" if group else f"{count} people"
+    # Spanish thousands separator: 1.200, not 1,200.
+    count = (f"{lo:,}" if hi is None else f"{lo:,}–{hi:,}").replace(",", ".")
+    return f"{count} en el grupo" if group else f"{count} personas"
