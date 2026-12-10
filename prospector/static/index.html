@@ -494,6 +494,58 @@
   .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px;
     vertical-align: baseline; }
 
+  /* calls: companies beside the niche's call guide */
+  .star { display: none; }
+  .calls-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .calls-bar label { font-size: 12px; color: var(--muted); }
+  .calls-bar select { font: inherit; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--hairline); border-radius: 8px; padding: 7px 10px; max-width: 100%; }
+  .calls-count { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .calls-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 16px; align-items: start; }
+  .crow { border-bottom: 1px solid var(--hairline-2); }
+  .crow:last-child { border-bottom: 0; }
+  .crow-head { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: start;
+    padding: 11px 2px; cursor: pointer; }
+  .crow-head:hover .crow-name { color: var(--accent); }
+  .crow-name { all: unset; font-weight: 600; cursor: pointer; }
+  .crow-name:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .csize { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-left: 8px; white-space: nowrap; }
+  .crow-line { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+  .crow-phone { text-align: right; font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+  .crow-phone a { font-weight: 600; text-decoration: none; }
+  .crow-phone .none { color: var(--muted); font-size: 12px; }
+  .ctags { display: flex; gap: 5px; justify-content: flex-end; flex-wrap: wrap; margin-top: 3px; }
+  .ctag { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+  .ctag.ok { color: var(--tier-a); } .ctag.warn { color: var(--tier-c); } .ctag.stop { color: var(--tier-d); }
+  .crow-note { font-size: 12px; color: var(--accent-ink); margin-top: 3px; }
+  .crow-card { padding: 2px 2px 14px 32px; }
+  .crow-card .k { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 10px 0 2px; }
+  .crow-card p { margin: 0; font-size: 13px; }
+  .crow-card .sec { padding: 0; border: 0; margin-top: 10px; }
+  .crow-card textarea { width: 100%; min-height: 72px; }
+  .crow-card .full { margin-top: 10px; }
+  .guide { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
+  .guide h2 { margin-bottom: 2px; }
+  .guide .gbasis { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+  .guide .gsum { font-size: 13px; margin: 0 0 12px; }
+  .gsec { border-top: 1px solid var(--hairline-2); padding: 8px 0; }
+  .gsec > summary { font-weight: 650; cursor: pointer; }
+  .guide .say { margin: 8px 0; padding: 8px 11px; border-left: 3px solid var(--accent); font-size: 13.5px;
+    background: color-mix(in srgb, var(--accent) 7%, var(--surface)); border-radius: 0 7px 7px 0; }
+  .guide .slot { color: var(--tier-c); font-weight: 600; }
+  .guide .gnote { font-size: 12.5px; color: var(--ink-2); margin: 8px 0; }
+  .guide h5 { font-size: 12.5px; margin: 8px 0 2px; }
+  .guide ul { margin: 6px 0; padding-left: 18px; font-size: 13px; }
+  .guide li { margin: 3px 0; }
+  .objection { margin: 6px 0; }
+  .objection > summary { cursor: pointer; font-size: 13px; }
+  .calls-empty { font-size: 13px; color: var(--muted); padding: 14px 2px; margin: 0; }
+  .archived-note { font-size: 13px; color: var(--ink-2); margin: 0 0 14px; }
+  @media (max-width: 900px) {
+    .calls-grid { grid-template-columns: minmax(0, 1fr); }
+    .guide { position: static; max-height: none; }
+  }
+
   /* drawer footer / danger */
   .drawer .dfoot { margin-top: auto; padding: 14px 22px; border-top: 1px solid var(--hairline);
                    display: flex; justify-content: flex-end; background: var(--surface); }
@@ -611,13 +663,31 @@
   <!-- Tab 3: Outreach -->
   <section class="tabpane" id="pane-outreach">
     <div class="subtabs" id="o-subtabs">
-      <button class="chip" data-sub="todo">To do <span class="tnum" id="cnt-queue"></span></button>
-      <button class="chip" data-sub="sent">Sent <span class="tnum" id="cnt-sent"></span></button>
-      <button class="chip" data-sub="blocked">Blocked drafts <span class="tnum" id="cnt-blocked"></span></button>
-      <button class="chip" data-sub="stats">Statistics</button>
+      <button class="chip" data-sub="calls">Calls</button>
+      <button class="chip" data-sub="sent">Sent · archived <span class="tnum" id="cnt-sent"></span></button>
+      <button class="chip" data-sub="stats">Statistics · archived</button>
+      <!-- Email drafting is archived: these views stay in the page, unreachable, so restoring it is a small change. -->
+      <button class="chip" data-sub="todo" style="display:none">To do <span class="tnum" id="cnt-queue"></span></button>
+      <button class="chip" data-sub="blocked" style="display:none">Blocked drafts <span class="tnum" id="cnt-blocked"></span></button>
+    </div>
+
+    <div class="subpane" id="o-sub-calls">
+      <div class="calls-bar">
+        <label for="c-niche">Niche</label>
+        <select id="c-niche"></select>
+        <span class="calls-count" id="c-count"></span>
+      </div>
+      <div class="calls-grid">
+        <div class="panel calls-list">
+          <h2>Companies</h2>
+          <div id="c-companies"></div>
+        </div>
+        <aside class="panel guide" id="c-guide"></aside>
+      </div>
     </div>
 
     <div class="subpane" id="o-sub-stats">
+    <p class="archived-note">Email sending is archived. This is the history of what went out; nothing can be drafted or sent from here.</p>
     <div id="gmail-status"></div>
     <div class="ostats">
       <div class="ostat accent"><div class="k">Sent today</div><div class="v" id="o-today">—</div></div>
@@ -659,6 +729,7 @@
     </div>
 
     <div class="subpane" id="o-sub-sent">
+    <p class="archived-note">Email sending is archived. This is the history of what went out; nothing can be drafted or sent from here.</p>
     <div class="panel">
       <h2>Sent</h2>
       <div class="scroll"><table class="otable oqueue" data-list="sent">
@@ -693,6 +764,7 @@
       <span class="num" id="d-score">—</span>
       <div class="meter"><i id="d-meter"></i></div>
       <span class="conf">conf <b id="d-conf">—</b></span>
+      <span class="csize" id="d-size" title="Estimated from the research"></span>
     </div>
   </div>
   <div class="dbody" id="d-body"></div>
@@ -746,7 +818,7 @@ function switchTab(tab){
     document.querySelectorAll("#pane-research .subpane").forEach(p => p.classList.toggle("on", p.id === "view-" + tab));
   }
   $("#filters").style.display = isResultsView(tab) ? "" : "none";
-  location.hash = tab === "outreach" ? (state.osub !== "todo" ? "outreach/" + state.osub : "outreach")
+  location.hash = tab === "outreach" ? (state.osub !== "calls" ? "outreach/" + state.osub : "outreach")
                 : tab === "niche" ? "research"
                 : tab === "companies" ? "research/companies"
                 : tab === "rstats" ? "research/stats" : tab;
@@ -759,10 +831,8 @@ function switchTab(tab){
   } else if (tab === "rstats"){
     loadStats();
   } else if (tab === "outreach"){
-    loadOutreach();
-    // Catch up on anything the scheduler sent while this tab was closed, so
-    // opening Outreach is enough to see the weekend's mail land in Sent.
-    reconcileScheduled();
+    loadCalls();
+    loadOutreach();   // the archived Sent and Statistics views
   }
 }
 
@@ -781,6 +851,138 @@ async function loadStats(){
   }
 }
 
+// --- calls ---
+// The Outreach tab's main view: pick a niche, see its companies and numbers on
+// the left and its call guide on the right, both visible during a call.
+const callState = { niche: null };
+const isMobilePhone = p => /^[67]/.test(p.replace(/\D/g, "").replace(/^(0034|34)(?=\d{9}$)/, ""));
+const fillSlots = s => esc(s).replace(/\[[^\]]+\]/g, m => `<span class="slot">${m}</span>`);
+
+$("#c-niche").onchange = e => { callState.niche = +e.target.value; loadNiche(callState.niche); };
+
+async function loadCalls(){
+  let niches;
+  try { niches = await fetch("/api/calls/niches").then(r=>r.json()); }
+  catch { toast("Couldn't load the call list."); return; }
+  const select = $("#c-niche"); select.innerHTML = "";
+  for (const n of niches){
+    const opt = el("option", null, esc(`${n.name} · ${plural(n.with_phone, "number", "numbers")}${n.has_guide ? " · guide" : ""}`));
+    opt.value = n.id; select.appendChild(opt);
+  }
+  if (!niches.some(n => n.id === callState.niche)) callState.niche = niches[0]?.id ?? null;
+  if (callState.niche == null){
+    $("#c-companies").innerHTML = "<p class='calls-empty'>No researched companies yet.</p>";
+    return;
+  }
+  select.value = callState.niche;
+  loadNiche(callState.niche);
+}
+
+async function loadNiche(id){
+  let d;
+  try { d = await fetch("/api/calls/niches/" + id).then(r=>r.json()); }
+  catch { toast("Couldn't load that niche."); return; }
+  if (id !== callState.niche) return;   // the picker moved on while this loaded
+  const dial = d.companies.filter(c => c.phone).length;
+  $("#c-count").textContent = `${plural(d.companies.length, "company", "companies")}, ${dial} with a number`;
+  const host = $("#c-companies"); host.innerHTML = "";
+  d.companies.forEach(c => host.appendChild(callRow(c)));
+  renderGuide(d.guide);
+}
+
+function phoneCell(c){
+  const cell = el("div", "crow-phone");
+  if (!c.phone){ cell.appendChild(el("span", "none", "no number")); }
+  else {
+    const a = el("a", null, esc(c.phone));
+    a.href = "tel:" + c.phone.replace(/[^\d+]/g, "");
+    a.onclick = e => e.stopPropagation();
+    cell.appendChild(a);
+  }
+  const tags = el("div", "ctags");
+  if (c.phone && isMobilePhone(c.phone)) tags.appendChild(el("span", "ctag stop", "mobile · don't call"));
+  if (c.phone_status === "confirmed") tags.appendChild(el("span", "ctag ok", "✓ on their site"));
+  if (c.phone_status === "unconfirmed") tags.appendChild(el("span", "ctag warn", "unconfirmed"));
+  if (c.emailed) tags.appendChild(el("span", "ctag", "emailed"));
+  if (tags.children.length) cell.appendChild(tags);
+  return cell;
+}
+
+function callRow(c){
+  const row = el("div", "crow"), head = el("div", "crow-head");
+  const tier = el("span", "tier " + tierClass(c.tier), esc(tierLabel(c.tier)));
+  const main = el("div");
+  const name = el("button", "crow-name", esc(c.company));
+  const note = el("div", "crow-note");
+  const drawNote = () => { note.textContent = c.notes || ""; note.hidden = !c.notes; };
+  drawNote();
+  main.appendChild(name);
+  if (c.size){
+    const size = el("span", "csize", esc(c.size));
+    size.title = "Estimated from the research";
+    main.appendChild(size);
+  }
+  main.append(el("div", "crow-line", esc(c.one_line || "")), note);
+  head.append(tier, main, phoneCell(c));
+  row.appendChild(head);
+  let card = null;
+  head.onclick = () => {
+    if (card){ card.remove(); card = null; return; }
+    card = callCard(c, drawNote);
+    row.appendChild(card);
+  };
+  return row;
+}
+
+function callCard(c, onNote){
+  const card = el("div", "crow-card");
+  const field = (k, v) => { if (v) card.append(el("div", "k", esc(k)), el("p", null, esc(v))); };
+  field("Why call them", c.angle);
+  field("Likely pain", c.pain?.pain);
+  field("Signal to check", c.signal);
+  field("Watch out for", c.red_flag);
+  card.appendChild(notesSection(c.id, c.notes || "", saved => { c.notes = saved.trim() || null; onNote(); }));
+  const full = el("button", "icon-btn full", "Full research");
+  full.onclick = () => openDrawer(c.id);
+  card.appendChild(full);
+  return card;
+}
+
+function guideBlock(b){
+  if (b.type === "say") return el("blockquote", "say", fillSlots(b.text));
+  if (b.type === "objection"){
+    const d = el("details", "objection", `<summary>${esc(b.q)}</summary>`);
+    d.appendChild(el("blockquote", "say", fillSlots(b.a)));
+    if (b.tip) d.appendChild(el("p", "gnote", esc(b.tip)));
+    return d;
+  }
+  if (b.type === "list"){
+    const wrap = el("div");
+    if (b.title) wrap.appendChild(el("h5", null, esc(b.title)));
+    wrap.appendChild(el("ul", null, b.items.map(i => `<li>${fillSlots(i)}</li>`).join("")));
+    return wrap;
+  }
+  return el("p", "gnote", esc(b.text));
+}
+
+function renderGuide(g){
+  const host = $("#c-guide"); host.innerHTML = "";
+  if (!g){
+    host.append(el("h2", null, "Call guide"),
+                el("p", "calls-empty", "This list doesn't have a call guide yet."));
+    return;
+  }
+  host.appendChild(el("h2", null, esc(g.title)));
+  if (g.based_on) host.appendChild(el("p", "gbasis", esc(g.based_on)));
+  if (g.summary) host.appendChild(el("p", "gsum", esc(g.summary)));
+  for (const s of g.sections){
+    const d = el("details", "gsec", `<summary>${esc(s.title)}</summary>`);
+    d.open = !!s.open;
+    s.blocks.forEach(b => d.appendChild(guideBlock(b)));
+    host.appendChild(d);
+  }
+}
+
 // --- outreach ---
 // Subtabs: "todo" (unsent companies marked to contact; the default), "sent"
 // (everyone already emailed), "blocked" (drafts that failed review) and "stats"
@@ -790,7 +992,7 @@ function switchSub(sub){
   state.osub = sub;
   document.querySelectorAll("#o-subtabs button").forEach(b => b.classList.toggle("on", b.dataset.sub === sub));
   document.querySelectorAll("#pane-outreach .subpane").forEach(p => p.classList.toggle("on", p.id === "o-sub-" + sub));
-  if (state.tab === "outreach") location.hash = sub === "todo" ? "outreach" : "outreach/" + sub;
+  if (state.tab === "outreach") location.hash = sub === "calls" ? "outreach" : "outreach/" + sub;
 }
 
 async function loadOutreach(){
@@ -900,7 +1102,9 @@ function drawActive(){
     th.classList.toggle("desc", on && srt.dir === -1);
   });
   const todo = activeRows.filter(r => r.status !== "sent");
-  const sent = activeRows.filter(r => r.status === "sent");
+  // Everyone already emailed: with drafting archived, follow-ups that came due
+  // would otherwise sit in the hidden To do list and vanish from the history.
+  const sent = activeRows.filter(r => r.sent_at);
   $("#cnt-queue").textContent = todo.length || "";
   $("#cnt-sent").textContent = sent.length || "";
   pickable = todo.map(r => r.id);
@@ -1410,7 +1614,7 @@ function prospectRow(r){
   const score = r.fit_score ?? 0;
   tr.innerHTML = `
     <td class="mark"></td>
-    <td class="co">${esc(r.company)}<span class="line">${isErr ? "⚠ " + esc(r.error) : esc(r.one_line)}</span></td>
+    <td class="co">${esc(r.company)}${r.size ? `<span class="csize" title="Estimated from the research">${esc(r.size)}</span>` : ""}<span class="line">${isErr ? "⚠ " + esc(r.error) : esc(r.one_line)}</span></td>
     <td><span class="tier ${isErr ? 'err' : tierClass(r.tier)}">${isErr ? '!' : tierLabel(r.tier)}</span></td>
     <td>${isErr ? '<span class="conf">—</span>' : `<div class="fit"><span class="num">${score}</span>
          <div class="meter"><i style="width:${score}%;background:${fitColor(r.tier)}"></i></div></div>`}</td>
@@ -1459,6 +1663,7 @@ async function openDrawer(id, opts = {}){
   tierEl.textContent = isErr ? "!" : tierLabel(r.tier);
   $("#d-score").textContent = isErr ? "—" : (r.fit_score ?? "—");
   $("#d-conf").textContent = isErr ? "—" : (r.confidence || "—");
+  $("#d-size").textContent = isErr ? "" : (r.size || "");
   const m = $("#d-meter"); m.style.width = (isErr ? 0 : (r.fit_score || 0)) + "%"; m.style.background = fitColor(r.tier);
 
   const body = $("#d-body"); body.innerHTML = "";
@@ -1466,7 +1671,7 @@ async function openDrawer(id, opts = {}){
     body.appendChild(sec("Research failed", `<div class="errbox">${esc(r.error)}</div>`));
   } else if (sentOnly){
     const h = el("div", "sec");
-    h.append(followupBar(id, r), sendHistory(r.sends || []));
+    h.append(sendHistory(r.sends || []));
     body.appendChild(h);
   } else if (emailOnly){
     body.appendChild(emailSection(id, r.email, !!r.queued_at, r.next_language, !!r.approved_at,
@@ -1965,7 +2170,7 @@ function contactButton(id, contact, onFound){
   return btn;
 }
 
-function notesSection(id, notes){
+function notesSection(id, notes, onSaved){
   const s = el("div", "sec notes", `<h4>Your notes</h4>`);
   const ta = el("textarea"); ta.placeholder = "Add a note — outreach status, context, reminders…"; ta.value = notes;
   const actions = el("div", "notes-actions");
@@ -1977,7 +2182,7 @@ function notesSection(id, notes){
       const res = await fetch(`/api/prospects/${id}/notes`, {method:"PUT",
         headers:{"Content-Type":"application/json"}, body: JSON.stringify({ notes: prev })});
       if (!res.ok){ const e = await res.json().catch(()=>({})); throw new Error(e.detail || res.statusText); }
-      status.textContent = "Saved"; toast("Note saved.");
+      status.textContent = "Saved"; toast("Note saved."); onSaved?.(prev);
     } catch (e){ toast("Couldn't save note: " + e.message); }
     finally { save.disabled = false; }
   };
@@ -2133,7 +2338,7 @@ $("#budget").onclick = () => loadBudget(true);
 
 // --- boot ---
 const [hTab, hSub] = location.hash.slice(1).split("/");
-switchSub(hTab === "outreach" && ["sent", "stats", "blocked"].includes(hSub) ? hSub : "todo");
+switchSub(hTab === "outreach" && ["sent", "stats"].includes(hSub) ? hSub : "calls");
 switchTab(hTab === "research" ? ({ companies: "companies", stats: "rstats" }[hSub] || "niche")
         : ["niches", "niche", "companies", "outreach"].includes(hTab) ? hTab : "niche");
 // Fill every subtab counter up front, not just the landing view's: load the

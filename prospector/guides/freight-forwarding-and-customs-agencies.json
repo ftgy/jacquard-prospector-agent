@@ -1,0 +1,190 @@
+{
+  "title": "Transitarios y agencias de aduanas",
+  "updated": "2026-11-09",
+  "based_on": "32 good-fit companies researched in this niche (7 A, 25 B).",
+  "summary": "Sell one thing: invoices, packing lists and BLs arrive, and the file is pre-filled for the customs technician to review and submit. 29 of the 32 companies show this pain, and for 27 it is the top one. 15 mention Visual Trans. 21 carry a red flag about regulation, so say early that the technician still decides and submits.",
+  "sections": [
+    {
+      "title": "Before you dial",
+      "open": true,
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Open the company below and pick ONE signal to mention.",
+            "Check that signal on their own website first. The research was compiled by AI, and saying something wrong in the first 20 seconds ends the call.",
+            "Ask for the customs lead or head of traffic. In a company under about 20 people, ask for the owner or general manager.",
+            "Call from a landline-style number, in person, never a dialler. If they ask you not to call again, write it in the notes and don't.",
+            "Goal of the call: a 20-minute meeting. Nothing else."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The five steps",
+      "open": true,
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Permission: thirty seconds, and they decide.",
+            "Reason: the one signal you checked.",
+            "Question: how a file gets into their system. Then stop talking.",
+            "Fit: one sentence, using their words.",
+            "Meeting: five closed files, Thursday or Friday."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "1 · Permission",
+      "open": true,
+      "blocks": [
+        { "type": "say", "text": "Buenos días, ¿hablo con [nombre o «el responsable de aduanas»]?" },
+        { "type": "say", "text": "Mire, le llamo en frío, así que voy al grano: le robo treinta segundos y, si no le encaja, me lo dice y le dejo tranquilo. ¿Le parece?" },
+        { "type": "note", "text": "Slow the first sentence down. Offering the exit is what keeps them on the line." }
+      ]
+    },
+    {
+      "title": "2 · Reason",
+      "open": true,
+      "blocks": [
+        { "type": "say", "text": "Soy Francisco Narduzzi, ingeniero de software, le llamo desde Barcelona. Trabajo en un problema muy concreto: el tiempo que se va en pasar facturas, packing lists y BLs al programa de aduanas." },
+        { "type": "say", "text": "Le llamo a usted porque he visto [la señal de la ficha]." },
+        { "type": "note", "text": "Marked \"emailed\" below? You can add: \"Les escribí un correo hace unas semanas, no hace falta que lo busque.\"" }
+      ]
+    },
+    {
+      "title": "3 · The question",
+      "open": true,
+      "blocks": [
+        { "type": "say", "text": "Cuando entra la documentación de un expediente normal, ¿quién la pasa a [Visual Trans / su programa de aduanas], y cuánto les lleva?" },
+        { "type": "note", "text": "Then stop. Count to three before saying anything. You want them talking 70% of the time." },
+        {
+          "type": "list",
+          "title": "If they open up, ask one or two of these",
+          "items": [
+            "¿Cuántos despachos llevan al mes, más o menos?",
+            "¿Se teclea todo, o el programa les importa algo desde fichero?",
+            "¿Dónde se equivocan más, y qué pasa cuando ocurre?",
+            "¿Qué ocurre cuando llega un pico, un barco grande o una inspección?",
+            "Si esto se arreglara, ¿quién lo decidiría?"
+          ]
+        },
+        { "type": "note", "text": "The answer on importing from a file matters most: it tells you whether you can feed their system at all. Don't promise a Visual Trans integration until you know." }
+      ]
+    },
+    {
+      "title": "If the pain is somewhere else",
+      "open": false,
+      "blocks": [
+        { "type": "note", "text": "These are the next most common pains in the research. Use one only if the documents aren't the problem." },
+        { "type": "say", "text": "Fletes y recargos (22 de 32): ¿Quién cuadra las facturas de navieras, con BAF, demoras y ocupaciones, contra lo que se cotizó?" },
+        { "type": "say", "text": "Seguimiento (17 de 32): ¿Cuánto tiempo se va en mirar estados de contenedores y avisar a los clientes?" },
+        { "type": "say", "text": "Cotizaciones (16 de 32): ¿Cuánto tarda hoy una cotización, desde que piden precio hasta que sale?" },
+        { "type": "say", "text": "Certificados (11 de 32): ¿Quién coteja los certificados de Sanidad, Fito o SOIVRE con el resto del expediente?" }
+      ]
+    },
+    {
+      "title": "4 · Fit",
+      "open": true,
+      "blocks": [
+        { "type": "note", "text": "Only after they've told you something. One sentence, in their words, no feature list." },
+        { "type": "say", "text": "Le entiendo. Lo que hago es montar una herramienta a medida que lee esos documentos y deja el expediente prerrellenado, con las dudas marcadas. Su técnico revisa y presenta: la decisión y la firma siguen siendo suyas." }
+      ]
+    },
+    {
+      "title": "5 · The meeting",
+      "open": true,
+      "blocks": [
+        { "type": "say", "text": "No le quiero vender nada por teléfono. Le propongo algo fácil de comprobar: me pasa cinco expedientes ya cerrados, con el acuerdo de confidencialidad que usted quiera, y le enseño en veinte minutos cómo quedan prerrellenados y cuántos errores hay. No le cuesta nada." },
+        { "type": "say", "text": "¿Le viene mejor el jueves por la mañana o el viernes?" }
+      ]
+    },
+    {
+      "title": "If reception answers",
+      "open": false,
+      "blocks": [
+        { "type": "say", "text": "Hola, buenos días. ¿Sería tan amable de pasarme con la persona que lleva aduanas?" },
+        { "type": "say", "text": "Si preguntan de qué se trata: Es sobre el tiempo que se va en teclear la documentación de los despachos. He estado mirando [empresa] en concreto. ¿Con quién sería mejor comentarlo?" },
+        { "type": "say", "text": "Muchas gracias. ¿Y con quién tengo el gusto de hablar?" },
+        { "type": "note", "text": "Write down both names. Next time you ask for someone by name." }
+      ]
+    },
+    {
+      "title": "Objections",
+      "open": true,
+      "blocks": [
+        { "type": "objection", "q": "Ya tenemos Visual Trans / nuestro programa", "a": "Perfecto, y no vengo a cambiárselo. Pregunto por lo de antes: la factura o el packing list, ¿entran solos al programa o alguien los teclea?" },
+        { "type": "objection", "q": "Aduanas es un tema regulado", "a": "Totalmente, y esa parte no la toco. La responsabilidad y la presentación siguen siendo de su técnico. Yo solo le quito el tecleo previo. ¿Cuánto les lleva ese tecleo?" },
+        { "type": "objection", "q": "Un error en un DUA sale muy caro / la IA se equivoca", "a": "Se equivocará a veces, por eso no presenta nada: prerrellena, marca lo que duda y su técnico revisa. Y antes de hablar de nada medimos el error con sus cinco expedientes." },
+        { "type": "objection", "q": "¿Lo ha hecho ya para otra aduana?", "a": "No, en su sector todavía no, y prefiero decírselo. Por eso le propongo comprobarlo con sus propios expedientes, en vez de pedirle que me crea.", "tip": "Never soften this. It is checkable, and it is the moment they decide whether to trust you." },
+        { "type": "objection", "q": "Son datos de nuestros clientes", "a": "Con razón. Firmo el acuerdo que quiera su abogado, trabajamos con expedientes ya cerrados y, si lo prefiere, con los datos sensibles tachados." },
+        { "type": "objection", "q": "Eso lo decide el grupo / nuestra central", "a": "Lo entiendo. ¿Quién lo vería allí? Y usted, ¿lo consideraría un problema que vale la pena llevarles?" },
+        { "type": "objection", "q": "¿Cuánto cuesta?", "a": "La prueba de los cinco expedientes no le cuesta nada. Si luego tiene sentido construirlo, es un proyecto cerrado, desde cinco mil euros y a precio fijo. Para decirle algo más exacto necesito ver su volumen. ¿Lo vemos en veinte minutos?" },
+        { "type": "objection", "q": "Mándeme un email", "a": "Con mucho gusto. ¿Me confirma a qué dirección le escribo? Y, para no mandarle algo genérico, ¿cuántos despachos llevan al mes, más o menos?", "tip": "Only write if they gave you the address and asked for it. Note that in the company's notes." },
+        { "type": "objection", "q": "Ahora no es buen momento", "a": "Sin problema, no le entretengo. ¿Le llamo mejor mañana a primera hora, o a media tarde?" },
+        { "type": "objection", "q": "¿De dónde ha sacado mi número?", "a": "De su página web. Si prefiere que no le llame más, lo apunto ahora mismo y no vuelvo a molestarle.", "tip": "If they say yes, write \"no llamar\" in the notes straight away." }
+      ]
+    },
+    {
+      "title": "Voicemail",
+      "open": false,
+      "blocks": [
+        { "type": "say", "text": "Hola, soy Francisco Narduzzi, ingeniero de software, de Barcelona. Le llamaba por el tiempo que se va en teclear la documentación de los despachos en [empresa]. Le volveré a llamar. Si prefiere llamarme usted, mi número es [número, despacio]. Gracias." }
+      ]
+    },
+    {
+      "title": "After the call",
+      "open": true,
+      "blocks": [
+        {
+          "type": "list",
+          "title": "Write in the company's notes, straight away",
+          "items": [
+            "Date, who you spoke to, and the next step with a day.",
+            "Their software, and whether it can import from a file.",
+            "Files per month, and minutes per file.",
+            "If it was a no: why, in their words."
+          ]
+        },
+        { "type": "note", "text": "After 30 calls those notes tell us whether this niche and this pitch work. Then move straight to the next number." }
+      ]
+    },
+    {
+      "title": "Companies that need a different approach",
+      "open": false,
+      "blocks": [
+        {
+          "type": "list",
+          "title": "Not customs firms, so skip the document pitch",
+          "items": [
+            "Disnet: a 3PL. Ask about returns and mapping new customers' files into its warehouse system.",
+            "Ara Vinc: last-mile delivery. Ask about delivery incidents and matching delivery notes."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "A parent group may decide, so ask who early",
+          "items": [
+            "Krom Global Logistics, Nadal Forwarding (TVS), Trans Ocean Transits (Grupo Alonso), Abad Aduanas (Asercomex), Fleteval."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Larger companies, so expect a slower decision",
+          "items": [
+            "Salvat Logística, Arola, Grupo Raminatrans, Partida Logistics."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Very small, so budget may be tight",
+          "items": [
+            "Amura Cargo, Transitarios Mega Cargo, Intercargo Andalucía, Marterra."
+          ]
+        }
+      ]
+    }
+  ]
+}

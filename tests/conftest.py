@@ -30,6 +30,8 @@ def temp_db(tmp_path, monkeypatch):
     # reaches the live scheduler (which sends real email).
     for var in ("AUTO_QUEUE_TARGET", "AUTO_DRAFT_BUFFER", "AUTO_MARK_TIERS", "SCHEDULER_URL", "SCHEDULER_TOKEN"):
         monkeypatch.setenv(var, "")
+    # Email outreach is archived in production; its tests still run against it.
+    monkeypatch.setenv("EMAIL_OUTREACH_ENABLED", "1")
     monkeypatch.setattr(db, "DB_PATH", tmp_path / "test.db")
     db.init_db()
     return db

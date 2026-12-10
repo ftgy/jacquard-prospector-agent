@@ -16,14 +16,15 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import db
+from . import calls, db
 from .config import (
     describe_target,
+    email_outreach_enabled,
     get_auto_draft_buffer,
     get_auto_queue_interval,
     get_auto_queue_target,
@@ -40,6 +41,16 @@ STATIC = HERE / "static"
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$")
 
 
+def require_email_outreach() -> None:
+    """Refuse a route that drafts or sends email while that feature is archived."""
+    if not email_outreach_enabled():
+        raise HTTPException(410, "Email outreach is archived. "
+                                 "Set EMAIL_OUTREACH_ENABLED=1 to restore it.")
+
+
+EMAIL_ROUTE = [Depends(require_email_outreach)]
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     load_env()
@@ -54,7 +65,7 @@ async def lifespan(app: FastAPI):
               "       Browsing works; launching new runs will fail until fixed.")
     from . import service
     target = get_auto_queue_target()
-    if target and scheduler_enabled():
+    if target and scheduler_enabled() and email_outreach_enabled():
         buffer = get_auto_draft_buffer()
         service.start_auto_queue(target, get_auto_queue_interval(), buffer)
         print(f"Auto-queue on: topping the scheduler up to {target} "
@@ -203,7 +214,7 @@ def api_set_queued(prospect_id: int, req: QueueRequest):
     return {"id": prospect_id, "queued": req.queued}
 
 
-@app.post("/api/prospects/{prospect_id}/email")
+@app.post("/api/prospects/{prospect_id}/email", dependencies=EMAIL_ROUTE)
 def api_draft_email(prospect_id: int, req: EmailRequest | None = None):
     """Draft a cold outreach email from a prospect's research. Synchronous.
 
@@ -224,7 +235,7 @@ def api_draft_email(prospect_id: int, req: EmailRequest | None = None):
         raise HTTPException(502, friendly_api_error(e))
 
 
-@app.post("/api/prospects/{prospect_id}/followup")
+@app.post("/api/prospects/{prospect_id}/followup", dependencies=EMAIL_ROUTE)
 def api_draft_followup(prospect_id: int):
     """Draft a follow-up to the emails already sent to a prospect. Synchronous.
     It's stored as the prospect's pending draft (back in To do) and goes out as a
@@ -268,7 +279,7 @@ def api_save_email(prospect_id: int, req: EmailEditRequest):
         raise HTTPException(400, str(e))
 
 
-@app.post("/api/prospects/{prospect_id}/email/subject")
+@app.post("/api/prospects/{prospect_id}/email/subject", dependencies=EMAIL_ROUTE)
 def api_redraft_subject(prospect_id: int, req: SendRequest | None = None):
     """Write a new subject for the drafted email, keeping the body. Synchronous.
 
@@ -289,7 +300,7 @@ def api_redraft_subject(prospect_id: int, req: SendRequest | None = None):
         raise HTTPException(502, friendly_api_error(e))
 
 
-@app.post("/api/prospects/{prospect_id}/email/body")
+@app.post("/api/prospects/{prospect_id}/email/body", dependencies=EMAIL_ROUTE)
 def api_redraft_body(prospect_id: int, req: SendRequest | None = None):
     """Write a new body for the drafted email, keeping the subject. Synchronous.
 
@@ -311,7 +322,7 @@ def api_redraft_body(prospect_id: int, req: SendRequest | None = None):
         raise HTTPException(502, friendly_api_error(e))
 
 
-@app.post("/api/prospects/{prospect_id}/contact")
+@app.post("/api/prospects/{prospect_id}/contact", dependencies=EMAIL_ROUTE)
 def api_find_contact(prospect_id: int):
     """Search the web for where to send outreach. Synchronous.
 
@@ -345,7 +356,7 @@ def api_edit_contact(prospect_id: int, req: ContactEditRequest):
     return {"id": prospect_id, "contact": contact}
 
 
-@app.post("/api/prospects/{prospect_id}/send")
+@app.post("/api/prospects/{prospect_id}/send", dependencies=EMAIL_ROUTE)
 def api_send_outreach(prospect_id: int, req: SendRequest | None = None):
     """Send the prospect's outreach email via Gmail and record the send.
 
@@ -368,7 +379,7 @@ def api_send_outreach(prospect_id: int, req: SendRequest | None = None):
         raise HTTPException(502, friendly_api_error(e))
 
 
-@app.post("/api/prospects/{prospect_id}/schedule")
+@app.post("/api/prospects/{prospect_id}/schedule", dependencies=EMAIL_ROUTE)
 def api_schedule_outreach(prospect_id: int, req: ScheduleRequest | None = None):
     """Queue this prospect's draft on the scheduler: at `send_at` if given,
     else in the next paced slot.
@@ -447,7 +458,7 @@ def api_outreach():
     return db.outreach_stats()
 
 
-@app.post("/api/outreach/draft-queued")
+@app.post("/api/outreach/draft-queued", dependencies=EMAIL_ROUTE)
 def api_draft_queued(req: DraftRequest | None = None):
     """Start drafting emails for the "to contact" queue in the background (the
     same job as scripts/draft_queued.py, but with no limit: it runs until the
@@ -471,7 +482,7 @@ def api_draft_status():
     return draft_job_status()
 
 
-@app.post("/api/outreach/queue-ready")
+@app.post("/api/outreach/queue-ready", dependencies=EMAIL_ROUTE)
 def api_queue_ready(req: DraftRequest | None = None):
     """Hand every draft whose status is "ready" to the scheduler, in the
     background; it picks each one's send slot. Optional body {ids: [...]} limits
@@ -529,6 +540,23 @@ def api_refresh_replies():
         raise HTTPException(502, friendly_api_error(e))
 
 
+# --- calls --------------------------------------------------------------------
+
+@app.get("/api/calls/niches")
+def api_call_niches():
+    """Niches with companies to phone, for the Outreach tab's picker."""
+    return calls.niches()
+
+
+@app.get("/api/calls/niches/{category_id}")
+def api_call_niche(category_id: int):
+    """One niche's companies, phone numbers and call guide."""
+    detail = calls.niche_detail(category_id)
+    if detail is None:
+        raise HTTPException(404, "category not found")
+    return detail
+
+
 @app.get("/api/stats")
 def api_stats():
     return db.stats()
@@ -556,12 +584,14 @@ def api_categories():
 @app.put("/api/categories/{category_id}")
 def api_rename_category(category_id: int, req: CategoryRequest):
     """Rename a category; renaming onto an existing name merges the two."""
+    old = db.get_category(category_id)
     try:
         cat = db.rename_category(category_id, req.name)
     except ValueError as e:
         raise HTTPException(400, str(e))
     if cat is None:
         raise HTTPException(404, "category not found")
+    calls.move_guide(old["slug"], cat["slug"])
     return cat
 
 

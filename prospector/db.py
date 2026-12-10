@@ -23,6 +23,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from .company_size import estimate_size
 from .config import get_followup_days
 
 # Keep the store at the project root (one level up from this package), so it sits
@@ -165,7 +166,7 @@ def init_db() -> None:
                     "contact_source", "contact_at", "sent_at", "gmail_message_id",
                     "gmail_thread_id", "replied_at", "queued_at", "email_review",
                     "draft_lang", "approved_at", "followup_at", "scheduled_at",
-                    "scheduler_job_id"):
+                    "scheduler_job_id", "phone_status"):
             if col not in cols:
                 conn.execute(f"ALTER TABLE prospects ADD COLUMN {col} TEXT")
         # runs.category_id was added after the first release (niche categories).
@@ -526,6 +527,7 @@ def row_to_record(row: sqlite3.Row, full: bool = True) -> dict:
         "tier": row["tier"],
         "confidence": row["confidence"],
         "one_line": row["one_line"],
+        "size": estimate_size(row["one_line"], row["research_summary"], row["red_flags"]),
         "outreach_angle": row["outreach_angle"],
         "error": row["error"],
         "created_at": row["created_at"],
@@ -1284,3 +1286,74 @@ def stats() -> dict:
         "avg_fit": round(avg, 1) if avg is not None else None,
         "by_tier": {t: by_tier.get(t, 0) for t in ("A", "B", "C", "disqualified")},
     }
+
+
+# --- calls --------------------------------------------------------------------
+
+_CALLABLE_TIERS = "('A', 'B', 'C')"
+
+
+def call_niches() -> list[dict]:
+    """Niche categories holding at least one company worth calling (not
+    disqualified, not failed), with how many have a number to dial."""
+    with _connect() as conn:
+        rows = conn.execute(
+            f"""SELECT c.id, c.name, c.slug, COUNT(*) AS companies,
+                       SUM(p.contact_phone IS NOT NULL AND p.contact_phone <> '') AS with_phone
+                FROM categories c
+                JOIN runs r ON r.category_id = c.id
+                JOIN prospects p ON p.run_id = r.id
+                WHERE p.error IS NULL AND p.tier IN {_CALLABLE_TIERS}
+                GROUP BY c.id"""
+        ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def _first(raw: str | None):
+    """The first item of a JSON-encoded list column, or None."""
+    items = json.loads(raw) if raw else []
+    return items[0] if items else None
+
+
+def call_list(category_id: int | None) -> list[dict]:
+    """A niche's companies to phone, best first, with what's needed on the call.
+    category_id=None lists the companies that belong to no niche.
+
+    Reads contact_phone directly: numbers found for calling have no email, so
+    they would be invisible through the email-shaped contact dict. A company
+    researched twice appears once, as its best-scoring record.
+    """
+    where, args = ("r.category_id IS NULL", ()) if category_id is None \
+        else ("r.category_id = ?", (category_id,))
+    with _connect() as conn:
+        found = conn.execute(
+            f"""SELECT p.* FROM prospects p LEFT JOIN runs r ON r.id = p.run_id
+                WHERE {where} AND p.error IS NULL
+                  AND p.tier IN {_CALLABLE_TIERS}
+                ORDER BY p.tier, p.fit_score DESC, p.contact_phone IS NULL, p.company""",
+            args,
+        ).fetchall()
+    seen: set[str] = set()
+    rows = []
+    for r in found:
+        key = r["company"].strip().lower()
+        if key not in seen:
+            seen.add(key)
+            rows.append(r)
+    return [{
+        "id": r["id"],
+        "company": r["company"],
+        "tier": r["tier"],
+        "fit_score": r["fit_score"],
+        "one_line": r["one_line"],
+        "size": estimate_size(r["one_line"], r["research_summary"], r["red_flags"]),
+        "angle": r["outreach_angle"],
+        "pain": _first(r["pain_points"]),
+        "signal": _first(r["buying_signals"]),
+        "red_flag": _first(r["red_flags"]),
+        "phone": r["contact_phone"] or None,
+        "phone_status": r["phone_status"],
+        "domain": r["domain"],
+        "notes": r["notes"],
+        "emailed": bool(r["sent_at"]),
+    } for r in rows]

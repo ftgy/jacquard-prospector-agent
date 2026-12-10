@@ -1,0 +1,206 @@
+{
+  "title": "Asesorías y gestorías",
+  "updated": "2026-11-09",
+  "based_on": "34 good-fit firms researched in this niche (4 A, 30 B).",
+  "summary": "Sell one thing: the invoices and receipts clients send become entries ready for the accountant to review. 26 of the 34 firms show this pain, and for 19 it is the top one. But 25 already mention OCR or digitising invoices, so don't pitch \"reading invoices\". Ask what their current tool leaves undone. A3 appears in 19 and Sage in 17. 17 carry a red flag about regulation, so say early that the adviser still reviews and files.",
+  "sections": [
+    {
+      "title": "Before you dial",
+      "open": true,
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Check the \"Companies that need a different approach\" section below. Delvy should not be called.",
+            "Open the company and pick ONE signal to mention. Check it on their own website first, because the research was compiled by AI.",
+            "Ask for the owner or partner in a small firm. In a larger one, ask for the head of accounting.",
+            "Don't call during quarterly filing (the first 20 days of April, July and October, and most of January) or in the last days of the month, when payroll closes.",
+            "All 19 firms with a number were already emailed, so you can mention it in one line.",
+            "Call in person from a landline-style number. If they ask you not to call again, write it in the notes and don't.",
+            "Goal of the call: a 20-minute meeting. Nothing else."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The five steps",
+      "open": true,
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Permission: thirty seconds, and they decide.",
+            "Reason: the one signal you checked.",
+            "Question: how a client's invoices reach the books, and what their tool doesn't solve. Then stop talking.",
+            "Fit: one sentence, using their words.",
+            "Meeting: thirty invoices already booked, Thursday or Friday."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "1 · Permission",
+      "open": true,
+      "blocks": [
+        { "type": "say", "text": "Buenos días, ¿hablo con [nombre o «el responsable de contabilidad»]?" },
+        { "type": "say", "text": "Mire, le llamo en frío, así que voy al grano: le robo treinta segundos y, si no le encaja, me lo dice y le dejo tranquilo. ¿Le parece?" },
+        { "type": "note", "text": "Slow the first sentence down. Offering the exit is what keeps them on the line." }
+      ]
+    },
+    {
+      "title": "2 · Reason",
+      "open": true,
+      "blocks": [
+        { "type": "say", "text": "Soy Francisco Narduzzi, ingeniero de software, le llamo desde Barcelona. Trabajo en un problema muy concreto: el tiempo que se va en pasar a la contabilidad las facturas y los tickets que mandan los clientes." },
+        { "type": "say", "text": "Le llamo a usted porque he visto [la señal de la ficha]." },
+        { "type": "note", "text": "You can add: \"Les escribí un correo hace unas semanas, no hace falta que lo busque.\"" }
+      ]
+    },
+    {
+      "title": "3 · The question",
+      "open": true,
+      "blocks": [
+        { "type": "say", "text": "Cuando un cliente les manda las facturas del trimestre, ¿quién las pasa a [A3 / Sage / su programa], y cuánto les lleva?" },
+        { "type": "note", "text": "Then stop. Count to three before saying anything. You want them talking 70% of the time." },
+        {
+          "type": "list",
+          "title": "If they open up, ask one or two of these",
+          "items": [
+            "¿Tienen ya algo que las lea solo? ¿Qué pasa con lo que no lee: fotos malas, tickets, formatos raros?",
+            "¿Cuántos clientes llevan, y cuántas personas hay en contabilidad?",
+            "¿Cuánto tiempo se va en reclamar a los clientes lo que falta?",
+            "¿Cómo les llega la documentación: portal, correo, WhatsApp, papel?",
+            "Si esto se arreglara, ¿quién lo decidiría?"
+          ]
+        },
+        { "type": "note", "text": "What their OCR can't handle is the opportunity. Also find out how entries get into their software, and don't promise an A3 or Sage integration until you know." }
+      ]
+    },
+    {
+      "title": "If the pain is somewhere else",
+      "open": false,
+      "blocks": [
+        { "type": "note", "text": "These are the next most common pains in the research. Use one only if invoices aren't the problem." },
+        { "type": "say", "text": "Nóminas y laboral (24 de 34): ¿Cuánto se va en altas, bajas e incidencias de nómina que llegan cada una de una forma?" },
+        { "type": "say", "text": "Picos de impuestos (23 de 34): En plena campaña, ¿dónde se les atasca más el trabajo?" },
+        { "type": "say", "text": "Documentación pendiente (14 de 34): ¿Quién persigue a los clientes para que manden lo que falta, y cómo?" },
+        { "type": "say", "text": "Consultas de clientes (14 de 34): ¿Cuántos correos llegan con las mismas preguntas o pidiendo el mismo certificado?" },
+        { "type": "say", "text": "Clientes nuevos (10 de 34): Cuando les llega un cliente de otra asesoría, ¿cuánto cuesta pasar sus datos?" },
+        { "type": "say", "text": "Notificaciones (5 de 34): ¿Quién revisa los buzones de Hacienda y Seguridad Social de cada cliente?" }
+      ]
+    },
+    {
+      "title": "4 · Fit",
+      "open": true,
+      "blocks": [
+        { "type": "note", "text": "Only after they've told you something. One sentence, in their words, no feature list." },
+        { "type": "say", "text": "Le entiendo. Lo que hago es montar una herramienta a medida que lee esas facturas y tickets y deja los apuntes preparados, con las dudas marcadas. Su asesor revisa: la contabilidad y lo que se presenta siguen siendo responsabilidad suya." }
+      ]
+    },
+    {
+      "title": "5 · The meeting",
+      "open": true,
+      "blocks": [
+        { "type": "say", "text": "No le quiero vender nada por teléfono. Le propongo algo fácil de comprobar: me pasa treinta facturas ya contabilizadas de un trimestre cerrado, con el acuerdo de confidencialidad que usted quiera, y le enseño en veinte minutos cómo quedan los apuntes y cuántos errores hay comparado con lo que hicieron ustedes. No le cuesta nada." },
+        { "type": "say", "text": "¿Le viene mejor el jueves por la mañana o el viernes?" }
+      ]
+    },
+    {
+      "title": "If reception answers",
+      "open": false,
+      "blocks": [
+        { "type": "say", "text": "Hola, buenos días. ¿Sería tan amable de pasarme con la persona que lleva la contabilidad?" },
+        { "type": "say", "text": "Si preguntan de qué se trata: Es sobre el tiempo que se va en pasar las facturas de los clientes a la contabilidad. He estado mirando [empresa] en concreto. ¿Con quién sería mejor comentarlo?" },
+        { "type": "say", "text": "Muchas gracias. ¿Y con quién tengo el gusto de hablar?" },
+        { "type": "note", "text": "Write down both names. Next time you ask for someone by name." }
+      ]
+    },
+    {
+      "title": "Objections",
+      "open": true,
+      "blocks": [
+        { "type": "objection", "q": "Ya tenemos OCR / A3 ya lo hace", "a": "Perfecto, entonces no le hablo de eso. Le pregunto por lo que se queda fuera: tickets con mala foto, formatos raros, lo que alguien acaba corrigiendo a mano. ¿Cuánto se les va en eso?", "tip": "If their tool really does work, say so and end the call politely. That honesty is worth more than the meeting." },
+        { "type": "objection", "q": "Esto es responsabilidad nuestra / es un sector regulado", "a": "Totalmente, y esa parte no la toco. Yo no presento nada: dejo el trabajo preparado y su asesor revisa y decide." },
+        { "type": "objection", "q": "Son datos fiscales de nuestros clientes", "a": "Con razón. Firmo el acuerdo de confidencialidad y el contrato de encargado del tratamiento que quiera su abogado. Trabajaríamos con un trimestre ya cerrado y, si lo prefiere, con los datos sensibles tachados." },
+        { "type": "objection", "q": "La IA se equivoca, y aquí un error cuesta", "a": "Se equivocará a veces, por eso no contabiliza sola: propone, marca lo que duda y su asesor revisa. Y antes de hablar de nada medimos el error con sus propias facturas." },
+        { "type": "objection", "q": "¿Lo ha hecho ya para otra asesoría?", "a": "No, en su sector todavía no, y prefiero decírselo. Por eso le propongo comprobarlo con sus propias facturas, en vez de pedirle que me crea.", "tip": "Never soften this. It is checkable, and it is the moment they decide whether to trust you." },
+        { "type": "objection", "q": "Somos pocos / no tenemos presupuesto", "a": "Lo entiendo. Justo por eso son proyectos pequeños y cerrados, sin cuotas obligatorias. Y la prueba no le cuesta nada: si no le ahorra horas de verdad, no tiene sentido seguir." },
+        { "type": "objection", "q": "¿Cuánto cuesta?", "a": "La prueba de las treinta facturas no le cuesta nada. Si luego tiene sentido construirlo, es un proyecto cerrado, desde cinco mil euros y a precio fijo. Para decirle algo más exacto necesito ver su volumen. ¿Lo vemos en veinte minutos?" },
+        { "type": "objection", "q": "Estamos en plena campaña", "a": "Lo entiendo, no le entretengo. ¿Le llamo cuando pase, la semana del [fecha]?" },
+        { "type": "objection", "q": "Mándeme un email", "a": "Con mucho gusto. ¿Me confirma a qué dirección le escribo? Y, para no mandarle algo genérico, ¿cuántos clientes llevan, más o menos?", "tip": "Only write if they gave you the address and asked for it. Note that in the company's notes." },
+        { "type": "objection", "q": "¿De dónde ha sacado mi número?", "a": "De su página web. Si prefiere que no le llame más, lo apunto ahora mismo y no vuelvo a molestarle.", "tip": "If they say yes, write \"no llamar\" in the notes straight away." }
+      ]
+    },
+    {
+      "title": "Voicemail",
+      "open": false,
+      "blocks": [
+        { "type": "say", "text": "Hola, soy Francisco Narduzzi, ingeniero de software, de Barcelona. Le llamaba por el tiempo que se va en pasar a la contabilidad las facturas de los clientes en [empresa]. Le volveré a llamar. Si prefiere llamarme usted, mi número es [número, despacio]. Gracias." }
+      ]
+    },
+    {
+      "title": "After the call",
+      "open": true,
+      "blocks": [
+        {
+          "type": "list",
+          "title": "Write in the company's notes, straight away",
+          "items": [
+            "Date, who you spoke to, and the next step with a day.",
+            "Their software, and whether they already use OCR.",
+            "Clients per accountant, and what still gets done by hand.",
+            "If it was a no: why, in their words."
+          ]
+        },
+        { "type": "note", "text": "After 30 calls those notes tell us whether this niche and this pitch work. Then move straight to the next number." }
+      ]
+    },
+    {
+      "title": "Companies that need a different approach",
+      "open": true,
+      "blocks": [
+        {
+          "type": "list",
+          "title": "Don't call",
+          "items": [
+            "Delvy: a later, deeper research pass disqualified it. It builds its own AI agents through a venture builder, so it's closer to a competitor than a client."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Lead with a different pain",
+          "items": [
+            "ISE Asesores: government portals and payroll for childcare centres.",
+            "Gestority and Actium: tax-office and Social Security notifications.",
+            "Gestiun: converting Spanish accounts to US GAAP or IFRS for foreign parents.",
+            "Pérez Domingo: multilingual client communication.",
+            "JDV Asesores: reconciling crypto across wallets and exchanges.",
+            "TAX Economistas: merging the client data of acquired firms.",
+            "AsesoraGes: its brand rejects chatbots, so stress this is back office and clients never see it."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Already invest in or sell technology, so ask what's left",
+          "items": [
+            "Conesa Legal, AYCE Laborytax, Xterna, Txerpa, Gestorum, Solfico."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "A parent or network may decide, so ask who early",
+          "items": [
+            "TAX Economistas, CSF Consulting (Grupo Afianza), Asetra (iusTime), Txerpa (Gil Estarellas), BKF Asesores (Talenom)."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Very small, so budget may be tight",
+          "items": [
+            "Fiscalis, Antelo-Mencheta, Gestoría Online Sapientia, Solfico, Gestoría Soriano, Gestority, Cepresa, Gestfirm Impulsa, SM Advisors."
+          ]
+        }
+      ]
+    }
+  ]
+}

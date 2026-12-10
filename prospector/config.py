@@ -140,6 +140,14 @@ def scheduler_enabled() -> bool:
     return bool(get_scheduler_url() and get_scheduler_token())
 
 
+def email_outreach_enabled() -> bool:
+    """Whether drafting and sending email is available. Off by default: email
+    outreach is archived in favour of calls. The code and history stay; set
+    EMAIL_OUTREACH_ENABLED=1 to bring it back."""
+    raw = os.environ.get("EMAIL_OUTREACH_ENABLED", "").strip().lower()
+    return raw in ("1", "true", "yes", "on")
+
+
 def get_auto_queue_target() -> int:
     """How many pending emails the auto-queue loop keeps on the scheduler.
     AUTO_QUEUE_TARGET=10 tops the queue up to 10; unset, 0 or "off" (the
