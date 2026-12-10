@@ -1,8 +1,8 @@
 {
   "title": "Transitarios y agencias de aduanas",
-  "updated": "2026-11-09",
+  "updated": "2026-12-10",
   "based_on": "32 empresas con buen encaje investigadas en este nicho (7 A, 25 B).",
-  "summary": "Vende una sola cosa: llegan facturas, packing lists y BLs, y el expediente queda prerrellenado para que el técnico de aduanas lo revise y lo presente. 29 de las 32 empresas muestran este problema, y para 27 es el principal. 15 mencionan Visual Trans. 21 tienen una alerta sobre regulación, así que deja claro pronto que el técnico sigue decidiendo y presentando.",
+  "summary": "Habla de algo concreto, pero deja la puerta abierta. El tema principal: los papeles de cada envío entran solos en su programa y el técnico solo revisa. 29 de las 32 empresas muestran este problema, y para 27 es el principal. Si a ellos no les duele, la pregunta puente busca otro trabajo repetitivo. No hace falta saber de aduanas: preséntate como ingeniero, no como alguien del sector, y deja que hablen ellos. 21 tienen una alerta sobre regulación, así que deja claro pronto que el técnico sigue decidiendo y presentando.",
   "sections": [
     {
       "title": "Antes de marcar",
@@ -15,6 +15,7 @@
             "Comprueba antes esa señal en su propia web. La investigación la ha recopilado una IA, y decir algo erróneo en los primeros 20 segundos acaba con la llamada.",
             "Pregunta por el responsable de aduanas o el jefe de tráfico. En una empresa de menos de unas 20 personas, pregunta por el dueño o el gerente.",
             "Llama desde un número fijo, en persona, nunca con un marcador automático. Si te piden que no vuelvas a llamar, apúntalo en las notas y no llames.",
+            "No necesitas saber de aduanas. Ellos saben del sector y tú de software: tu trabajo es preguntar y escuchar.",
             "Objetivo de la llamada: una reunión de 20 minutos. Nada más."
           ]
         }
@@ -28,10 +29,10 @@
           "type": "list",
           "items": [
             "Permiso: treinta segundos, y deciden ellos.",
-            "Motivo: la única señal que has comprobado.",
-            "Pregunta: cómo entra un expediente en su sistema. Y deja de hablar.",
+            "Motivo: quién eres, qué haces en una frase, y la señal que has comprobado.",
+            "Pregunta: primero la concreta (los papeles de cada envío). Si eso lo tienen resuelto, la pregunta puente.",
             "Encaje: una frase, con sus palabras.",
-            "Reunión: cinco expedientes cerrados, jueves o viernes."
+            "Reunión: una prueba con casos reales suyos, la que encaje con el problema que haya salido. Jueves o viernes."
           ]
         }
       ]
@@ -60,7 +61,11 @@
       "blocks": [
         {
           "type": "say",
-          "text": "Soy Francisco Narduzzi, ingeniero de software, le llamo desde Barcelona. Trabajo en un problema muy concreto: el tiempo que se va en pasar facturas, packing lists y BLs al programa de aduanas."
+          "text": "Soy Francisco Narduzzi, ingeniero de software, le llamo desde Barcelona. No vengo del mundo de las aduanas, así que se lo digo de entrada."
+        },
+        {
+          "type": "say",
+          "text": "Ayudo a empresas como la suya a quitarse trabajo repetitivo de oficina: información que alguien tiene que leer, copiar, cuadrar o buscar a mano entre papeles, correos y programas. En transitarios, lo más típico es la documentación de cada envío."
         },
         {
           "type": "say",
@@ -78,7 +83,7 @@
       "blocks": [
         {
           "type": "say",
-          "text": "Cuando entra la documentación de un expediente normal, ¿quién la pasa a [Visual Trans / su programa de aduanas], y cuánto les lleva?"
+          "text": "Cuando les llega la documentación de un envío, ¿cómo acaba dentro de su programa? ¿Alguien la teclea a mano?"
         },
         {
           "type": "note",
@@ -88,42 +93,53 @@
           "type": "list",
           "title": "Si se abren, haz una o dos de estas",
           "items": [
-            "¿Cuántos despachos llevan al mes, más o menos?",
-            "¿Se teclea todo, o el programa les importa algo desde fichero?",
+            "¿Cuántos envíos llevan al mes, más o menos?",
+            "¿Se teclea todo, o el programa puede importar algo desde un fichero?",
             "¿Dónde se equivocan más, y qué pasa cuando ocurre?",
-            "¿Qué ocurre cuando llega un pico, un barco grande o una inspección?",
+            "¿Qué pasa cuando llega un pico de trabajo?",
             "Si esto se arreglara, ¿quién lo decidiría?"
           ]
         },
         {
           "type": "note",
-          "text": "La respuesta sobre importar desde fichero es la que más importa: te dice si puedes alimentar su sistema. No prometas una integración con Visual Trans hasta saberlo."
+          "text": "La respuesta sobre importar desde un fichero es la que más importa: te dice si puedes meter datos en su programa. Muchos usan Visual Trans. No prometas conectarte a su programa hasta saberlo."
         }
       ]
     },
     {
-      "title": "Si el problema está en otro sitio",
-      "open": false,
+      "title": "3b · Si eso lo tienen resuelto: la pregunta puente",
+      "open": true,
       "blocks": [
         {
           "type": "note",
-          "text": "Son los siguientes problemas más comunes en la investigación. Usa uno solo si los documentos no son el problema."
+          "text": "No cierres la llamada porque el primer tema no les duela. Pregunta en abierto y deja que te cuenten."
         },
         {
           "type": "say",
-          "text": "Fletes y recargos (22 de 32): ¿Quién cuadra las facturas de navieras, con BAF, demoras y ocupaciones, contra lo que se cotizó?"
+          "text": "Perfecto, entonces eso lo tienen bien. Por curiosidad, ¿qué es lo que más se repite en la oficina en el día a día, eso que nadie quiere hacer?"
+        },
+        {
+          "type": "note",
+          "text": "Espera. Si se quedan en blanco, dales dos o tres ejemplos de estos, no todos, y deja que elijan."
         },
         {
           "type": "say",
-          "text": "Seguimiento (17 de 32): ¿Cuánto tiempo se va en mirar estados de contenedores y avisar a los clientes?"
+          "text": "Por ejemplo, cuadrar las facturas de las navieras con lo que se cotizó, avisar a los clientes de cómo va un envío, preparar cotizaciones… o que cuando alguien tiene una duda, cómo se hace con tal cliente o qué tarifa se aplicó la última vez, siempre acaban preguntándole a la misma persona."
         },
         {
-          "type": "say",
-          "text": "Cotizaciones (16 de 32): ¿Cuánto tarda hoy una cotización, desde que piden precio hasta que sale?"
+          "type": "list",
+          "title": "Si sale uno de estos, pregunta",
+          "items": [
+            "Facturas de navieras (22 de 32): ¿Quién comprueba que lo que factura la naviera, con todos sus recargos, cuadra con lo que se cotizó?",
+            "Seguimiento (17 de 32): ¿Cuánto tiempo se va en mirar cómo va cada envío y avisar a los clientes?",
+            "Cotizaciones (16 de 32): ¿Cuánto tarda hoy una cotización, desde que piden precio hasta que sale?",
+            "Certificados (11 de 32): ¿Quién comprueba que los certificados sanitarios y de calidad cuadran con el resto de papeles del envío?",
+            "La persona a la que todos preguntan: ¿Quién es? ¿Cuántas veces al día la interrumpen, y qué pasa cuando está de vacaciones?"
+          ]
         },
         {
-          "type": "say",
-          "text": "Certificados (11 de 32): ¿Quién coteja los certificados de Sanidad, Fito o SOIVRE con el resto del expediente?"
+          "type": "note",
+          "text": "Si sale algo que no es leer, copiar, cuadrar o buscar información (una web, arreglar su programa de gestión), apúntalo en las notas y vuelve a lo que sí haces."
         }
       ]
     },
@@ -137,7 +153,11 @@
         },
         {
           "type": "say",
-          "text": "Le entiendo. Lo que hago es montar una herramienta a medida que lee esos documentos y deja el expediente prerrellenado, con las dudas marcadas. Su técnico revisa y presenta: la decisión y la firma siguen siendo suyas."
+          "text": "Si es la documentación: Le entiendo. Lo que hago es una herramienta a medida que lee esos papeles y deja los datos ya puestos en su programa, con las dudas marcadas. Su técnico solo revisa: la decisión y la firma siguen siendo suyas."
+        },
+        {
+          "type": "say",
+          "text": "Si es otra cosa: Le entiendo. Ese es justo el tipo de trabajo que automatizo: [lo que te han contado, con sus palabras]. Una persona sigue revisando y decidiendo; la herramienta le quita la parte repetitiva."
         }
       ]
     },
@@ -147,11 +167,27 @@
       "blocks": [
         {
           "type": "say",
-          "text": "No le quiero vender nada por teléfono. Le propongo algo fácil de comprobar: me pasa cinco expedientes ya cerrados, con el acuerdo de confidencialidad que usted quiera, y le enseño en veinte minutos cómo quedan prerrellenados y cuántos errores hay. No le cuesta nada."
+          "text": "No le quiero vender nada por teléfono. Le propongo algo fácil de comprobar, con el acuerdo de confidencialidad que usted quiera, y no le cuesta nada:"
+        },
+        {
+          "type": "say",
+          "text": "Si es la documentación: me pasa cinco expedientes ya cerrados y en veinte minutos le enseño cómo quedan los datos rellenados y cuántos errores hay."
+        },
+        {
+          "type": "say",
+          "text": "Si es otro trabajo repetitivo: me enseña cómo lo hacen hoy con cinco casos reales ya cerrados, y en veinte minutos le digo si se puede automatizar y cómo quedaría."
+        },
+        {
+          "type": "say",
+          "text": "Si es la persona a la que todos preguntan: me pasa veinte o treinta preguntas que se hacen siempre, con dónde está la respuesta, y en veinte minutos le enseño cómo las contestaría."
         },
         {
           "type": "say",
           "text": "¿Le viene mejor el jueves por la mañana o el viernes?"
+        },
+        {
+          "type": "note",
+          "text": "Elige solo la propuesta que encaje con lo que te han contado. No las leas todas."
         }
       ]
     },
@@ -165,7 +201,7 @@
         },
         {
           "type": "say",
-          "text": "Si preguntan de qué se trata: Es sobre el tiempo que se va en teclear la documentación de los despachos. He estado mirando [empresa] en concreto. ¿Con quién sería mejor comentarlo?"
+          "text": "Si preguntan de qué se trata: Es sobre el trabajo de oficina que se hace a mano con la documentación de los envíos. He estado mirando [empresa] en concreto. ¿Con quién sería mejor comentarlo?"
         },
         {
           "type": "say",
@@ -183,8 +219,20 @@
       "blocks": [
         {
           "type": "objection",
+          "q": "No tenemos ese problema / estamos bien así",
+          "a": "Me alegro, de verdad. Una última y le dejo: ¿qué es lo que más se repite en la oficina, eso que nadie quiere hacer?",
+          "tip": "Es la pregunta puente. Si vuelven a decir que no, da las gracias, cierra y apúntalo en las notas."
+        },
+        {
+          "type": "objection",
+          "q": "¿Usted es del sector? / Usted no sabe de aduanas",
+          "a": "No, y no le voy a hacer creer que sí. Usted sabe de aduanas; yo sé leer documentos y meter datos en programas. Por eso le pregunto cómo lo hacen ustedes.",
+          "tip": "Dilo tranquilo. Es lo mismo que dijiste al principio, no un punto débil."
+        },
+        {
+          "type": "objection",
           "q": "Ya tenemos Visual Trans / nuestro programa",
-          "a": "Perfecto, y no vengo a cambiárselo. Pregunto por lo de antes: la factura o el packing list, ¿entran solos al programa o alguien los teclea?"
+          "a": "Perfecto, y no vengo a cambiárselo. Pregunto por lo de antes: las facturas y los papeles del envío, ¿entran solos al programa o alguien los teclea?"
         },
         {
           "type": "objection",
@@ -194,18 +242,18 @@
         {
           "type": "objection",
           "q": "Un error en un DUA sale muy caro / la IA se equivoca",
-          "a": "Se equivocará a veces, por eso no presenta nada: prerrellena, marca lo que duda y su técnico revisa. Y antes de hablar de nada medimos el error con sus cinco expedientes."
+          "a": "Se equivocará a veces, por eso no presenta nada: rellena, marca lo que duda y su técnico revisa. Y antes de hablar de nada medimos el error con sus propios expedientes."
         },
         {
           "type": "objection",
           "q": "¿Lo ha hecho ya para otra aduana?",
-          "a": "No, en su sector todavía no, y prefiero decírselo. Por eso le propongo comprobarlo con sus propios expedientes, en vez de pedirle que me crea.",
+          "a": "No, en su sector todavía no, y prefiero decírselo. Por eso le propongo comprobarlo con sus propios casos, en vez de pedirle que me crea.",
           "tip": "No lo suavices nunca. Se puede comprobar, y es el momento en que deciden si fiarse de ti."
         },
         {
           "type": "objection",
           "q": "Son datos de nuestros clientes",
-          "a": "Con razón. Firmo el acuerdo que quiera su abogado, trabajamos con expedientes ya cerrados y, si lo prefiere, con los datos sensibles tachados."
+          "a": "Con razón. Firmo el acuerdo que quiera su abogado, trabajamos con casos ya cerrados y, si lo prefiere, con los datos sensibles tachados."
         },
         {
           "type": "objection",
@@ -215,12 +263,12 @@
         {
           "type": "objection",
           "q": "¿Cuánto cuesta?",
-          "a": "La prueba de los cinco expedientes no le cuesta nada. Si luego tiene sentido construirlo, es un proyecto cerrado, desde cinco mil euros y a precio fijo. Para decirle algo más exacto necesito ver su volumen. ¿Lo vemos en veinte minutos?"
+          "a": "La prueba no le cuesta nada. Si luego tiene sentido construirlo, es un proyecto cerrado, desde cinco mil euros y a precio fijo. Para decirle algo más exacto necesito ver su volumen. ¿Lo vemos en veinte minutos?"
         },
         {
           "type": "objection",
           "q": "Mándeme un email",
-          "a": "Con mucho gusto. ¿Me confirma a qué dirección le escribo? Y, para no mandarle algo genérico, ¿cuántos despachos llevan al mes, más o menos?",
+          "a": "Con mucho gusto. ¿Me confirma a qué dirección le escribo? Y, para no mandarle algo genérico, ¿cuántos envíos llevan al mes, más o menos?",
           "tip": "Escribe solo si te dieron la dirección y te lo pidieron. Apúntalo en las notas de la empresa."
         },
         {
@@ -242,7 +290,29 @@
       "blocks": [
         {
           "type": "say",
-          "text": "Hola, soy Francisco Narduzzi, ingeniero de software, de Barcelona. Le llamaba por el tiempo que se va en teclear la documentación de los despachos en [empresa]. Le volveré a llamar. Si prefiere llamarme usted, mi número es [número, despacio]. Gracias."
+          "text": "Hola, soy Francisco Narduzzi, ingeniero de software, de Barcelona. Le llamaba por el trabajo de oficina que se hace a mano con la documentación de los envíos en [empresa]. Le volveré a llamar. Si prefiere llamarme usted, mi número es [número, despacio]. Gracias."
+        }
+      ]
+    },
+    {
+      "title": "Si usan estas palabras",
+      "open": false,
+      "blocks": [
+        {
+          "type": "note",
+          "text": "No hace falta que las uses tú. Basta con entenderlas cuando las digan, y si no entiendes algo, pregunta: «¿Eso cómo funciona?»"
+        },
+        {
+          "type": "list",
+          "items": [
+            "DUA: la declaración de aduanas que presenta su técnico por cada operación.",
+            "Expediente o despacho: cada operación de aduanas, con todos sus papeles.",
+            "Factura comercial: la factura de la mercancía entre quien vende y quien compra.",
+            "Packing list: la lista de bultos, es decir, qué va en cada caja o palé, con pesos y medidas.",
+            "BL (conocimiento de embarque): el documento del transporte en barco. Dice qué se envía, de quién y a quién.",
+            "Partida arancelaria o TARIC: el código que clasifica la mercancía y decide cuánto paga. Lo decide el técnico: no prometas hacerlo tú.",
+            "Visual Trans: el programa de gestión más común en el sector (15 de las 32 empresas lo mencionan)."
+          ]
         }
       ]
     },
@@ -255,14 +325,15 @@
           "title": "Escribe en las notas de la empresa, en ese momento",
           "items": [
             "Fecha, con quién hablaste y el siguiente paso con día.",
-            "Su programa, y si puede importar desde fichero.",
-            "Expedientes al mes, y minutos por expediente.",
+            "Su programa, y si puede importar desde un fichero.",
+            "Envíos al mes, y minutos por envío.",
+            "Si salió otro problema: cuál, con sus palabras, y cuánto tiempo les lleva.",
             "Si fue un no: por qué, con sus palabras."
           ]
         },
         {
           "type": "note",
-          "text": "Tras 30 llamadas, esas notas nos dirán si este nicho y este discurso funcionan. Y pasa directo al siguiente número."
+          "text": "Tras 30 llamadas, esas notas nos dirán si este nicho y este discurso funcionan, y qué otros problemas salen. Y pasa directo al siguiente número."
         }
       ]
     },
@@ -272,7 +343,7 @@
       "blocks": [
         {
           "type": "list",
-          "title": "No son aduanas: sáltate el discurso de documentos",
+          "title": "No son aduanas: sáltate los papeles del envío y ve directo a la pregunta puente",
           "items": [
             "Disnet: un operador logístico (3PL). Pregunta por devoluciones y por pasar los ficheros de clientes nuevos a su sistema de almacén.",
             "Ara Vinc: última milla. Pregunta por incidencias de entrega y por cuadrar albaranes."
