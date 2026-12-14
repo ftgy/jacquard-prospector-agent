@@ -1,8 +1,8 @@
 {
   "title": "Transitarios y agencias de aduanas",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "based_on": "32 empresas con buen encaje investigadas en este nicho (7 A, 25 B).",
-  "summary": "Habla de algo concreto, pero deja la puerta abierta. El tema principal: los papeles de cada envío entran solos en su programa y el técnico solo revisa. 29 de las 32 empresas muestran este problema, y para 27 es el principal. Si a ellos no les duele, la pregunta puente busca otro trabajo repetitivo. No hace falta saber de aduanas: preséntate como ingeniero, no como alguien del sector, y deja que hablen ellos. 21 tienen una alerta sobre regulación, así que deja claro pronto que el técnico sigue decidiendo y presentando.",
+  "summary": "Una apertura de un tirón a quien conteste: quién eres, qué hace Feina en una frase, la señal de su web y tres casos probables, y acabas con «¿con quién podría hablar de esto?». Los tres casos les dan una idea de lo que haces y, si uno no les toca, tienen otros dos para engancharse. El más extendido sigue siendo pasar a mano los papeles de cada envío (29 de 32 empresas). No hace falta saber de aduanas: pregunta y deja que hablen ellos. 21 tienen una alerta sobre regulación, así que deja claro pronto que el técnico sigue decidiendo y presentando.",
   "sections": [
     {
       "title": "Antes de marcar",
@@ -13,106 +13,148 @@
           "items": [
             "Abre la empresa abajo y elige UNA señal para mencionar.",
             "Comprueba antes esa señal en su propia web. La investigación la ha recopilado una IA, y decir algo erróneo en los primeros 20 segundos acaba con la llamada.",
-            "Pregunta por el responsable de aduanas o el jefe de tráfico. En una empresa de menos de unas 20 personas, pregunta por el dueño o el gerente.",
+            "No pidas que te pasen con nadie. Di la apertura a quien conteste: la pregunta del final te lleva a la persona adecuada.",
+            "Si en las notas ya tienes un nombre de una llamada anterior, pregunta por esa persona antes de la apertura.",
             "Llama desde un número fijo, en persona, nunca con un marcador automático. Si te piden que no vuelvas a llamar, apúntalo en las notas y no llames.",
             "No necesitas saber de aduanas. Ellos saben del sector y tú de software: tu trabajo es preguntar y escuchar.",
-            "Objetivo de la llamada: una reunión de 20 minutos. Nada más."
+            "Objetivo de la llamada: una videollamada de 20 minutos. Nada más."
           ]
         }
       ]
     },
     {
-      "title": "Los cinco pasos",
+      "title": "Los cuatro pasos",
       "open": true,
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Permiso: treinta segundos, y deciden ellos.",
-            "Motivo: quién eres, qué haces en una frase, y la señal que has comprobado.",
-            "Pregunta: primero la concreta (los papeles de cada envío). Si eso lo tienen resuelto, la pregunta puente.",
+            "Apertura: de un tirón, a quien conteste. Acaba en «¿con quién podría hablar de esto?».",
+            "Pregunta: con la persona adecuada, cuál de los tres casos les pasa más, y una o dos preguntas sobre ese. Si ninguno, la pregunta puente.",
             "Encaje: una frase, con sus palabras.",
-            "Reunión: una prueba con casos reales suyos, la que encaje con el problema que haya salido. Jueves o viernes."
+            "Videollamada: 20 minutos con casos reales suyos, sobre el problema que haya salido. Jueves o viernes."
           ]
         }
       ]
     },
     {
-      "title": "1 · Permiso",
+      "title": "1 · Apertura",
       "open": true,
       "blocks": [
         {
           "type": "say",
-          "text": "Buenos días, ¿hablo con [nombre o «el responsable de aduanas»]?"
+          "text": "Buenas, ¿qué tal? Mi nombre es Francisco, le llamo desde Feina dev, le robo un minuto nada más."
         },
         {
           "type": "say",
-          "text": "Mire, le llamo en frío, así que voy al grano: le robo treinta segundos y, si no le encaja, me lo dice y le dejo tranquilo. ¿Le parece?"
-        },
-        {
-          "type": "note",
-          "text": "Di la primera frase despacio. Ofrecerles la salida es lo que les mantiene al teléfono."
-        }
-      ]
-    },
-    {
-      "title": "2 · Motivo",
-      "open": true,
-      "blocks": [
-        {
-          "type": "say",
-          "text": "Soy Francisco Narduzzi, ingeniero de software, le llamo desde Barcelona. No vengo del mundo de las aduanas, así que se lo digo de entrada."
+          "text": "Somos una consultora de software: automatizamos procesos y organizamos el conocimiento de la empresa con inteligencia artificial."
         },
         {
           "type": "say",
-          "text": "Ayudo a empresas como la suya a quitarse trabajo repetitivo de oficina: información que alguien tiene que leer, copiar, cuadrar o buscar a mano entre papeles, correos y programas. En transitarios, lo más típico es la documentación de cada envío."
-        },
-        {
-          "type": "say",
-          "text": "Le llamo a usted porque he visto [la señal de la ficha]."
-        },
-        {
-          "type": "note",
-          "text": "¿Marcada abajo como «correo enviado»? Puedes añadir: «Les escribí un correo hace unas semanas, no hace falta que lo busque.»"
-        }
-      ]
-    },
-    {
-      "title": "3 · La pregunta",
-      "open": true,
-      "blocks": [
-        {
-          "type": "say",
-          "text": "Cuando les llega la documentación de un envío, ¿cómo acaba dentro de su programa? ¿Alguien la teclea a mano?"
-        },
-        {
-          "type": "note",
-          "text": "Y para. Cuenta hasta tres antes de decir nada. Quieres que hablen ellos el 70% del tiempo."
+          "text": "Veo en su web que [la señal de la ficha], e imagino que alguna de estas cosas les pasa:"
         },
         {
           "type": "list",
-          "title": "Si se abren, haz una o dos de estas",
+          "items": [
+            "que alguien tiene que pasar a mano la documentación de cada envío a su programa,",
+            "que hay que cuadrar las facturas de las navieras con lo que se cotizó,",
+            "o que los clientes llaman o escriben para preguntar cómo va su envío."
+          ]
+        },
+        {
+          "type": "say",
+          "text": "¿Con quién podría hablar de esto?"
+        },
+        {
+          "type": "note",
+          "text": "Y para. No rellenes el silencio. Di los tres casos despacio, con una pequeña pausa entre uno y otro."
+        },
+        {
+          "type": "note",
+          "text": "¿Marcada abajo como «correo enviado»? Puedes añadir, antes de los casos: «Les escribí un correo hace unas semanas, no hace falta que lo busque.»"
+        }
+      ]
+    },
+    {
+      "title": "Según lo que te contesten",
+      "open": true,
+      "blocks": [
+        {
+          "type": "say",
+          "text": "«Conmigo» / «Soy yo» / «Lo llevamos entre varios»: Perfecto. ¿Cuál de esas les pasa más? → sigue en el paso 2."
+        },
+        {
+          "type": "say",
+          "text": "«Es Fulano, ahora le paso»: cuando te pase, repite la apertura en corto: «Le comentaba a su compañera: somos una consultora de software, automatizamos trabajo manual de oficina con IA, e imagino que les pasa alguna de estas…»"
+        },
+        {
+          "type": "say",
+          "text": "«Es Fulano, pero ahora no está»: ¿Cómo se llama? ¿Y cuándo le pillo mejor? Muchas gracias, ¿y con quién he hablado?"
+        },
+        {
+          "type": "say",
+          "text": "«¿De qué se trata?»: De eso que le comentaba: el trabajo que se hace a mano con la documentación de los envíos. ¿Quién sería la mejor persona para comentarlo?"
+        },
+        {
+          "type": "note",
+          "text": "Apunta en las notas el nombre de la persona adecuada, cuándo llamarla y quién te atendió. La siguiente vez preguntas por ella con nombre: eso cambia mucho cómo te trata recepción."
+        }
+      ]
+    },
+    {
+      "title": "2 · La pregunta",
+      "open": true,
+      "blocks": [
+        {
+          "type": "say",
+          "text": "¿Cuál de esas les pasa más? ¿Cómo lo hacen hoy?"
+        },
+        {
+          "type": "note",
+          "text": "Y para. Cuenta hasta tres antes de decir nada. Quieres que hablen ellos el 70% del tiempo. Haz una o dos preguntas del caso que elijan, no más."
+        },
+        {
+          "type": "list",
+          "title": "Si es la documentación de cada envío (29 de 32)",
           "items": [
             "¿Cuántos envíos llevan al mes, más o menos?",
             "¿Se teclea todo, o el programa puede importar algo desde un fichero?",
-            "¿Dónde se equivocan más, y qué pasa cuando ocurre?",
-            "¿Qué pasa cuando llega un pico de trabajo?",
-            "Si esto se arreglara, ¿quién lo decidiría?"
+            "¿Dónde se equivocan más, y qué pasa cuando ocurre?"
           ]
         },
         {
           "type": "note",
           "text": "La respuesta sobre importar desde un fichero es la que más importa: te dice si puedes meter datos en su programa. Muchos usan Visual Trans. No prometas conectarte a su programa hasta saberlo."
+        },
+        {
+          "type": "list",
+          "title": "Si son las facturas de navieras (22 de 32)",
+          "items": [
+            "¿Quién comprueba que lo que factura la naviera, con todos sus recargos, cuadra con lo que se cotizó?",
+            "¿Cuántas facturas de navieras les llegan al mes? ¿Cuántas veces encuentran diferencias?"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Si es el seguimiento de envíos (17 de 32)",
+          "items": [
+            "¿Cuánto tiempo se va en mirar cómo va cada envío y contestar a los clientes?",
+            "¿Por dónde preguntan los clientes: teléfono, correo, WhatsApp?"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "En cualquier caso, al final: «Si esto se arreglara, ¿quién lo decidiría?»"
         }
       ]
     },
     {
-      "title": "3b · Si eso lo tienen resuelto: la pregunta puente",
+      "title": "2b · Si ninguna les pasa: la pregunta puente",
       "open": true,
       "blocks": [
         {
           "type": "note",
-          "text": "No cierres la llamada porque el primer tema no les duela. Pregunta en abierto y deja que te cuenten."
+          "text": "No cierres la llamada porque ninguno de los tres les duela. Pregunta en abierto y deja que te cuenten."
         },
         {
           "type": "say",
@@ -120,18 +162,16 @@
         },
         {
           "type": "note",
-          "text": "Espera. Si se quedan en blanco, dales dos o tres ejemplos de estos, no todos, y deja que elijan."
+          "text": "Espera. Si se quedan en blanco, dales uno o dos ejemplos de estos y deja que elijan."
         },
         {
           "type": "say",
-          "text": "Por ejemplo, cuadrar las facturas de las navieras con lo que se cotizó, avisar a los clientes de cómo va un envío, preparar cotizaciones… o que cuando alguien tiene una duda, cómo se hace con tal cliente o qué tarifa se aplicó la última vez, siempre acaban preguntándole a la misma persona."
+          "text": "Por ejemplo, preparar cotizaciones, comprobar certificados… o que cuando alguien tiene una duda, cómo se hace con tal cliente o qué tarifa se aplicó la última vez, siempre acaban preguntándole a la misma persona."
         },
         {
           "type": "list",
           "title": "Si sale uno de estos, pregunta",
           "items": [
-            "Facturas de navieras (22 de 32): ¿Quién comprueba que lo que factura la naviera, con todos sus recargos, cuadra con lo que se cotizó?",
-            "Seguimiento (17 de 32): ¿Cuánto tiempo se va en mirar cómo va cada envío y avisar a los clientes?",
             "Cotizaciones (16 de 32): ¿Cuánto tarda hoy una cotización, desde que piden precio hasta que sale?",
             "Certificados (11 de 32): ¿Quién comprueba que los certificados sanitarios y de calidad cuadran con el resto de papeles del envío?",
             "La persona a la que todos preguntan: ¿Quién es? ¿Cuántas veces al día la interrumpen, y qué pasa cuando está de vacaciones?"
@@ -144,7 +184,7 @@
       ]
     },
     {
-      "title": "4 · Encaje",
+      "title": "3 · Encaje",
       "open": true,
       "blocks": [
         {
@@ -162,12 +202,12 @@
       ]
     },
     {
-      "title": "5 · La reunión",
+      "title": "4 · La videollamada",
       "open": true,
       "blocks": [
         {
           "type": "say",
-          "text": "No le quiero vender nada por teléfono. Le propongo algo fácil de comprobar, con el acuerdo de confidencialidad que usted quiera, y no le cuesta nada:"
+          "text": "No le quiero vender nada por teléfono. ¿Le parece que lo veamos en una videollamada de veinte minutos? Le propongo algo fácil de comprobar, con el acuerdo de confidencialidad que usted quiera, y no le cuesta nada:"
         },
         {
           "type": "say",
@@ -192,28 +232,6 @@
       ]
     },
     {
-      "title": "Si contesta recepción",
-      "open": false,
-      "blocks": [
-        {
-          "type": "say",
-          "text": "Hola, buenos días. ¿Sería tan amable de pasarme con la persona que lleva aduanas?"
-        },
-        {
-          "type": "say",
-          "text": "Si preguntan de qué se trata: Es sobre el trabajo de oficina que se hace a mano con la documentación de los envíos. He estado mirando [empresa] en concreto. ¿Con quién sería mejor comentarlo?"
-        },
-        {
-          "type": "say",
-          "text": "Muchas gracias. ¿Y con quién tengo el gusto de hablar?"
-        },
-        {
-          "type": "note",
-          "text": "Apunta los dos nombres. La próxima vez preguntas por alguien con nombre."
-        }
-      ]
-    },
-    {
       "title": "Objeciones",
       "open": true,
       "blocks": [
@@ -227,7 +245,7 @@
           "type": "objection",
           "q": "¿Usted es del sector? / Usted no sabe de aduanas",
           "a": "No, y no le voy a hacer creer que sí. Usted sabe de aduanas; yo sé leer documentos y meter datos en programas. Por eso le pregunto cómo lo hacen ustedes.",
-          "tip": "Dilo tranquilo. Es lo mismo que dijiste al principio, no un punto débil."
+          "tip": "Dilo tranquilo. No es un punto débil: es la razón por la que preguntas."
         },
         {
           "type": "objection",
@@ -290,7 +308,7 @@
       "blocks": [
         {
           "type": "say",
-          "text": "Hola, soy Francisco Narduzzi, ingeniero de software, de Barcelona. Le llamaba por el trabajo de oficina que se hace a mano con la documentación de los envíos en [empresa]. Le volveré a llamar. Si prefiere llamarme usted, mi número es [número, despacio]. Gracias."
+          "text": "Hola, soy Francisco, de Feina dev, una consultora de software de Barcelona. Le llamaba por el trabajo que se hace a mano con la documentación de los envíos en [empresa]. Le volveré a llamar. Si prefiere llamarme usted, mi número es [número, despacio]. Gracias."
         }
       ]
     },
@@ -343,7 +361,7 @@
       "blocks": [
         {
           "type": "list",
-          "title": "No son aduanas: sáltate los papeles del envío y ve directo a la pregunta puente",
+          "title": "No son aduanas: cambia los tres casos de la apertura por estos",
           "items": [
             "Disnet: un operador logístico (3PL). Pregunta por devoluciones y por pasar los ficheros de clientes nuevos a su sistema de almacén.",
             "Ara Vinc: última milla. Pregunta por incidencias de entrega y por cuadrar albaranes."
