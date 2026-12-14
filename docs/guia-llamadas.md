@@ -3,46 +3,52 @@
 Una guía para preparar y sostener una llamada en frío a los prospectos de Prospector.
 Léela una vez entera; después te bastará con la **chuleta de cinco pasos**.
 
-> Convención: la _idea / el coaching_ va en inglés; **lo que dices en voz alta va en
-> español** (usted), marcado como **Dígalo**. Sustituye lo que va `[entre corchetes]`
-> por los datos de la ficha del prospecto.
+> Convención: **lo que dices en voz alta va marcado como «Dígalo»** (de usted).
+> Sustituye lo que va `[entre corchetes]` por los datos de la ficha del prospecto.
+>
+> **Nota (dic 2026):** esta es la guía general. Las guías por nicho del panel
+> (aduanas reescrita el 10 dic) mandan sobre esta: hablar claro, decir de entrada
+> que no eres del sector, presentar la oferta como «trabajo repetitivo de oficina:
+> leer, copiar, cuadrar o buscar información» y ofrecer una prueba gratis. Qué
+> puedes ofrecer cuando sale un dolor distinto: el catálogo en
+> `website/docs/02-servicios.md`.
 
 ---
 
 ## Antes de marcar · la cabeza
 
-Five things to remember — especially if calling is the part you dread:
+Cinco cosas que recordar, sobre todo si llamar es la parte que más te cuesta:
 
-1. **You're not selling, you're diagnosing.** Your only job on the call is to find
-   out if there's a repetitive, annoying task worth removing. If there isn't, a fast
-   "no" is a gift — it saves you both time.
-2. **The goal isn't to close. It's a 20-minute meeting.** Lower the bar and the
-   pressure drops with it. You don't have to convince anyone on the phone — just earn
-   the next slot.
-3. **You did the homework.** You're not a random caller: you've read this company, you
-   know one specific pain, and you have a concrete fix. Almost nobody who calls them
-   can say that.
-4. **The worst realistic case is "no, gracias."** And you hang up. That's the whole
-   downside. No danger, no disaster — nobody remembers it tomorrow, not them and not
-   you.
-5. **It's arithmetic, not a verdict on you.** Most will say no; that's the job working
-   normally. Count the nos — each one moves you toward a yes. Start with your five
-   least-important prospects, to warm up.
+1. **No estás vendiendo, estás diagnosticando.** Tu único trabajo en la llamada es
+   averiguar si hay una tarea repetitiva y pesada que merezca la pena quitar. Si no
+   la hay, un «no» rápido es un regalo: os ahorra tiempo a los dos.
+2. **El objetivo no es cerrar. Es una reunión de 20 minutos.** Baja el listón y la
+   presión baja con él. No tienes que convencer a nadie por teléfono: solo ganarte
+   el siguiente hueco.
+3. **Has hecho los deberes.** No eres alguien que llama al azar: has leído sobre
+   esta empresa, conoces un dolor concreto y tienes un arreglo concreto. Casi nadie
+   de los que les llaman puede decir eso.
+4. **Lo peor que puede pasar, siendo realistas, es un «no, gracias».** Y cuelgas.
+   Ese es todo el riesgo. Ni peligro ni desastre: mañana nadie se acuerda, ni ellos
+   ni tú.
+5. **Es aritmética, no un juicio sobre ti.** La mayoría dirá que no; es el trabajo
+   funcionando con normalidad. Cuenta los noes: cada uno te acerca a un sí. Empieza
+   por los cinco prospectos que menos te importan, para calentar.
 
 ---
 
 ## Dos minutos antes · el ritual
 
-Everything you need is already in the prospect you researched. Open their card in
-Prospector and keep three things:
+Todo lo que necesitas ya está en el prospecto que investigaste. Abre su ficha en
+Prospector y quédate con tres cosas:
 
-- Read the **one-line verdict**, the **top pain point** with its "an agent could…",
-  and the **outreach angle**. *(All already on the card.)*
-- On a sticky note, write **ONE pain** (in their words) and **ONE reason** to call.
-  That's all you need in hand.
-- Stand up. **Smile before they pick up** — it's audible. And slow the first sentence
-  down: speak more slowly than your body wants to.
-- Keep a glass of water nearby and your calendar open to propose a day.
+- Lee el **veredicto de una línea**, el **dolor principal** con su «un agente
+  podría…» y el **ángulo de contacto**. *(Todo está ya en la ficha.)*
+- En un pósit, escribe **UN dolor** (con sus palabras) y **UN motivo** para llamar.
+  Es todo lo que necesitas a mano.
+- Ponte de pie. **Sonríe antes de que descuelguen**: se oye. Y frena la primera
+  frase: habla más despacio de lo que te pide el cuerpo.
+- Ten un vaso de agua cerca y el calendario abierto para proponer un día.
 
 ---
 
