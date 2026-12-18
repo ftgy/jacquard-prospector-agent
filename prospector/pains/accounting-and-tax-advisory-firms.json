@@ -1,0 +1,1340 @@
+{
+  "niche": "Asesorías y gestorías",
+  "updated": "2026-12-18",
+  "companies": 34,
+  "software": [
+    {
+      "name": "A3",
+      "what": "Suite de contabilidad, fiscal y nóminas de Wolters Kluwer",
+      "core": true,
+      "companies": 18,
+      "ads": 8
+    },
+    {
+      "name": "Sage",
+      "what": "Software de contabilidad y gestión para despachos",
+      "core": true,
+      "companies": 14,
+      "ads": 6
+    },
+    {
+      "name": "Sistema RED",
+      "what": "Plataforma de la Seguridad Social para trámites laborales",
+      "core": false,
+      "companies": 11,
+      "ads": 7
+    },
+    {
+      "name": "Holded",
+      "what": "ERP en la nube para pymes",
+      "core": true,
+      "companies": 5,
+      "ads": 0
+    },
+    {
+      "name": "Excel",
+      "what": "Hoja de cálculo",
+      "core": false,
+      "companies": 3,
+      "ads": 13
+    },
+    {
+      "name": "SILTRA",
+      "what": "Sistema de liquidación de cotizaciones de la Seguridad Social",
+      "core": false,
+      "companies": 3,
+      "ads": 7
+    },
+    {
+      "name": "Sage Despachos",
+      "what": "Software de gestión para asesorías de Sage",
+      "core": true,
+      "companies": 3,
+      "ads": 0
+    },
+    {
+      "name": "WhatsApp Business",
+      "what": "Mensajería para atención a clientes",
+      "core": false,
+      "companies": 3,
+      "ads": 0
+    },
+    {
+      "name": "Anfix",
+      "what": "Software de contabilidad en la nube",
+      "core": false,
+      "companies": 2,
+      "ads": 0
+    },
+    {
+      "name": "Cegid",
+      "what": "Ecosistema de software de gestión para despachos",
+      "core": true,
+      "companies": 2,
+      "ads": 0
+    },
+    {
+      "name": "Contrat@",
+      "what": "Portal del SEPE para comunicar contratos",
+      "core": false,
+      "companies": 2,
+      "ads": 7
+    },
+    {
+      "name": "Sistema Delta",
+      "what": "Sistema oficial de partes de accidente de trabajo",
+      "core": false,
+      "companies": 2,
+      "ads": 0
+    },
+    {
+      "name": "Asesoriaweb",
+      "what": "Área de cliente de NCS Software",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "Atani",
+      "what": "Seguimiento fiscal de criptomonedas",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "Cegid Contasimple",
+      "what": "Contabilidad y facturación en la nube para autónomos",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "Cegid Diez ERP Despacho",
+      "what": "ERP de gestión interna de expedientes del despacho",
+      "core": true,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "CoinTracking",
+      "what": "Seguimiento fiscal de criptomonedas",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "Cret@",
+      "what": "Aplicación de liquidación de seguros sociales",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "Dataprius",
+      "what": "Plataforma en la nube para portal documental",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "Diez Software",
+      "what": "Software de gestión para asesorías",
+      "core": true,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "Google Workspace",
+      "what": "Suite ofimática y colaborativa en la nube",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "Koinly",
+      "what": "Seguimiento fiscal de criptomonedas",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "Mautic",
+      "what": "Automatización de marketing y formularios",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "Navision (Business Central)",
+      "what": "ERP de Microsoft para pymes",
+      "core": true,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "Power BI",
+      "what": "Herramienta de Business Intelligence de Microsoft",
+      "core": false,
+      "companies": 1,
+      "ads": 1
+    },
+    {
+      "name": "Quipu",
+      "what": "Software de facturación y contabilidad en la nube",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "SAP",
+      "what": "ERP empresarial",
+      "core": true,
+      "companies": 1,
+      "ads": 4
+    },
+    {
+      "name": "VAT IT",
+      "what": "Herramienta de gestión de IVA internacional",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "a3innuva",
+      "what": "Suite cloud colaborativa de Wolters Kluwer para despachos",
+      "core": true,
+      "companies": 1,
+      "ads": 0
+    }
+  ],
+  "problems": [
+    {
+      "title": "Pasar altas, bajas y variaciones al Sistema RED",
+      "task": "Coger los datos del trabajador y del contrato (correo, documento del cliente o contrato firmado) y teclearlos en el Sistema RED para tramitar el alta, la baja o la variación.",
+      "who": "Técnico o administrativo laboral",
+      "scene": "Un cliente avisa por correo de que entra una persona nueva o se va otra. Alguien coge los datos del contrato y los vuelve a escribir en el Sistema RED.",
+      "question": "¿Eso lo hacen tecleando los datos, o ya les pasa del contrato a la Seguridad Social?",
+      "gap_question": "¿Su programa de nóminas ya envía las altas y bajas al Sistema RED sin volver a escribir los datos? ¿Y lo usan así, o acaban entrando en RED a mano?",
+      "evidence": "strong",
+      "ads": 16,
+      "ad_quotes": [
+        {
+          "quote": "Tramitación de altas, bajas y variaciones de trabajadores.",
+          "url": "https://www.infoempleo.com/ofertasdetrabajo/tecnicoa-de-gestion-laboral-y-nominas-asesoria/bilbao/3211585/",
+          "employer": "ANANDA GESTION ETT"
+        },
+        {
+          "quote": "tramitar altas y bajas en la Seguridad Social",
+          "url": "https://es.talent.com/view?id=638165491918833389",
+          "employer": ""
+        },
+        {
+          "quote": "Gestión de altas, bajas y variaciones de datos en la Seguridad Social.",
+          "url": "https://es.talent.com/view?id=650615495793190614",
+          "employer": "INTEREMPLEO"
+        },
+        {
+          "quote": "Tramitación de movimientos en Seguridad Social (altas, bajas, variaciones de datos).",
+          "url": "https://www.infoempleo.com/ofertasdetrabajo/tecnicoa-nominas-hm/barcelona/3099883/",
+          "employer": "ANANDA GESTION ETT"
+        },
+        {
+          "quote": "Tramitación altas, bajas, modificaciones.",
+          "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-laboral/bergara/3184583/",
+          "employer": "ZITAP CONSULTORES"
+        }
+      ],
+      "proof": [],
+      "solved_by": [],
+      "companies": [
+        "MZG Asesores",
+        "YOU Asesoría (Asesoría y Consultoría para Empresas YOU S.L.)",
+        "TAX Economistas y Abogados (Oficina Barcelona)",
+        "CSF Consulting",
+        "ProGestion",
+        "Xterna",
+        "Cepresa",
+        "Gestiun",
+        "SPI Asesores de Empresas",
+        "AYCE Laborytax",
+        "Català Reinón (Área Asesoría de Empresas)",
+        "Asetra Asesores",
+        "Gestoría Online FAL",
+        "Gremicat",
+        "Gestfirm Impulsa",
+        "SM Advisors"
+      ]
+    },
+    {
+      "title": "Redactar contratos de trabajo según el convenio",
+      "task": "Preparar cada contrato de trabajo o prórroga a partir de los datos del cliente, mirando las cláusulas del convenio y rellenando una plantilla a mano.",
+      "who": "Técnico laboral",
+      "scene": "Un cliente pide un contrato para una nueva contratación. Alguien busca la plantilla, mira qué dice el convenio, rellena nombre, jornada y salario, y lo revisa antes de enviarlo.",
+      "question": "¿Los contratos los van rellenando a mano cada vez, o ya salen hechos?",
+      "gap_question": "¿Su programa ya genera el contrato con los datos del trabajador y las cláusulas del convenio? ¿O copian de un modelo anterior y lo cambian?",
+      "evidence": "strong",
+      "ads": 12,
+      "ad_quotes": [
+        {
+          "quote": "Elaboración, gestión y seguimiento de contratos laborales.",
+          "url": "https://www.infoempleo.com/ofertasdetrabajo/tecnicoa-de-gestion-laboral-y-nominas-asesoria/bilbao/3211585/",
+          "employer": "ANANDA GESTION ETT"
+        },
+        {
+          "quote": "elaborar contratos",
+          "url": "https://es.talent.com/view?id=638165491918833389",
+          "employer": ""
+        },
+        {
+          "quote": "Elaboración y tramitación de contratos de trabajo, prórrogas y modificaciones contractuales.",
+          "url": "https://es.talent.com/view?id=647069164463262996",
+          "employer": "RAS Tempo"
+        },
+        {
+          "quote": "Elaboración de contratos de trabajo, prórrogas",
+          "url": "https://www.infoempleo.com/ofertasdetrabajo/tecnicoa-nominas-hm/barcelona/3099883/",
+          "employer": "ANANDA GESTION ETT"
+        },
+        {
+          "quote": "Elaboración, gestión y registro de contratos laborales.",
+          "url": "https://es.talent.com/view?id=650615495793190614",
+          "employer": "INTEREMPLEO"
+        }
+      ],
+      "proof": [],
+      "solved_by": [],
+      "companies": [
+        "Conesa Legal",
+        "Gestiun",
+        "AYCE Laborytax",
+        "Català Reinón (Área Asesoría de Empresas)"
+      ]
+    },
+    {
+      "title": "Puntear el extracto del banco con los apuntes",
+      "task": "Comparar línea a línea el extracto bancario del cliente con los apuntes contables, buscando la factura de cada cobro o pago y marcando lo que no cuadra.",
+      "who": "Contable o auxiliar contable",
+      "scene": "Llega el extracto del banco de un cliente. Alguien lo pone al lado de los apuntes y va marcando cada cobro y cada pago con su factura, hasta que cuadra.",
+      "question": "¿Eso lo hacen a mano, o ya les sale casi hecho?",
+      "gap_question": "¿Su programa ya propone solo qué movimiento del banco corresponde a cada apunte? ¿Y lo usan, o prefieren puntear ustedes?",
+      "evidence": "strong",
+      "ads": 8,
+      "ad_quotes": [
+        {
+          "quote": "Conciliaciones bancarias, cierres contables y elaboración de estados financieros.",
+          "url": "https://es.talent.com/view?id=647072318055646580",
+          "employer": "Manpower España"
+        },
+        {
+          "quote": "Conciliación bancaria diaria/mensual de las cuentas de la empresa.",
+          "url": "https://es.talent.com/view?id=650234885918168081",
+          "employer": "Jobbydoo"
+        },
+        {
+          "quote": "Conciliaciones bancarias y revisión de movimientos contables.",
+          "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-contable/vizcaya/3192391/",
+          "employer": "ANANDA GESTION ETT"
+        },
+        {
+          "quote": "Realizar la contabilización de facturas emitidas y recibidas, así como conciliaciones bancarias",
+          "url": "https://es.talent.com/view?id=650615477411129046",
+          "employer": "HITO Solutions"
+        },
+        {
+          "quote": "Colaboración en la revisión de facturas, conciliaciones bancarias y control de cobros y pagos.",
+          "url": "https://es.talent.com/view?id=650363580297914070",
+          "employer": "Rointe"
+        }
+      ],
+      "proof": [],
+      "solved_by": [],
+      "companies": [
+        "MZG Asesores",
+        "C.E. Consultoría de Empresas S.L.",
+        "Ramón y Asociados",
+        "YOU Asesoría (Asesoría y Consultoría para Empresas YOU S.L.)",
+        "CSF Consulting",
+        "Delvy",
+        "ProGestion",
+        "Xterna",
+        "Cepresa",
+        "Conesa Legal",
+        "SPI Asesores de Empresas",
+        "Gestoría Online FAL",
+        "Gremicat",
+        "Actium Consulting",
+        "Gestfirm Impulsa",
+        "SM Advisors"
+      ]
+    },
+    {
+      "title": "Teclear facturas de clientes en el programa contable",
+      "task": "Abrir cada factura o ticket que envía el cliente (PDF, foto o correo) y copiar proveedor, fecha, base, IVA y total en el programa de contabilidad.",
+      "who": "Auxiliar contable o administrativo de contabilidad",
+      "scene": "A final de trimestre los clientes mandan fotos de tickets y facturas en PDF. Alguien las abre una a una y va tecleando proveedor, fecha, base e IVA en el programa.",
+      "question": "¿Les pasa eso, o las facturas ya les entran en el programa sin teclearlas?",
+      "gap_question": "¿Su programa de contabilidad ya lee las facturas y rellena los datos solo? Y si lo hace, ¿lo usan de verdad o acaban tecleando igual?",
+      "evidence": "strong",
+      "ads": 7,
+      "ad_quotes": [
+        {
+          "quote": "Contabilización de facturas recibidas y emitidas.",
+          "url": "https://www.infoempleo.com/ofertasdetrabajo/auxiliar-contable-hm/barcelona/3187276/",
+          "employer": "ANANDA GESTION ETT"
+        },
+        {
+          "quote": "Gestión y contabilización de facturas de clientes y proveedores.",
+          "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-contable/vizcaya/3192391/",
+          "employer": "ANANDA GESTION ETT"
+        },
+        {
+          "quote": "Realizar la contabilización de facturas emitidas y recibidas, así como conciliaciones bancarias",
+          "url": "https://es.talent.com/view?id=650615477411129046",
+          "employer": "HITO Solutions"
+        },
+        {
+          "quote": "Registro, control y seguimiento de documentación contable: facturas, recibos, albaranes y otros documentos.",
+          "url": "https://es.talent.com/view?id=650363580297914070",
+          "employer": "Rointe"
+        },
+        {
+          "quote": "Registrar y verificar facturas de proveedores y clientes, asegurando la correcta clasificación contable.",
+          "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativo-contable-hmx/santiago-de-compostela/3213680/",
+          "employer": "MANPOWER ESPAÑA"
+        }
+      ],
+      "proof": [],
+      "solved_by": [],
+      "companies": [
+        "MZG Asesores",
+        "C.E. Consultoría de Empresas S.L.",
+        "Ramón y Asociados",
+        "YOU Asesoría (Asesoría y Consultoría para Empresas YOU S.L.)",
+        "Gestorum",
+        "JDV Asesores",
+        "AsesoraGes",
+        "CSF Consulting",
+        "Delvy",
+        "Gestoría Online Sapientia",
+        "ProGestion",
+        "Txerpa",
+        "Xterna",
+        "Afixcal",
+        "Cepresa",
+        "Català Reinón (Área Asesoría de Empresas)",
+        "Antelo-Mencheta Consultores S.L. (AMC)",
+        "Asetra Asesores",
+        "Gestoría Online FAL",
+        "Gremicat",
+        "Gestoría Soriano",
+        "Fiscalis (DGA Consultores S.L.)",
+        "Gestfirm Impulsa",
+        "SM Advisors"
+      ]
+    },
+    {
+      "title": "Reclamar a los clientes la documentación que falta",
+      "task": "Detectar qué facturas, extractos o documentos no ha enviado cada cliente antes del cierre, y escribirle o llamarle para pedírselos, repitiendo hasta que llegan.",
+      "who": "Contable o responsable de cartera",
+      "scene": "Se acerca el cierre del trimestre y a varios clientes les faltan facturas o extractos. Alguien revisa quién no ha mandado qué, y les escribe o les llama uno a uno.",
+      "question": "¿Les pasa que van detrás de los clientes para que manden lo que falta?",
+      "gap_question": "¿Su programa o su portal ya les dice qué falta de cada cliente y se lo reclama solo? ¿O lo llevan ustedes aparte, en una hoja o de memoria?",
+      "evidence": "some",
+      "ads": 2,
+      "ad_quotes": [
+        {
+          "quote": "Solicitud de documentación y seguimiento de los plazos de entrega.",
+          "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-contable/vizcaya/3192391/",
+          "employer": "ANANDA GESTION ETT"
+        },
+        {
+          "quote": "Solicitud, revisión y organización de documentación de clientes.",
+          "url": "https://es.talent.com/view?id=648705111004872947",
+          "employer": "EX24 | Legal"
+        }
+      ],
+      "proof": [],
+      "solved_by": [],
+      "companies": [
+        "C.E. Consultoría de Empresas S.L.",
+        "Gestorum",
+        "JDV Asesores",
+        "CSF Consulting",
+        "Gestoría Online Sapientia",
+        "ProGestion",
+        "SPI Asesores de Empresas",
+        "Asetra Asesores",
+        "Gestoría Online FAL",
+        "Gestfirm Impulsa"
+      ]
+    },
+    {
+      "title": "Revisar a mano los buzones de Hacienda y Seguridad Social",
+      "task": "Entrar en los portales de notificaciones de Hacienda y Seguridad Social, uno por cliente, para ver si hay algo nuevo, descargarlo y avisar al cliente o a quien lo lleva.",
+      "who": "Administrativo o gestor de la cartera",
+      "scene": "Cada mañana alguien entra en el buzón electrónico de Hacienda y en el de la Seguridad Social, cliente por cliente, a ver si ha llegado algo. Luego lo descarga y avisa.",
+      "question": "¿Eso lo hacen entrando uno a uno, o les llega ya avisado?",
+      "gap_question": "¿Tienen algo que les avise solo cuando llega una notificación a cualquier cliente? ¿O alguien tiene que ir mirando?",
+      "evidence": "some",
+      "ads": 2,
+      "ad_quotes": [
+        {
+          "quote": "Control y gestión de notificaciones electrónicas de carácter contable y fiscal.",
+          "url": "https://es.talent.com/view?id=650300528743617553",
+          "employer": "ARAJOB"
+        },
+        {
+          "quote": "Gestión de notificaciones y trámites ante AEAT, Seguridad Social y otros organismos.",
+          "url": "https://es.talent.com/view?id=648705111004872947",
+          "employer": "EX24 | Legal"
+        }
+      ],
+      "proof": [],
+      "solved_by": [],
+      "companies": [
+        "ISE Asesores",
+        "Gestority",
+        "Cepresa",
+        "SPI Asesores de Empresas",
+        "Asetra Asesores",
+        "Actium Consulting",
+        "Gestoría Soriano"
+      ]
+    },
+    {
+      "title": "Pasar las incidencias de nómina del cliente al programa",
+      "task": "Leer las horas, bajas, sustituciones y otras incidencias que el cliente envía (Excel, correo o papel) y teclearlas en el programa de nóminas antes de calcularlas.",
+      "who": "Técnico de nóminas",
+      "scene": "A final de mes el cliente manda un Excel o un correo con horas, bajas y sustituciones. Alguien lo lee y lo va pasando al programa de nóminas, persona por persona.",
+      "question": "¿Les llega así y lo pasan a mano, o ya entra directamente?",
+      "gap_question": "¿Su programa de nóminas ya importa las incidencias desde el Excel del cliente? ¿O lo acaban tecleando?",
+      "evidence": "guess",
+      "ads": 0,
+      "ad_quotes": [],
+      "proof": [],
+      "solved_by": [],
+      "companies": [
+        "MZG Asesores",
+        "JDV Asesores",
+        "ISE Asesores",
+        "TAX Economistas y Abogados (Oficina Barcelona)",
+        "CSF Consulting",
+        "Xterna",
+        "Conesa Legal",
+        "SPI Asesores de Empresas",
+        "AYCE Laborytax",
+        "Català Reinón (Área Asesoría de Empresas)"
+      ]
+    },
+    {
+      "title": "Cuadrar el IVA trimestral con las facturas cargadas",
+      "task": "Comparar los totales del modelo de IVA de cada cliente con las facturas registradas en el programa, buscando qué falta o qué está duplicado antes de presentarlo.",
+      "who": "Contable o responsable fiscal",
+      "scene": "Antes de presentar el IVA de un cliente, alguien compara los totales del modelo con las facturas cargadas. Va buscando la que falta, la repetida o la que está mal.",
+      "question": "¿Eso lo revisan a mano antes de presentar, o ya les avisa algo?",
+      "gap_question": "¿Su programa ya les marca facturas que faltan o duplicadas antes de presentar el modelo? ¿Y miran ese aviso, o comprueban ustedes a mano?",
+      "evidence": "guess",
+      "ads": 0,
+      "ad_quotes": [],
+      "proof": [],
+      "solved_by": [],
+      "companies": [
+        "Ramón y Asociados",
+        "YOU Asesoría (Asesoría y Consultoría para Empresas YOU S.L.)",
+        "Gestorum",
+        "TAX Economistas y Abogados (Oficina Barcelona)",
+        "ProGestion",
+        "Txerpa",
+        "Gestiun",
+        "Actium Consulting"
+      ]
+    }
+  ],
+  "jobs": {
+    "ads": 58,
+    "terms": [
+      "administrativo asesoría",
+      "auxiliar administrativo gestoría",
+      "administrativo contable asesoría",
+      "técnico laboral asesoría",
+      "administrativo laboral nóminas",
+      "auxiliar contable A3",
+      "administrativo fiscal asesoría",
+      "administrativo contable Sage"
+    ],
+    "tasks": [
+      {
+        "name": "Altas, bajas y comunicaciones con la Seguridad Social",
+        "ads": 23,
+        "automatable": "yes",
+        "family": "systems",
+        "quotes": [
+          {
+            "quote": "Tramitación de altas, bajas y variaciones de trabajadores.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/tecnicoa-de-gestion-laboral-y-nominas-asesoria/bilbao/3211585/",
+            "employer": "ANANDA GESTION ETT"
+          },
+          {
+            "quote": "tramitar altas y bajas en la Seguridad Social",
+            "url": "https://es.talent.com/view?id=638165491918833389",
+            "employer": ""
+          },
+          {
+            "quote": "Gestión de altas, bajas y variaciones de datos en la Seguridad Social.",
+            "url": "https://es.talent.com/view?id=647069164463262996",
+            "employer": "RAS Tempo"
+          },
+          {
+            "quote": "Tramitación de movimientos en Seguridad Social (altas, bajas, variaciones de datos).",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/tecnicoa-nominas-hm/barcelona/3099883/",
+            "employer": "ANANDA GESTION ETT"
+          }
+        ]
+      },
+      {
+        "name": "Contratos de trabajo y expedientes de personal",
+        "ads": 19,
+        "automatable": "partly",
+        "family": "documents",
+        "quotes": [
+          {
+            "quote": "Gestión y actualización de documentación laboral.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/tecnicoa-de-gestion-laboral-y-nominas-asesoria/bilbao/3211585/",
+            "employer": "ANANDA GESTION ETT"
+          },
+          {
+            "quote": "mantener actualizados los expedientes laborales",
+            "url": "https://es.talent.com/view?id=638165491918833389",
+            "employer": ""
+          },
+          {
+            "quote": "Elaboración y tramitación de contratos de trabajo, prórrogas y modificaciones contractuales.",
+            "url": "https://es.talent.com/view?id=647069164463262996",
+            "employer": "RAS Tempo"
+          },
+          {
+            "quote": "Elaboración de contratos de trabajo, prórrogas",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/tecnicoa-nominas-hm/barcelona/3099883/",
+            "employer": "ANANDA GESTION ETT"
+          }
+        ]
+      },
+      {
+        "name": "Cálculo de nóminas, finiquitos e incidencias de nómina",
+        "ads": 18,
+        "automatable": "partly",
+        "family": "systems",
+        "quotes": [
+          {
+            "quote": "Elaboración y gestión de nóminas.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/tecnicoa-de-gestion-laboral-y-nominas-asesoria/bilbao/3211585/",
+            "employer": "ANANDA GESTION ETT"
+          },
+          {
+            "quote": "confeccionar nóminas",
+            "url": "https://es.talent.com/view?id=638165491918833389",
+            "employer": ""
+          },
+          {
+            "quote": "Tramitación de incidencias laborales, bajas médicas, permisos y vacaciones.",
+            "url": "https://es.talent.com/view?id=647069164463262996",
+            "employer": "RAS Tempo"
+          },
+          {
+            "quote": "Gestión de partes de incapacidad temporal y accidentes",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/tecnicoa-nominas-hm/barcelona/3099883/",
+            "employer": "ANANDA GESTION ETT"
+          }
+        ]
+      },
+      {
+        "name": "Trámites, requerimientos y notificaciones ante organismos",
+        "ads": 18,
+        "automatable": "partly",
+        "family": "documents",
+        "quotes": [
+          {
+            "quote": "Preparación y presentación de documentación ante organismos oficiales.",
+            "url": "https://es.talent.com/view?id=647069164463262996",
+            "employer": "RAS Tempo"
+          },
+          {
+            "quote": "se realizarán análisis y solicitudes de bonificaciones y ayudas disponibles",
+            "url": "https://es.talent.com/view?id=648788922455496379",
+            "employer": ""
+          },
+          {
+            "quote": "Atención y seguimiento de requerimientos de la Administración.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/contable-asesoria-de-empresas-hmx/valencia/3212156/",
+            "employer": "MANPOWER ESPAÑA"
+          },
+          {
+            "quote": "Comunicación con Hacienda para la documentación necesaria.",
+            "url": "https://es.talent.com/view?id=627774996703152940",
+            "employer": "Gestoría Laboral Mediterránea"
+          }
+        ]
+      },
+      {
+        "name": "Archivo y gestión de documentación de clientes",
+        "ads": 16,
+        "automatable": "yes",
+        "family": "documents",
+        "quotes": [
+          {
+            "quote": "dará apoyo en la organización y tramitación de documentación habitual de estas áreas",
+            "url": "https://es.talent.com/view?id=648677142004632653",
+            "employer": ""
+          },
+          {
+            "quote": "Archivo y organización de expedientes.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/auxiliar-administrativo-contable-hmx/barcelona/3212954/",
+            "employer": "MANPOWER ESPAÑA"
+          },
+          {
+            "quote": "gestión, revisión y archivo de documentación",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/auxiliar-administrativoa-gestoria/sevilla/3194691/",
+            "employer": "GRUPO CRIT"
+          },
+          {
+            "quote": "Recibir, revisar, organizar y archivar la documentación de los expedientes",
+            "url": "https://es.talent.com/view?id=650615524223493846",
+            "employer": "ERICK SANTOS & ABOGADOS SLP"
+          }
+        ]
+      },
+      {
+        "name": "Presentación de modelos fiscales periódicos",
+        "ads": 15,
+        "automatable": "partly",
+        "family": "systems",
+        "quotes": [
+          {
+            "quote": "Presentación y apoyo en liquidaciones tributarias periódicas (IVA, IRPF, SII y otras obligaciones fiscales)",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativo-contable-fiscal-hmx/malaga/3210349/",
+            "employer": "MANPOWER ESPAÑA"
+          },
+          {
+            "quote": "Apoyo en la gestión y liquidación de impuestos (IVA, IRPF, Renta, entre otros).",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/auxiliar-contable-hm/barcelona/3187276/",
+            "employer": "ANANDA GESTION ETT"
+          },
+          {
+            "quote": "la preparación y presentación de modelos tributarios",
+            "url": "https://es.talent.com/view?id=650300555497378833",
+            "employer": ""
+          },
+          {
+            "quote": "Elaboración, revisión y presentación de impuestos periódicos y declaraciones informativas.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/contable-asesoria-de-empresas-hmx/valencia/3212156/",
+            "employer": "MANPOWER ESPAÑA"
+          }
+        ]
+      },
+      {
+        "name": "Contabilidad de clientes pymes y autónomos",
+        "ads": 15,
+        "automatable": "partly",
+        "family": "systems",
+        "quotes": [
+          {
+            "quote": "utilizando programas de contabilidad, preferiblemente en entorno Glasof",
+            "url": "https://es.talent.com/view?id=632352138338440837",
+            "employer": ""
+          },
+          {
+            "quote": "Elaboración y supervisión de contabilidades de pymes y autónomos.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativo-contable-fiscal-hmx/malaga/3210349/",
+            "employer": "MANPOWER ESPAÑA"
+          },
+          {
+            "quote": "Gestión contable cartera clientes (Pymes y autónomos).",
+            "url": "https://es.talent.com/view?id=644914965538803014",
+            "employer": "CONSULTORIA ATECOM SL"
+          },
+          {
+            "quote": "tareas administrativas y contables propias de la gestión en administración de fincas",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa/madrid/3214527/",
+            "employer": "RODISA FINCAS Y SERVICIOS SL"
+          }
+        ]
+      },
+      {
+        "name": "Conciliaciones bancarias y cierres contables",
+        "ads": 13,
+        "automatable": "partly",
+        "family": "systems",
+        "quotes": [
+          {
+            "quote": "Conciliaciones bancarias, cierres contables y elaboración de estados financieros.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativo-contable-fiscal-hmx/malaga/3210349/",
+            "employer": "MANPOWER ESPAÑA"
+          },
+          {
+            "quote": "Realización de cierres contables y fiscales.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/contable-asesoria-de-empresas-hmx/valencia/3212156/",
+            "employer": "MANPOWER ESPAÑA"
+          },
+          {
+            "quote": "Conciliación bancaria diaria/mensual de las cuentas de la empresa.",
+            "url": "https://es.talent.com/view?id=650234885918168081",
+            "employer": "Jobbydoo"
+          },
+          {
+            "quote": "Cierre contable mensual, trimestral y anual.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-contable/vizcaya/3192391/",
+            "employer": "ANANDA GESTION ETT"
+          }
+        ]
+      },
+      {
+        "name": "Registro y contabilización de facturas y asientos",
+        "ads": 10,
+        "automatable": "yes",
+        "family": "documents",
+        "quotes": [
+          {
+            "quote": "mecanización de asientos contables",
+            "url": "https://es.talent.com/view?id=644914965538803014",
+            "employer": "CONSULTORIA ATECOM SL"
+          },
+          {
+            "quote": "Contabilización de facturas recibidas y emitidas.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/auxiliar-contable-hm/barcelona/3187276/",
+            "employer": "ANANDA GESTION ETT"
+          },
+          {
+            "quote": "Registro y contabilización de operaciones financieras complejas: Cuadros de amortización de préstamos bancarios",
+            "url": "https://es.talent.com/view?id=650234885918168081",
+            "employer": "Jobbydoo"
+          },
+          {
+            "quote": "Registro de ingresos, gastos, cobros y pagos.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-contable/vizcaya/3192391/",
+            "employer": "ANANDA GESTION ETT"
+          }
+        ]
+      },
+      {
+        "name": "Introducción y actualización de datos e informes",
+        "ads": 10,
+        "automatable": "yes",
+        "family": "systems",
+        "quotes": [
+          {
+            "quote": "Introducción y actualización de datos en el sistema.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/auxiliar-administrativo-contable-hmx/barcelona/3212954/",
+            "employer": "MANPOWER ESPAÑA"
+          },
+          {
+            "quote": "actualización de datos y apoyo en las tareas administrativas habituales",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/auxiliar-administrativoa-gestoria/sevilla/3194691/",
+            "employer": "GRUPO CRIT"
+          },
+          {
+            "quote": "Elaborar informes, cuadros de mando y listados en Excel",
+            "url": "https://es.talent.com/view?id=650016967048238097",
+            "employer": "Afianza"
+          },
+          {
+            "quote": "actualización de base de datos",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-laboral/bergara/3184583/",
+            "employer": "ZITAP CONSULTORES"
+          }
+        ]
+      },
+      {
+        "name": "Cuentas anuales, balances y consolidación",
+        "ads": 8,
+        "automatable": "partly",
+        "family": "systems",
+        "quotes": [
+          {
+            "quote": "Confección de Cuentas Anuales y libros contables.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativo-contable-fiscal-hmx/malaga/3210349/",
+            "employer": "MANPOWER ESPAÑA"
+          },
+          {
+            "quote": "Análisis de balances y cuentas de resultados.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/contable-asesoria-de-empresas-hmx/valencia/3212156/",
+            "employer": "MANPOWER ESPAÑA"
+          },
+          {
+            "quote": "Participar en la preparación de cuentas anuales",
+            "url": "https://es.talent.com/view?id=650615477411129046",
+            "employer": "HITO Solutions"
+          },
+          {
+            "quote": "Preparación y presentación de Cuentas Anuales.",
+            "url": "https://es.talent.com/view?id=648677092847520845",
+            "employer": "Genda Job"
+          }
+        ]
+      },
+      {
+        "name": "Control de cobros, pagos, remesas y tesorería",
+        "ads": 7,
+        "automatable": "partly",
+        "family": "systems",
+        "quotes": [
+          {
+            "quote": "Control y gestión de remesas de pago (facturas, revisión de importes, retenciones, impagos, etc. )",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-contable/utebo/3174342/",
+            "employer": "IMAN TEMPORING ETT, S.L."
+          },
+          {
+            "quote": "Control de vencimientos sobre efectos de clientes, gestión de impagados",
+            "url": "https://es.talent.com/view?id=650234885918168081",
+            "employer": "Jobbydoo"
+          },
+          {
+            "quote": "Control de vencimientos, facturas pendientes e impagados.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-contable/vizcaya/3192391/",
+            "employer": "ANANDA GESTION ETT"
+          },
+          {
+            "quote": "Supervisión y seguimiento de cobros, pagos y vencimientos.",
+            "url": "https://es.talent.com/view?id=650363580297914070",
+            "employer": "Rointe"
+          }
+        ]
+      },
+      {
+        "name": "Consultas laborales y fiscales de clientes",
+        "ads": 6,
+        "automatable": "partly",
+        "family": "knowledge",
+        "quotes": [
+          {
+            "quote": "Aplicación y seguimiento de novedades normativas en la cartera asignada.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/contable-asesoria-de-empresas-hmx/valencia/3212156/",
+            "employer": "MANPOWER ESPAÑA"
+          },
+          {
+            "quote": "Support for accounting inquiries from clients and the team",
+            "url": "https://es.talent.com/view?id=611122251372170922",
+            "employer": "Contaldia"
+          },
+          {
+            "quote": "Interpretación y aplicación de convenios colectivos.",
+            "url": "https://es.talent.com/view?id=641488808622293931",
+            "employer": "GLOBAL MIND ADVISORS, S.L"
+          },
+          {
+            "quote": "Resolución de consultas sobre nómina, contratos y cotización",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/tecnicoa-de-administracion-de-personal-y-nominas/madrid/3186235/",
+            "employer": "EULEN Flexiplán"
+          }
+        ]
+      },
+      {
+        "name": "Declaraciones de renta y campañas fiscales",
+        "ads": 6,
+        "automatable": "partly",
+        "family": "systems",
+        "quotes": [
+          {
+            "quote": "Dar soporte en la planificación, ejecución y seguimiento de las principales campañas fiscales",
+            "url": "https://es.talent.com/view?id=650016967048238097",
+            "employer": "Afianza"
+          },
+          {
+            "quote": "Soporte documental para la preparación de declaraciones de la renta.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/auxiliar-contable-hm/barcelona/3187276/",
+            "employer": "ANANDA GESTION ETT"
+          },
+          {
+            "quote": "Gestión de presentación de rentas de clientes",
+            "url": "https://es.talent.com/view?id=650300582321591313",
+            "employer": "Micofer by Empatif"
+          },
+          {
+            "quote": "Participación en campañas de Renta y apoyo en procedimientos de tax compliance.",
+            "url": "https://es.talent.com/view?id=647072318055646580",
+            "employer": "Manpower España"
+          }
+        ]
+      },
+      {
+        "name": "Gestión de pedidos y atención administrativa general",
+        "ads": 6,
+        "automatable": "partly",
+        "family": "documents",
+        "quotes": [
+          {
+            "quote": "Gestión de correo electrónico y correspondencia.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/auxiliar-administrativo-contable-hmx/barcelona/3212954/",
+            "employer": "MANPOWER ESPAÑA"
+          },
+          {
+            "quote": "Apoyo en labores administrativas (pedidos, teléfono)",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-contable/utebo/3174342/",
+            "employer": "IMAN TEMPORING ETT, S.L."
+          },
+          {
+            "quote": "Apoyo administrativo en las gestiones del departamento de RRHH.",
+            "url": "https://es.talent.com/view?id=627774996703152940",
+            "employer": "Gestoría Laboral Mediterránea"
+          },
+          {
+            "quote": "resolver consultas generales y gestionar las citas",
+            "url": "https://es.talent.com/view?id=650615524223493846",
+            "employer": "ERICK SANTOS & ABOGADOS SLP"
+          }
+        ]
+      },
+      {
+        "name": "Preparación de documentación para inspecciones laborales",
+        "ads": 2,
+        "automatable": "partly",
+        "family": "documents",
+        "quotes": [
+          {
+            "quote": "Preparar la documentación necesaria para las inspecciones laborales o auditorías que puedan llevarse a cabo.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/tecnicoa-de-rrhh-contratacion-de-personal/barcelona/3209576/",
+            "employer": "IMAN GLOBAL CONSULTING"
+          },
+          {
+            "quote": "Preparar la documentación necesaria para las inspecciones laborales o auditorías que puedan llevarse a cabo.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/tecnicoa-de-contratacion-de-personal/polinya/3204550/",
+            "employer": "IMAN GLOBAL CONSULTING"
+          }
+        ]
+      }
+    ],
+    "hiring": [
+      {
+        "employer": "GLOBAL MIND ADVISORS, S.L",
+        "company_id": 297,
+        "title": "TECNICO/A LABORAL",
+        "place": "Barcelona, Barcelona",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=641488808622293931",
+        "software": [
+          "A3 Nom",
+          "A3 Innuva",
+          "Sistema RED",
+          "SILTRA",
+          "CASIA"
+        ],
+        "tasks": [
+          "Tramitación de altas, bajas y variaciones en Seguridad Social",
+          "Gestión de los sistemas RED, SILTRA y CASIA"
+        ]
+      },
+      {
+        "employer": "Asesoría de empresas",
+        "company_id": 429,
+        "title": "AUXILIAR ADMINISTRATIVO/A CONTABLE",
+        "place": "Barcelona, Barcelona",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=644634266760577181",
+        "software": [
+          "Office"
+        ],
+        "tasks": [
+          "Introducir datos y actualizar bases de datos"
+        ]
+      },
+      {
+        "employer": "Rointe",
+        "company_id": null,
+        "title": "Administrativo/a Contable con inglés C1-C2",
+        "place": "Santomera, Murcia",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=650363580297914070",
+        "software": [
+          "SAP",
+          "Excel"
+        ],
+        "tasks": [
+          "Registro y control de documentación contable (facturas, albaranes)",
+          "Apoyo en el registro de operaciones contables diarias",
+          "Revisión de facturas y conciliaciones bancarias",
+          "Grabación y seguimiento de pedidos de clientes",
+          "Organización y mantenimiento del archivo físico y digital"
+        ]
+      },
+      {
+        "employer": "IMAN GLOBAL CONSULTING",
+        "company_id": null,
+        "title": "Técnico/a de contratación de personal",
+        "place": "Polinyà, Barcelona",
+        "posted": "2026-10-13",
+        "url": "https://www.infoempleo.com/ofertasdetrabajo/tecnicoa-de-contratacion-de-personal/polinya/3204550/",
+        "software": [
+          "SAP"
+        ],
+        "tasks": [
+          "Gestionar contratos y novaciones de operarios, introduciendo datos en SAP",
+          "Dar de alta la formación obligatoria en PRL de empleados",
+          "Elaborar informes y consultas en SAP sobre contrataciones e incidencias",
+          "Hacer seguimiento de la firma de la documentación contractual",
+          "Verificar el cuadre mensual de plantilla con la Seguridad Social"
+        ]
+      },
+      {
+        "employer": "ARAJOB",
+        "company_id": null,
+        "title": "Administrativo contable",
+        "place": "Zaragoza, Zaragoza",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=650300528743617553",
+        "software": [
+          "CN3"
+        ],
+        "tasks": [
+          "Contabilizar facturas de compras, nóminas y pagos a proveedores",
+          "Punteo de cuentas y conciliaciones bancarias",
+          "Control, impresión y archivo de facturas y justificantes",
+          "Solicitar certificados de estar al corriente con Hacienda"
+        ]
+      },
+      {
+        "employer": "EX24 | Legal",
+        "company_id": null,
+        "title": "Técnico/a Administrativo Fiscal, Contable y Laboral",
+        "place": "Zaragoza, Zaragoza",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=648705111004872947",
+        "software": [],
+        "tasks": [
+          "Registrar y revisar facturas, conciliar bancos y apoyar cierres",
+          "Tramitar altas, bajas y variaciones en Seguridad Social",
+          "Controlar vencimientos fiscales, contables y laborales",
+          "Solicitar, revisar y organizar documentación de clientes"
+        ]
+      },
+      {
+        "employer": "EULEN Flexiplán",
+        "company_id": null,
+        "title": "Técnico/a de Administración de Personal y Nóminas",
+        "place": "Madrid, Madrid",
+        "posted": "2026-06-12",
+        "url": "https://www.infoempleo.com/ofertasdetrabajo/tecnicoa-de-administracion-de-personal-y-nominas/madrid/3186235/",
+        "software": [
+          "Excel",
+          "Google Sheets",
+          "Sistema RED",
+          "Siltra",
+          "Contrat@"
+        ],
+        "tasks": [
+          "Elaboración del ciclo completo de nómina",
+          "Altas, bajas y modificaciones contractuales",
+          "Archivo y control documental de contratos"
+        ]
+      },
+      {
+        "employer": "Afianza",
+        "company_id": null,
+        "title": "Administrativo - Departamento Fiscal",
+        "place": "Madrid, Madrid",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=650016967048238097",
+        "software": [
+          "A3",
+          "Sage",
+          "Power BI",
+          "Excel"
+        ],
+        "tasks": [
+          "Mantener actualizadas las bases de datos de clientes",
+          "Elaborar informes, cuadros de mando y listados en Excel"
+        ]
+      },
+      {
+        "employer": "Inforges SL",
+        "company_id": null,
+        "title": "Administrativo/a Laboral",
+        "place": "Murcia, Murcia",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=646785554523106081",
+        "software": [
+          "A3NOM",
+          "Sistema RED",
+          "SILTRA",
+          "Contrat@",
+          "DELTA",
+          "CASIA"
+        ],
+        "tasks": [
+          "Tramitación de altas, bajas y variaciones en Seguridad Social",
+          "Gestión habitual de Sistema RED, SILTRA, Contrat@, DELTA y CASIA"
+        ]
+      },
+      {
+        "employer": "ERICK SANTOS & ABOGADOS SLP",
+        "company_id": null,
+        "title": "Auxiliar Administrativo",
+        "place": "Pamplona, Navarra",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=650615524223493846",
+        "software": [
+          "Microsoft Excel",
+          "Microsoft Word"
+        ],
+        "tasks": [
+          "Recibir, revisar, organizar y archivar documentación de expedientes",
+          "Introducir y actualizar datos en hojas Excel y programa de gestión"
+        ]
+      },
+      {
+        "employer": "Applus+",
+        "company_id": null,
+        "title": "Técnico/a de Gestión de Impuestos",
+        "place": "Madrid, Madrid",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=650017017667064849",
+        "software": [
+          "SAP"
+        ],
+        "tasks": [
+          "Conciliación y seguimiento de cuentas contables de impuestos",
+          "Preparación de reporting fiscal y estadísticas oficiales"
+        ]
+      },
+      {
+        "employer": "UDL Libros",
+        "company_id": null,
+        "title": "Auxiliar administrativo",
+        "place": "Azuqueca de Henares, Guadalajara",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=650300545311642641",
+        "software": [],
+        "tasks": [
+          "Archivo de documentación de la oficina",
+          "Preparación de informes"
+        ]
+      },
+      {
+        "employer": "B2B RECURSOS HUMANOS",
+        "company_id": null,
+        "title": "ADMINISTRATIVO/A LABORAL",
+        "place": "Málaga, Málaga",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=639278260814482548",
+        "software": [
+          "A3Nóminas"
+        ],
+        "tasks": [
+          "Realización de altas y bajas de trabajadores",
+          "Modificaciones de datos ante la Tesorería General de la Seguridad Social"
+        ]
+      },
+      {
+        "employer": "SANCHEZ GARRIDO ASESORES, SLP",
+        "company_id": null,
+        "title": "Técnico para Gestión Laboral",
+        "place": "Toledo, Toledo",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=650017001069220881",
+        "software": [
+          "Sistema RED",
+          "Contrat@",
+          "Certific@"
+        ],
+        "tasks": [
+          "Gestionar altas y bajas en la Seguridad Social",
+          "Comunicar contratos y certificados en Sistema RED, Contrat@ y Certific@"
+        ]
+      },
+      {
+        "employer": "CONSULTORIA ATECOM SL",
+        "company_id": null,
+        "title": "AUXILIAR CONTABLE",
+        "place": "Barcelona, Barcelona",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=644914965538803014",
+        "software": [
+          "Excel"
+        ],
+        "tasks": [
+          "Mecanizar asientos contables"
+        ]
+      },
+      {
+        "employer": "ZITAP CONSULTORES",
+        "company_id": null,
+        "title": "Administrativo/a Laboral",
+        "place": "Bergara, Guipúzcoa",
+        "posted": "2026-06-04",
+        "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-laboral/bergara/3184583/",
+        "software": [
+          "Berba Hr",
+          "Grupo Castilla",
+          "Office",
+          "Excel"
+        ],
+        "tasks": [
+          "Tramitar altas, bajas y modificaciones con la Seguridad Social y SEPE"
+        ]
+      },
+      {
+        "employer": "Genda Job",
+        "company_id": null,
+        "title": "Administrativo/a Contable Fiscal",
+        "place": "Alicante, Alicante",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=648677092847520845",
+        "software": [],
+        "tasks": [
+          "Revisar y archivar la documentación contable"
+        ]
+      },
+      {
+        "employer": "CE Consulting Norte",
+        "company_id": null,
+        "title": "Administrativo/a Contable Fiscal",
+        "place": "Valladolid, Valladolid",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=642586638123732052",
+        "software": [
+          "Excel",
+          "Office 365"
+        ],
+        "tasks": [
+          "Extracción de datos del gestor documental y del programa contable a Excel"
+        ]
+      },
+      {
+        "employer": "Gestoría Laboral Mediterránea",
+        "company_id": null,
+        "title": "Tecnico/a dpto. laboral",
+        "place": "Vinaròs, Castellón",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=632360447083685848",
+        "software": [],
+        "tasks": [
+          "Tramitar altas, bajas y cambios en la Tesorería de la Seguridad Social"
+        ]
+      },
+      {
+        "employer": "Empresariosdevaldeorras",
+        "company_id": null,
+        "title": "Administrativo/a",
+        "place": "O Barco de Valdeorras, Ourense",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=650016964169831441",
+        "software": [
+          "Excel",
+          "Word"
+        ],
+        "tasks": [
+          "Registro, clasificación y archivo de documentos"
+        ]
+      }
+    ]
+  },
+  "pages": 0,
+  "unread": [
+    "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFY3vzmn2vglPTfLkzrEvxo2m2aen6CRW5W9jVRiHMoRTFjFXDQEoGR-aF8-8ExIk7oecMwIQLMeVjxkXvRMJ7AL6WpUhjNhFk24Wp2HkrPMzGKFxv8LlLh3lh39Cd2DO4H1czm5QdbZZ8KF5IMUGLt59mjh6bqYcPaLQ6JLNgiQq0=",
+    "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFnGS5CikWGnQ4dlvRGKFcV_JG-LBmOy9Hx5UmG5jCb9BFtfTRv4EZdDcAQAjpnfjpfMHO6PgGne5sBKHetQY0MpC9oN8X17z8Nxr1l0K_7pEdU2rP4xttQ5CkTQHdYuILWzrw66KXkpFb9PfufrcmJzcPqdMOKto_m7RVCNMpA6jzvm_zWHaUlf8Q9BOHp3A==",
+    "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFARv49MxO93uZhHHBhMcIfnn25pmIrSF7OFTNGQ2eymlvswtmbrQZ_pKqMK2PFTie9wuJc6ElPIqg4tvGfUGF13zFP336F7s6zWbioa0mkt6eXLQtGUbSfKXK6fwgz4rU1C2U5BiK-t3_wa951-OidO-3F0A==",
+    "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEsEQgbhgVCeFR0UMDpLYEk2g7DiBeBG77h0Z2BbiH4JLsZ_P-dObdvvHgk4ibK8L2lGmIgZSNPdVs93CMa_Iy6LbtX9xerwdhTEv2Xwxk4mkjOetE31uPouvwLclQCFNoVb_yPp4G1nViDp9245ECd",
+    "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEfavYEWvVGOKUwZ1aG__QTa8elq9Qa9jCpM1kaglkxhP_oTsY6eoegO2PjsjWMGxBWbt8Yt0Ne3n7Xjmkre-flF-NIT5QsSfU3so_FfWFYIjG6gWFZ6619Ma3_BzCaRnV4cokl6ANY8_c-2jTfZWz2tqiARp7iWljjrNfo-jOgtMk6QU3yMUI=",
+    "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFULYsfr06u5-oIrNNEqRFZ6jVM8Uv-wwYbldl7V0-3GQgHEzhHySkzLNS4cV_IqeIMxKjpl36_jzZWxrp3amUQBrd7uTQveuet8LClB7NdTdUT-HZVdVyUAjqqL6SgCHhwQshDYdg13K4j3ehnE6LnfmSEepIYUqfvSeiTxNxe4BSm6fPYx7RD9do3",
+    "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFD-e61-isWvOJ93J7iy0Ox6t97rHWSBbTtstFQtC1m846uIk35SpelqKiIG6SJD3NR9uIOoXPCPW1mJdrNN8XKgO0u-X6xbMuZTgHoi3-uDOe8gR1qT4blBEm5HhoNYTxENtm8E3NqRA==",
+    "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGgnvYTu2bvCYZb2kvKT-OVsGiWV8hmjaL0tkEXqtYq9GzS6ldd-wurswM8ZZKwakLGWvB27k-WkSLvB4HYTR8Wwhf0_j4r8OadwH1URJHop2keIcJcmgxSOGB8MSAzENqk3H0fsonTAVENH7zk"
+  ]
+}

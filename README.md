@@ -151,8 +151,12 @@ Todo lo que investiga el prospector es **prueba** de un dolor:
 | Ya lo anuncia | La página de un programa que dice hacerlo | En contra |
 
 En cada empresa, un dolor está **confirmado** o **descartado** según la última llamada
-(«no lo sabe» no cambia nada), **con pruebas** si hay una cita de la propia empresa, y
-**supuesto** si solo lo supone la investigación. La escalera de cada dolor muestra un
+(«no lo sabe» no cambia nada), **con pruebas** si hay una cita de la propia empresa que
+muestra el trabajo, y **supuesto** si solo lo supone la investigación. Una cita que solo
+dice cómo les llega el trabajo (un formulario de contacto, «pídanos presupuesto») cuenta
+como suposición: muestra el canal, no el trabajo a mano. Las pruebas de su web y sus
+reseñas siguen a la última lectura, y las de Google se borran a los 30 días, como pide
+Google. La escalera de cada dolor muestra un
 cuadrado por empresa con ese estado, y los dolores se ordenan por lo probados que están.
 
 Cómo se llenan:
@@ -160,9 +164,13 @@ Cómo se llenan:
 - La hoja del sector (*Buscar dolores del sector* en un nicho) crea los primeros
   dolores con sus ofertas y programas. Cada suposición de la investigación va al
   dolor que más se le parece, si comparte alguna raíz de palabra con él.
+- Cada tarea automatizable de cada oferta leída del sector es una prueba; si la oferta
+  es de una empresa de tu lista (no de una ETT), es prueba propia de esa empresa.
 - Lo demás espera como «pruebas sin ordenar» hasta pulsar *Ordenar pruebas*: un
   modelo barato (`PROSPECT_READER_MODEL`) pone cada prueba bajo un dolor, propone uno
-  nuevo o la descarta si no es trabajo a mano. Leer webs y reseñas, o buscar los
+  nuevo o la descarta si no es trabajo a mano. Si salen dolores nuevos y el catálogo
+  pasa de 15, un modelo mejor (`PROSPECT_MODEL`) lo limpia: une los que son el mismo
+  trabajo y archiva los vagos. Unir no pierde pruebas. Leer webs y reseñas, o buscar los
   dolores del sector, ordena al terminar (tope de 0,30 $).
 - En la ficha de una empresa y en Llamadas se apunta lo que contestaron, dolor por
   dolor. En la ficha de un dolor se edita, se une con otro, se archiva, y una prueba

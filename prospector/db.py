@@ -182,6 +182,7 @@ def init_db() -> None:
                 kind         TEXT NOT NULL,   -- job_ad|website|review|research|page|software|call
                 what TEXT, quote TEXT, url TEXT, source TEXT,
                 verdict      TEXT,            -- calls: has_it | solved | unsure
+                signal_kind  TEXT,            -- website/review: signals.KINDS (channel, manual…)
                 note         TEXT,
                 key          TEXT NOT NULL UNIQUE,
                 sorted_at    TEXT,            -- NULL: waiting for pain_map.sort_pending()
@@ -217,6 +218,10 @@ def init_db() -> None:
                          "REFERENCES categories(id) ON DELETE SET NULL")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_runs_category "
                      "ON runs(category_id)")
+        # evidence.signal_kind came after the first pains release.
+        ev_cols = {r["name"] for r in conn.execute("PRAGMA table_info(evidence)")}
+        if "signal_kind" not in ev_cols:
+            conn.execute("ALTER TABLE evidence ADD COLUMN signal_kind TEXT")
 
         # Backfill the sends history from the last-send columns cached on each
         # prospect, so DBs that sent mail before the sends table existed keep

@@ -1760,7 +1760,7 @@ function painCompany(p, c){
 // One piece of evidence. Anything but a call can be untied from the pain ("no es esto").
 function evidenceLine(e, after){
   const d = el("div", "ev");
-  const head = el("div", "head", `<b>${esc(EVIDENCE_KIND[e.kind] || e.kind)}</b>${e.kind === "call" ? esc(CALL_VERDICT[e.verdict] + " · " + (e.source || "")) : esc(e.kind === "job_ad" || e.kind === "software" || e.kind === "page" ? (e.source || "") : "")}`);
+  const head = el("div", "head", `<b>${esc(EVIDENCE_KIND[e.kind] || e.kind)}${e.signal_kind === "channel" ? " · cómo les llega" : ""}</b>${e.kind === "call" ? esc(CALL_VERDICT[e.verdict] + " · " + (e.source || "")) : esc(e.kind === "job_ad" || e.kind === "software" || e.kind === "page" ? (e.source || "") : "")}`);
   const drop = el("button", "drop", e.kind === "call" ? "borrar" : "no es esto");
   drop.title = e.kind === "call" ? "Borrar lo apuntado de esta llamada" : "Esta prueba no habla de este dolor: se quita de aquí";
   drop.onclick = async () => {

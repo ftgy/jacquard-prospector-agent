@@ -80,6 +80,7 @@ def test_google_content_is_dropped_after_30_days():
 
 def test_reading_companies_stores_their_signals(monkeypatch):
     cat, pid = _company()
+    monkeypatch.setattr(signals, "places_key", lambda: None)   # whatever the local .env says
     monkeypatch.setattr(signals, "web_pages", lambda d: [{"url": f"https://{d}/", "text": PAGE}])
     monkeypatch.setattr(signals, "extract", lambda c, name, pages, reviews: {
         "signals": [{"source": "web", "kind": "channel", "what": "w", "quote": "q", "url": "u"}],

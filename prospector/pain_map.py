@@ -29,9 +29,9 @@ from datetime import date, datetime, timezone
 
 import anthropic
 
-from . import calls, db, pains, signals, software
+from . import calls, db, job_ads, pains, signals, software
 from .agent import _structure
-from .config import get_reader_model
+from .config import get_model, get_reader_model
 from .quotes import plain
 
 KINDS = ("job_ad", "website", "review", "research", "page", "software", "call")
@@ -42,6 +42,8 @@ COMPANY_PROOF = {"website", "review", "job_ad"}       # a quote from the company
 SIGNAL_KINDS = {"channel", "manual", "volume", "complaint"}   # signals that are about work
 SORT_BATCH = 25
 MIN_OVERLAP = 1                                   # words a guess shares with a sheet problem
+TIDY_MIN = 15                                     # pains below which the catalogue is left alone
+TIDY_RESERVE = 0.15
 SORT_RESERVE = 0.03                               # what one sorting call may cost, at most
 
 
@@ -79,19 +81,20 @@ def _insert_pain(conn, category_id: int, p: dict, origin: str) -> int:
 
 def _add_proof(conn, category_id: int, kind: str, key: str, *, pain_id=None,
                prospect_id=None, what="", quote="", url="", source="", verdict=None,
-               note=None) -> None:
+               note=None, signal_kind=None) -> None:
     """Keep one piece of evidence once. Tied to a pain now (pain_id) or later, by
     sort_pending(). Seen again with a pain, a waiting copy gets that pain."""
     sorted_at = _now() if pain_id else None
     conn.execute(
         """INSERT INTO evidence (category_id, pain_id, prospect_id, kind, what, quote, url,
-               source, verdict, note, key, sorted_at, created_at)
-           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
+               source, verdict, note, signal_kind, key, sorted_at, created_at)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
            ON CONFLICT(key) DO UPDATE SET
                pain_id = COALESCE(evidence.pain_id, excluded.pain_id),
-               sorted_at = COALESCE(evidence.sorted_at, excluded.sorted_at)""",
+               sorted_at = COALESCE(evidence.sorted_at, excluded.sorted_at),
+               signal_kind = COALESCE(excluded.signal_kind, evidence.signal_kind)""",
         (category_id, pain_id, prospect_id, kind, what or "", quote or "", url or "",
-         source or "", verdict, note, f"{category_id}|{key}", sorted_at, _now()))
+         source or "", verdict, note, signal_kind, f"{category_id}|{key}", sorted_at, _now()))
 
 
 def _meta(conn, category_id: int, name: str, value: str | None = None) -> str | None:
@@ -202,24 +205,35 @@ def collect(category: dict) -> int:
                                _research_key(c["id"], g["pain"]), prospect_id=c["id"],
                                what=g["pain"], quote=g.get("evidence", ""))
             sig = signals.load(c["id"]) or {}
+            current = []
             for s in sig.get("signals") or []:
                 if s["kind"] not in SIGNAL_KINDS:
                     continue
                 kind = "review" if s["source"] == "review" else "website"
+                current.append(f"{category['id']}|{_key('sig', c['id'], s['quote'])}")
                 _add_proof(conn, category["id"], kind, _key("sig", c["id"], s["quote"]),
                            prospect_id=c["id"], what=s["what"], quote=s["quote"], url=s["url"],
-                           source=s.get("author") or "")
-        # Job ads of companies on our list: their own words about their own work.
-        for h in pains.hiring(run.get("ads") or [], [{"id": c["id"], "company": c["company"]}
-                                                     for c in companies]):
-            if not h["company_id"]:
-                continue
-            ad = next((a for a in run.get("ads") or [] if a["url"] == h["url"]), None)
-            for t in ((ad or {}).get("reading") or {}).get("tasks") or []:
+                           source=s.get("author") or "", signal_kind=s["kind"])
+            # Evidence mirrors the company's current signals: a new reading replaces
+            # the old one, and Google content goes after 30 days (signals.fresh()).
+            conn.execute(
+                f"""DELETE FROM evidence WHERE category_id=? AND prospect_id=?
+                    AND kind IN ('website', 'review')
+                    AND key NOT IN ({','.join('?' * len(current)) or "''"})""",
+                (category["id"], c["id"], *current))
+        # Every job ad of the sector: each task it asks for that an agent could do
+        # (in part), with its quote. An ad of a company on our list is that company's
+        # own words about its own work; a recruiter's (ETT) never is.
+        for ad in job_ads.relevant(run.get("ads") or []):
+            reading = ad["reading"]
+            company = None if reading.get("is_agency") else _match(reading.get("employer", ""),
+                                                                   companies)
+            for t in reading.get("tasks") or []:
                 if t.get("automatable") in ("yes", "partly") and t.get("quote"):
-                    _add_proof(conn, category["id"], "job_ad", _key("job_ad", h["url"], t["quote"]),
-                               prospect_id=h["company_id"], what=t["task"], quote=t["quote"],
-                               url=h["url"], source=h["employer"])
+                    _add_proof(conn, category["id"], "job_ad", _key("job_ad", ad["url"], t["quote"]),
+                               prospect_id=company and company["id"], what=t["task"],
+                               quote=t["quote"], url=ad["url"],
+                               source=(reading.get("employer") or "").strip())
         return conn.execute("SELECT COUNT(*) FROM evidence WHERE category_id=? AND sorted_at IS NULL",
                             (category["id"],)).fetchone()[0]
 
@@ -277,7 +291,8 @@ questions.
 
 For each numbered piece of evidence, give the id of the pain it is evidence of. Two pieces \
 describing the same work in different words go under the same pain. Propose a new pain only \
-when no existing one is the same work; then use its ref for every piece it covers. Use \
+when no existing one is the same work or a close variant of it: the catalogue should stay \
+around 10 to 15 pains a salesperson can ask about. Then use its ref for every piece it covers. Use \
 "none" for what isn't manual office work: growth, generic "digitalisation", product quality, \
 prices, staff kindness, things only a person can do (negotiating, selling, driving).
 
@@ -368,7 +383,89 @@ def sort_pending(category: dict, make_client, max_usd: float = 0.5, log=print) -
     finally:
         log(f"Ordenadas: {total['linked']} a un dolor, {total['none']} descartadas, "
             f"{total['new']} dolores nuevos. Gasto: {meter.spent:.2f} $")
+    if total["new"]:
+        cleaned = tidy(category, make_client, max(0.05, max_usd - meter.spent), log)
+        total["spent"] = meter.spent + cleaned["spent"]
+        return {**total, "tidy": cleaned, "spent": total["spent"]}
     return {**total, "spent": meter.spent}
+
+
+# --- cleaning the catalogue, with a better model ------------------------------------------
+
+TIDY_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "merges": {"type": "array", "items": {
+            "type": "object",
+            "properties": {
+                "keep": {"type": "integer", "description": "The pain that stays."},
+                "absorb": {"type": "array", "items": {"type": "integer"},
+                           "description": "Pains that are the same work and go into it."},
+                "title": {"type": "string", "description": "A better title for the merged "
+                          "pain, or empty to keep its title."},
+            },
+            "required": ["keep", "absorb", "title"], "additionalProperties": False}},
+        "archive": {"type": "array", "items": {
+            "type": "object",
+            "properties": {"id": {"type": "integer"},
+                           "why": {"type": "string", "description": "Under 12 words."}},
+            "required": ["id", "why"], "additionalProperties": False}},
+    },
+    "required": ["merges", "archive"], "additionalProperties": False,
+}
+
+TIDY_SYSTEM = """You clean the catalogue of pains of one niche of Spanish companies. A pain \
+is one concrete piece of office work done by hand that an AI agent could take over, and the \
+salesperson opens cold calls by asking about one.
+
+- Merge pains that are the same work, or where one is a part or variant of another at the \
+level you would ask about on a call. Keep the clearest one, preferring origin "sheet". Give \
+a new title only when the merged pain needs a broader one; titles start with a verb, plain \
+Spanish from Spain, under 10 words.
+- Archive pains that are not manual office work an agent could take over (selling, \
+negotiating, physical work, managing people), or too vague to ask about ("hacer informes a \
+mano", "gestionar documentación").
+- Never merge different work just to make the list shorter. Aim for 8 to 15 pains left.
+- Every id you use must be in the list; use each id at most once."""
+
+
+def tidy(category: dict, make_client, max_usd: float = 0.3, log=print) -> dict:
+    """Merge duplicate pains and archive the ones that aren't worth asking about.
+    Evidence is never lost: merged pains pass it on, archived ones keep it."""
+    live = [p for p in niche_pains(category)["pains"] if not p["archived"]]
+    if len(live) <= TIDY_MIN:
+        log(f"{len(live)} dolores: no hace falta limpiar.")
+        return {"merged": 0, "archived": 0, "left": len(live), "spent": 0.0}
+    meter = pains.CostMeter(max_usd)
+    client = make_client(meter.watch(anthropic.DefaultHttpxClient()))
+    meter.require(TIDY_RESERVE)
+    ask = "\n".join(
+        f"{p['id']} [{p['origin']}] {p['title']} — {p['task'] or p['scene']} "
+        f"({sum(p['counts'].values())} empresas, {p['ads']} ofertas)" for p in live)
+    found = _structure(client, TIDY_SYSTEM, f"Niche: {pains.niche_title(category)}\n\n{ask}",
+                       TIDY_SCHEMA, max_tokens=16000, model=get_model())
+    ids, used = {p["id"] for p in live}, set()
+    merged = archived = 0
+    for m in found["merges"]:
+        group = [m["keep"], *m["absorb"]]
+        if m["keep"] not in ids or any(i in used for i in group):
+            continue
+        absorb = [i for i in dict.fromkeys(m["absorb"]) if i in ids and i != m["keep"]]
+        for i in absorb:
+            merge(i, m["keep"])
+            merged += 1
+        used.update([m["keep"], *absorb])
+        if m["title"].strip() and absorb:
+            edit(m["keep"], {"title": m["title"]})
+    for a in found["archive"]:
+        if a["id"] in ids and a["id"] not in used:
+            edit(a["id"], {"archived": True})
+            used.add(a["id"])
+            archived += 1
+    left = len(ids) - merged - archived
+    log(f"Catálogo limpio: {merged} dolores unidos, {archived} archivados, quedan {left}. "
+        f"Gasto: {meter.spent:.2f} $")
+    return {"merged": merged, "archived": archived, "left": left, "spent": meter.spent}
 
 
 # --- reading pains ------------------------------------------------------------------------
@@ -381,29 +478,37 @@ def _evidence(where: str, args: tuple) -> list[dict]:
                 ORDER BY e.created_at, e.id""", args)]
 
 
+def _own_proof(e: dict) -> bool:
+    """A quote from the company itself that shows the work. How work reaches them (a
+    contact form, «pídanos presupuesto») only shows a channel, so it counts as a guess."""
+    return e["kind"] in COMPANY_PROOF and e.get("signal_kind") != "channel"
+
+
 def status_of(evidence: list[dict]) -> str:
     """One pain at one company, from that company's evidence."""
     said = [e["verdict"] for e in evidence if e["kind"] == "call" and e["verdict"] != "unsure"]
     if said:
         return "confirmed" if said[-1] == "has_it" else "ruled_out"
-    if any(e["kind"] in COMPANY_PROOF for e in evidence):
+    if any(_own_proof(e) for e in evidence):
         return "proven"
     return "guessed"
 
 
-RANK = {"call": 0, "website": 1, "review": 2, "job_ad": 3, "research": 4}
+RANK = {"call": 0, "website": 1, "review": 2, "job_ad": 3, "research": 5}
+CHANNEL_RANK = 4                                  # a channel quote: above a guess, below proof
 
 
 def _best(evidence: list[dict]) -> dict | None:
     """The piece to show for a pain at a company: what they said, then their own words."""
     told = [e for e in evidence if e["kind"] in RANK and (e["quote"] or e["note"])]
-    return min(told, key=lambda e: (RANK[e["kind"]], -e["id"] if e["kind"] == "call" else e["id"]),
+    rank = lambda e: CHANNEL_RANK if e.get("signal_kind") == "channel" else RANK[e["kind"]]
+    return min(told, key=lambda e: (rank(e), -e["id"] if e["kind"] == "call" else e["id"]),
                default=None)
 
 
 def _public(e: dict) -> dict:
     return {k: e.get(k) for k in ("id", "kind", "what", "quote", "url", "source", "verdict",
-                                  "note", "created_at", "prospect_id", "company")}
+                                  "note", "signal_kind", "created_at", "prospect_id", "company")}
 
 
 def _by_company(evidence: list[dict]) -> dict[str, list[dict]]:
