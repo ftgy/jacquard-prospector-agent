@@ -573,6 +573,102 @@
   .ent .jerr:empty { display: none; }
   @media (max-width: 900px) { .ent .stats { grid-template-columns: 1fr 1fr; } }
   [hidden] { display: none !important; }
+  /* pains: the centre of the app. The evidence ladder shows, company by company,
+     how proven a pain is: confirmed on a call, proven by their own words, guessed. */
+  .ladder { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+  .ladder i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .ladder.big i { width: 13px; height: 13px; border-radius: 3px; }
+  .ladder i.confirmed, .key i.confirmed { background: var(--tier-a); }
+  .ladder i.proven, .key i.proven { background: var(--accent); }
+  .ladder i.guessed, .key i.guessed { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--muted) 80%, transparent); }
+  .ladder i.ruled_out, .key i.ruled_out { background: color-mix(in srgb, var(--tier-d) 22%, transparent);
+    box-shadow: inset 0 0 0 1.5px var(--tier-d); }
+  .ladder .none { font-size: 12px; color: var(--muted); }
+  .key { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); margin: 0 0 12px; }
+  .key span { display: inline-flex; align-items: center; gap: 6px; }
+  .key i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .st { font-family: var(--mono); font-size: 10.5px; padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+  .st.confirmed { color: var(--tier-a); background: color-mix(in srgb, var(--tier-a) 13%, transparent); }
+  .st.proven { color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 13%, transparent); }
+  .st.guessed, .st.niche_only { color: var(--muted); box-shadow: inset 0 0 0 1px var(--hairline); }
+  .st.ruled_out { color: var(--tier-d); background: color-mix(in srgb, var(--tier-d) 11%, transparent); }
+
+  .vlead { font-size: 13.5px; color: var(--ink-2); margin: -8px 0 14px; max-width: 72ch; text-wrap: pretty; }
+  .waiting { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border-radius: 10px;
+    margin: 0 0 14px; font-size: 13px; background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--hairline)); }
+  .waiting .grow { flex: 1; }
+  .plist { display: flex; flex-direction: column; gap: 10px; }
+  .pcard { display: grid; grid-template-columns: 28px minmax(0, 1fr) 270px; gap: 4px 18px; padding: 16px 18px;
+    background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; cursor: pointer;
+    transition: border-color .15s cubic-bezier(.23,1,.32,1); }
+  .pcard:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--hairline)); }
+  .pcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pcard.archived { opacity: .62; }
+  .pcard .rank { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 2px; font-variant-numeric: tabular-nums; }
+  .pcard h3 { font-size: 15.5px; font-weight: 650; letter-spacing: -.01em; margin: 0 0 4px; text-wrap: balance; }
+  .pcard .scene { font-size: 13px; color: var(--ink-2); margin: 0 0 8px; text-wrap: pretty; }
+  .pcard .ask { font-size: 13.5px; margin: 0; padding-left: 10px; border-left: 2px solid var(--accent); text-wrap: pretty; }
+  .pcard .side { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .tally { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .tally b { color: var(--ink); font-weight: 650; }
+  .pmeta { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .pmeta .against { color: var(--tier-c); }
+  .pmeta .origin { color: var(--muted); }
+  .pnew { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .pnew input, .pnew textarea { font: inherit; font-size: 13.5px; color: var(--ink); background: var(--surface-2);
+    border: 1px solid var(--hairline); border-radius: 8px; padding: 8px 10px; }
+  .pnew textarea { min-height: 54px; resize: vertical; }
+  .pnew label { font-size: 12px; color: var(--muted); margin-bottom: -4px; }
+  .pnew .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+  /* one pain */
+  .pgrid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
+  .pgrid .panel { margin: 0; }
+  .pask { font-size: 19px; font-weight: 600; letter-spacing: -.015em; margin: 4px 0 12px; text-wrap: balance; }
+  .pscene { font-size: 14px; color: var(--ink-2); margin: 0 0 12px; text-wrap: pretty; }
+  .pkicker { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 4px; }
+  .pgap { font-size: 13.5px; margin: 0; padding-left: 10px; border-left: 2px solid var(--tier-c); }
+  .pbig { font-size: 30px; font-weight: 650; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .pbig small { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .pco { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; padding: 12px 0;
+    border-top: 1px solid var(--hairline-2); }
+  .pco:first-of-type { border-top: 0; }
+  .pco .who { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; min-width: 0; }
+  .pco .who .linkish { font-weight: 600; text-align: left; }
+  .pco .who .m { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .ev { margin: 0 0 8px; }
+  .ev:last-child { margin-bottom: 0; }
+  .ev .head { font-size: 12px; color: var(--muted); display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .ev .head b { font-weight: 600; color: var(--ink-2); font-family: var(--mono); font-size: 10.5px; }
+  .ev .what { font-size: 13px; margin: 2px 0 0; }
+  .ev .quote { margin: 2px 0 0; }
+  .ev .drop { all: unset; cursor: pointer; font-size: 11.5px; color: var(--muted); }
+  .ev .drop:hover, .ev .drop:focus-visible { color: var(--tier-d); text-decoration: underline; }
+  .warnline { font-size: 12.5px; color: var(--tier-c); margin: 6px 0 0; }
+
+  /* a company's pains: in its drawer and in the call card */
+  .cpain { border-top: 1px solid var(--hairline-2); padding: 12px 0; }
+  .cpain:first-child { border-top: 0; padding-top: 4px; }
+  .cpain .top { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .cpain .top .linkish { font-weight: 650; font-size: 14px; text-align: left; }
+  .cpain .say { margin: 8px 0 6px; }
+  .outcome { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  .outcome input { flex: 1 1 160px; min-width: 0; font: inherit; font-size: 12.5px; color: var(--ink);
+    background: var(--surface-2); border: 1px solid var(--hairline); border-radius: 7px; padding: 6px 9px; }
+  .outcome button { font-size: 12.5px; }
+  .outcome button.has_it:hover { border-color: var(--tier-a); color: var(--tier-a); }
+  .outcome button.solved:hover { border-color: var(--tier-d); color: var(--tier-d); }
+  .said { list-style: none; padding: 0; margin: 8px 0 0; font-size: 12.5px; color: var(--ink-2); }
+  .said li { display: flex; gap: 8px; align-items: baseline; padding: 2px 0; }
+  .said .d { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .said .x { all: unset; cursor: pointer; color: var(--muted); margin-left: auto; padding: 0 4px; }
+  .said .x:hover, .said .x:focus-visible { color: var(--tier-d); }
+  .crow-pain { font-size: 12.5px; margin-top: 4px; display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
+  .crow-pain .m { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  @media (max-width: 900px) { .pcard { grid-template-columns: 24px minmax(0, 1fr); } .pcard .side { grid-column: 2; }
+    .pgrid, .pco { grid-template-columns: 1fr; } }
+  .fbar .key { margin: 0; }
   /* entity views: niches, companies, job ads, software */
   .vhead { display: flex; align-items: center; gap: 12px; margin: 4px 0 16px; flex-wrap: wrap; }
   .vhead h1 { font-size: 22px; font-weight: 650; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
@@ -724,6 +820,7 @@
 <div class="wrap">
   <div class="tabbar">
     <nav class="tabs" id="tabs">
+      <button data-tab="pains">Dolores</button>
       <button data-tab="nichos">Nichos</button>
       <button data-tab="empresas">Empresas</button>
       <button data-tab="ofertas">Ofertas</button>
@@ -739,6 +836,25 @@
     <p class="jerr" id="tp-err"></p>
     <pre class="jlog" id="tp-log"></pre>
   </div>
+
+  <!-- Pains: what hurts at each company of a niche, and what proves it. -->
+  <section class="tabpane ent" id="pane-pains">
+    <div id="pains-list">
+      <header class="vhead">
+        <h1>Dolores</h1><span class="vcount" id="p-count"></span><span class="grow"></span>
+        <button class="icon-btn" id="p-new-btn" aria-expanded="false">＋ Dolor a mano</button>
+      </header>
+      <p class="vlead">El trabajo que hacen a mano en las empresas del nicho y lo que lo prueba. Abre la llamada con el dolor más probado; lo que te contesten lo confirma o lo descarta.</p>
+      <div class="fbar">
+        <select id="p-niche" aria-label="Nicho"></select>
+        <span class="grow"></span>
+        <div class="key" id="p-key"></div>
+      </div>
+      <div class="panel" id="p-new" hidden></div>
+      <div id="p-body"></div>
+    </div>
+    <div id="pain-detail" hidden></div>
+  </section>
 
   <!-- Niches: the hub. A list, and each niche with all its research. -->
   <section class="tabpane ent" id="pane-nichos">
@@ -1001,11 +1117,12 @@ $("#themeBtn").onclick = () => {
 };
 
 // --- navigation ---
-// Five sections, and the address says where you are: #nichos, #nichos/18/ofertas,
+// Six sections, and the address says where you are: #pains, #pains/niche/18, #pains/42,
+// #nichos, #nichos/18/ofertas,
 // #empresas, #ofertas, #software, #software/visualtrans, #outreach[/sent|/stats].
 // Old addresses (#research, #jobs…) land on their new section.
-const TABS = ["nichos", "empresas", "ofertas", "software", "outreach"];
-const OLD_TABS = { research: "nichos", niches: "nichos", niche: "nichos", companies: "empresas", jobs: "ofertas", llamadas: "outreach" };
+const TABS = ["pains", "nichos", "empresas", "ofertas", "software", "outreach"];
+const OLD_TABS = { dolores: "pains", research: "nichos", niches: "nichos", niche: "nichos", companies: "empresas", jobs: "ofertas", llamadas: "outreach" };
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => go(b.dataset.tab));
 addEventListener("hashchange", route);
 
@@ -1014,7 +1131,7 @@ function go(hash){ if (location.hash.slice(1) === hash) route(); else location.h
 function route(){
   let [tab, id, sub] = location.hash.slice(1).split("/").map(decodeURIComponent);
   tab = OLD_TABS[tab] || tab;
-  if (!TABS.includes(tab)) tab = "nichos";
+  if (!TABS.includes(tab)) tab = "pains";
   switchTab(tab, id, sub);
 }
 
@@ -1022,7 +1139,8 @@ function switchTab(tab, id, sub){
   state.tab = tab;
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
   document.querySelectorAll(".tabpane").forEach(p => p.classList.toggle("on", p.id === "pane-" + tab));
-  if (tab === "nichos") id ? showNiche(+id, sub) : showNiches();
+  if (tab === "pains") id === "niche" ? showPains(+sub) : id ? showPain(+id) : showPains();
+  else if (tab === "nichos") id ? showNiche(+id, sub) : showNiches();
   else if (tab === "empresas") loadEmpresas();
   else if (tab === "ofertas") loadOfertas();
   else if (tab === "software") id ? showSoftware(id) : showSoftwareList();
@@ -1211,7 +1329,9 @@ function callRow(c){
     size.title = "Estimado a partir de la investigación";
     main.appendChild(size);
   }
-  main.append(el("div", "crow-line", esc(c.one_line || "")), note);
+  main.append(el("div", "crow-line", esc(c.one_line || "")));
+  if (c.top_pain) main.appendChild(painLine(c.top_pain));
+  main.appendChild(note);
   head.append(tier, main, phoneCell(c));
   row.appendChild(head);
   let card = null;
@@ -1229,7 +1349,9 @@ function callCard(c, onNote){
   if (c.hiring) card.append(el("div", "k", "Están contratando"),
     quoteLine([c.hiring.title, c.hiring.place].filter(Boolean).join(", "), c.hiring.url));
   field("Por qué llamarles", c.angle);
-  field("Problema probable", c.pain?.pain);
+  const painHost = el("div");
+  card.append(el("div", "k", "Dolores"), painHost);
+  companyPains(c.id, painHost);
   field("Señal a comprobar", c.signal);
   field("Ojo con", c.red_flag);
   card.appendChild(notesSection(c.id, c.notes || "", saved => { c.notes = saved.trim() || null; onNote(); }));
@@ -1412,6 +1534,357 @@ function renderJobsSheet(host, s){
     `<li>${esc(t.term)}: ${esc(t.result.replace(/(\d+) of (\d+) ads useful/, "$1 de $2 ofertas útiles"))}</li>`).join(""))));
 }
 
+// --- pains ---
+// The centre of the app: each niche's catalogue of pains (manual office work an
+// agent could take over), how proven each is company by company, and the call
+// outcomes that confirm or rule them out. Addresses: #pains, #pains/niche/18, #pains/42.
+const PAIN_STATUS = { confirmed: "confirmado", proven: "con pruebas", guessed: "supuesto",
+                      ruled_out: "descartado", niche_only: "del nicho" };
+const PAIN_STATUS_HELP = {
+  confirmed: "Te lo confirmaron en una llamada",
+  proven: "Lo dicen ellos: su web, una reseña o una oferta suya",
+  guessed: "Solo lo supone la investigación",
+  ruled_out: "En la llamada dijeron que ya lo tienen resuelto",
+  niche_only: "Sin pruebas en esta empresa: es de los dolores más fuertes del nicho",
+};
+const EVIDENCE_KIND = { job_ad: "oferta de empleo", website: "su web", review: "reseña de Google",
+                        research: "lo supone la investigación", page: "página sobre su programa",
+                        software: "ya lo anuncia", call: "llamada" };
+const CALL_VERDICT = { has_it: "Les pasa", solved: "Ya lo tienen resuelto", unsure: "No lo sabe" };
+const SCOPE = { between: "entre programas", inside: "dentro del programa", unclear: "" };
+const painView = { niche: null, niches: [] };
+
+function painKey(host){
+  host.innerHTML = ["confirmed", "proven", "guessed", "ruled_out"]
+    .map(s => `<span title="${esc(PAIN_STATUS_HELP[s])}"><i class="${s}"></i>${PAIN_STATUS[s]}</span>`).join("");
+}
+painKey($("#p-key"));
+
+// One mark per company, ordered from confirmed to ruled out.
+function ladder(companies, big = false){
+  const d = el("div", "ladder" + (big ? " big" : ""));
+  d.setAttribute("role", "img");
+  if (!companies.length){ d.appendChild(el("span", "none", "ninguna empresa todavía")); return d; }
+  const count = s => companies.filter(c => c.status === s).length;
+  d.setAttribute("aria-label", ["confirmed", "proven", "guessed", "ruled_out"].map(s => `${count(s)} ${PAIN_STATUS[s]}`).join(", "));
+  companies.forEach(c => { const i = el("i", c.status); i.title = `${c.company}: ${PAIN_STATUS[c.status]}`; d.appendChild(i); });
+  return d;
+}
+
+function tally(counts){
+  const words = { confirmed: ["confirmada", "confirmadas"], proven: ["con pruebas", "con pruebas"],
+                  guessed: ["supuesta", "supuestas"], ruled_out: ["descartada", "descartadas"] };
+  const parts = Object.keys(words).filter(k => counts[k]).map(k => `<b>${counts[k]}</b> ${words[k][counts[k] === 1 ? 0 : 1]}`);
+  return el("div", "tally", parts.join(" · ") || "sin empresas");
+}
+
+function painMeta(p){
+  const bits = [];
+  if (p.ads) bits.push(`${p.ads} ${p.ads === 1 ? "oferta lo pide" : "ofertas lo piden"}`);
+  if (p.pages) bits.push(`${p.pages} ${p.pages === 1 ? "página" : "páginas"}`);
+  if (SCOPE[p.scope]) bits.push(SCOPE[p.scope]);
+  const m = el("div", "pmeta", esc(bits.join(" · ")));
+  if (p.covered.length) m.appendChild(el("div", "against", "ya lo anuncia " + esc(p.covered.join(", "))));
+  return m;
+}
+
+$("#p-niche").onchange = e => go("pains/niche/" + e.target.value);
+toggler($("#p-new-btn"), $("#p-new"), () => drawNewPain());
+
+async function showPains(nicheId){
+  $("#pains-list").hidden = false; $("#pain-detail").hidden = true;
+  try { painView.niches = await getJSON("/api/pains"); }
+  catch (e){ toast("No se pudieron cargar los nichos: " + e.message); return; }
+  if (!painView.niches.some(n => n.id === nicheId)) nicheId = painView.niches.some(n => n.id === painView.niche) ? painView.niche : painView.niches[0]?.id;
+  painView.niche = nicheId ?? null;
+  const sel = $("#p-niche");
+  sel.innerHTML = painView.niches.map(n => `<option value="${n.id}">${esc(n.title)}${n.pains ? ` · ${n.pains} dolores` : ""}</option>`).join("");
+  if (nicheId == null){ $("#p-body").innerHTML = "<div class='panel'><p class='calls-empty'>Aún no hay nichos.</p></div>"; return; }
+  sel.value = nicheId;
+  const host = $("#p-body");
+  let d;
+  try { d = await getJSON(`/api/niches/${nicheId}/pains`); }
+  catch (e){ toast("No se pudieron cargar los dolores: " + e.message); return; }
+  if (painView.niche !== nicheId) return;
+  const live = d.pains.filter(p => !p.archived);
+  $("#p-count").textContent = plural(live.length, "dolor", "dolores");
+  host.innerHTML = "";
+  renderPainList(host, d);
+}
+
+// The niche's pains, strongest first. Used here and in the niche's own tab.
+function renderPainList(host, d){
+  if (d.pending){
+    const w = el("div", "waiting", `<span><b>${d.pending}</b> ${d.pending === 1 ? "prueba sin ordenar" : "pruebas sin ordenar"}: lo que supone la investigación y lo leído en sus webs y ofertas, aún sin asignar a un dolor.</span><span class="grow"></span>`);
+    const b = el("button", "icon-btn primary", "Ordenar pruebas");
+    b.title = "Un modelo barato pone cada prueba bajo su dolor, o propone uno nuevo. Unos céntimos.";
+    b.onclick = () => startTask(`/api/niches/${d.niche.id}/pains/sort`, { max_usd: 0.5 }, b);
+    w.appendChild(b);
+    host.appendChild(w);
+  }
+  const live = d.pains.filter(p => !p.archived), gone = d.pains.filter(p => p.archived);
+  if (!live.length){
+    host.appendChild(el("div", "panel", `<p class="calls-empty">Este nicho aún no tiene dolores. ${d.pending ? "Ordena las pruebas" : "Pulsa «Buscar dolores del sector» en el nicho, o lee las webs de sus empresas"} y saldrán aquí.</p>`));
+  }
+  const list = el("div", "plist");
+  live.forEach((p, i) => list.appendChild(painCard(p, i + 1)));
+  host.appendChild(list);
+  if (gone.length){
+    const det = el("details", "gsec", `<summary>Archivados (${gone.length})</summary>`);
+    const l2 = el("div", "plist"); gone.forEach(p => l2.appendChild(painCard(p, null)));
+    det.appendChild(l2); host.appendChild(det);
+  }
+}
+
+function painCard(p, rank){
+  const card = el("article", "pcard" + (p.archived ? " archived" : ""));
+  card.tabIndex = 0;
+  card.setAttribute("role", "link");
+  card.append(el("div", "rank", rank ? String(rank).padStart(2, "0") : "—"));
+  const main = el("div");
+  main.append(el("h3", null, esc(p.title)));
+  if (p.scene) main.append(el("p", "scene", esc(p.scene)));
+  if (p.question) main.append(el("p", "ask", esc(p.question)));
+  const side = el("div", "side");
+  side.append(ladder(p.companies), tally(p.counts), painMeta(p));
+  card.append(main, side);
+  card.onclick = () => go("pains/" + p.id);
+  card.onkeydown = e => { if (e.key === "Enter") card.click(); };
+  return card;
+}
+
+function drawNewPain(){
+  const f = $("#p-new"); f.innerHTML = "";
+  const form = el("form", "pnew", `
+    <h2>Un dolor que has oído en una llamada o conoces del sector</h2>
+    <label for="pn-title">Qué hacen a mano, empezando por un verbo</label>
+    <input id="pn-title" required maxlength="140" placeholder="p. ej. Copiar a mano los pedidos del correo al ERP">
+    <label for="pn-scene">La escena: qué llega y qué hace alguien con ello</label>
+    <textarea id="pn-scene" maxlength="400"></textarea>
+    <label for="pn-q">La pregunta para la llamada</label>
+    <input id="pn-q" maxlength="300" placeholder="¿Eso lo pasa alguien a mano cada vez?">
+    <div class="row"><button class="icon-btn primary" type="submit">Añadir</button></div>`);
+  form.onsubmit = async e => {
+    e.preventDefault();
+    try {
+      const r = await postJSON(`/api/niches/${painView.niche}/pains`, { title: $("#pn-title").value, scene: $("#pn-scene").value, question: $("#pn-q").value });
+      f.hidden = true; $("#p-new-btn").setAttribute("aria-expanded", "false");
+      go("pains/" + r.id);
+    } catch (err){ toast("No se pudo añadir: " + err.message); }
+  };
+  f.appendChild(form);
+  $("#pn-title").focus();
+}
+
+// --- one pain ---
+async function showPain(id){
+  $("#pains-list").hidden = true; $("#pain-detail").hidden = false;
+  let p;
+  try { p = await getJSON("/api/pains/" + id); } catch (e){ toast("No se pudo cargar el dolor: " + e.message); return go("pains"); }
+  painView.niche = p.niche.id;
+  renderPain(p);
+}
+
+function renderPain(p){
+  const host = $("#pain-detail"); host.innerHTML = "";
+  const back = el("button", "back", "← Dolores · " + esc(p.niche.title));
+  back.onclick = () => go("pains/niche/" + p.niche.id);
+  const head = el("header", "vhead");
+  head.append(el("h1", null, esc(p.title)),
+              el("span", "vcount", { sheet: "de la hoja del sector", sorted: "propuesto al ordenar pruebas", manual: "añadido a mano" }[p.origin] || ""),
+              el("span", "grow"));
+  const tools = el("div", "actions"), form = el("div", "panel rform");
+  form.hidden = true;
+  const openForm = fill => { form.innerHTML = ""; fill(form); form.hidden = false; };
+  const edit = el("button", "icon-btn", "Editar");
+  edit.onclick = () => openForm(f => f.appendChild(painEditForm(p)));
+  const merge = el("button", "icon-btn", "Unir con otro");
+  merge.disabled = !p.others.length;
+  merge.onclick = () => openForm(f => f.appendChild(painMergeForm(p)));
+  const arch = el("button", "icon-btn", p.archived ? "Recuperar" : "Archivar");
+  arch.title = p.archived ? "Volver a la lista" : "No es un dolor que valga la pena: sale de la lista, con sus pruebas";
+  arch.onclick = async () => {
+    try { renderPain(await postJSON("/api/pains/" + p.id, { archived: !p.archived }, "PATCH")); toast(p.archived ? "Recuperado." : "Archivado."); }
+    catch (e){ toast("No se pudo: " + e.message); }
+  };
+  tools.append(edit, merge, arch);
+  head.appendChild(tools);
+  host.append(back, head, form);
+
+  const grid = el("div", "pgrid");
+  const call = el("section", "panel");
+  call.append(el("p", "pkicker", "La escena"), el("p", "pscene", esc(p.scene || "Sin escena: edítalo para añadirla.")),
+              el("p", "pkicker", "Pregunta para la llamada"), el("p", "pask", esc(p.question || "Sin pregunta todavía.")));
+  if (p.gap_question) call.append(el("p", "pkicker", "Si usan un programa que ya lo anuncia"), el("p", "pgap", esc(p.gap_question)));
+  if (p.who || p.task) call.append(el("p", "gnote", esc([p.who, p.task].filter(Boolean).join(": "))));
+  const proof = el("section", "panel");
+  const strong = p.counts.confirmed + p.counts.proven;
+  proof.append(el("p", "pkicker", "Cuánto está probado"),
+               el("div", "pbig", `${strong}<small> de ${p.companies.length} empresas con prueba propia</small>`),
+               el("div", "h2-gap"), ladder(p.companies, true), tally(p.counts), painMeta(p));
+  grid.append(call, proof);
+  host.appendChild(grid);
+
+  const cos = el("section", "panel");
+  cos.appendChild(el("h2", null, `Empresas (${p.companies_detail.length})`));
+  if (!p.companies_detail.length) cos.appendChild(el("p", "calls-empty", "Ninguna empresa con pruebas de este dolor todavía."));
+  p.companies_detail.forEach(c => cos.appendChild(painCompany(p, c)));
+  host.appendChild(cos);
+
+  const quotes = (title, items, note) => {
+    if (!items.length) return;
+    const d = el("details", "panel gsec", `<summary>${esc(title)} (${items.length})</summary>`);
+    if (note) d.appendChild(el("p", "gnote", note));
+    items.forEach(e => d.appendChild(evidenceLine(e, () => showPain(p.id))));
+    host.appendChild(d);
+  };
+  quotes("El sector: ofertas y páginas", p.sector, "Ofertas de empresas que no están en tu lista y páginas sobre los programas del nicho.");
+  quotes("En contra: programas que ya lo anuncian", p.against, "Lo que dice quien lo vende. Si la empresa usa ese programa, pregunta si de verdad lo hace.");
+}
+
+function painCompany(p, c){
+  const row = el("div", "pco");
+  const who = el("div", "who");
+  const name = el("button", "linkish", esc(c.company));
+  name.onclick = () => openDrawer(c.id);
+  who.append(name, el("span", "st " + c.status, PAIN_STATUS[c.status]));
+  who.appendChild(el("span", "m", esc([c.tier ? tierLabel(c.tier) : "", c.phone || "sin número"].filter(Boolean).join(" · "))));
+  const ev = el("div");
+  c.evidence.slice().sort((a, b) => (a.kind === "call") - (b.kind === "call") || 0)
+    .forEach(e => ev.appendChild(evidenceLine(e, () => showPain(p.id))));
+  if (c.software.length) ev.appendChild(el("p", "warnline", `Usan ${esc(c.software.join(", "))}, que ya anuncia que lo hace${p.gap_question ? ": " + esc(p.gap_question) : "."}`));
+  row.append(who, ev);
+  return row;
+}
+
+// One piece of evidence. Anything but a call can be untied from the pain ("no es esto").
+function evidenceLine(e, after){
+  const d = el("div", "ev");
+  const head = el("div", "head", `<b>${esc(EVIDENCE_KIND[e.kind] || e.kind)}</b>${e.kind === "call" ? esc(CALL_VERDICT[e.verdict] + " · " + (e.source || "")) : esc(e.kind === "job_ad" || e.kind === "software" || e.kind === "page" ? (e.source || "") : "")}`);
+  const drop = el("button", "drop", e.kind === "call" ? "borrar" : "no es esto");
+  drop.title = e.kind === "call" ? "Borrar lo apuntado de esta llamada" : "Esta prueba no habla de este dolor: se quita de aquí";
+  drop.onclick = async () => {
+    const r = await fetch("/api/evidence/" + e.id, { method: "DELETE" });
+    if (!r.ok) return toast("No se pudo quitar.");
+    after();
+  };
+  head.appendChild(drop);
+  d.appendChild(head);
+  if (e.kind === "research" || e.kind === "call"){
+    if (e.what) d.appendChild(el("p", "what", esc(e.what)));
+    if (e.note) d.appendChild(el("p", "what", esc(e.note)));
+    if (e.kind === "research" && e.quote) d.appendChild(el("p", "quote", esc(e.quote)));
+  } else {
+    if (e.what && e.kind !== "page" && e.kind !== "software") d.appendChild(el("p", "what", esc(e.what)));
+    d.appendChild(quoteLine(e.quote, e.url, e.kind === "review" && e.source ? `${e.source} en Google` : null));
+  }
+  return d;
+}
+
+function painEditForm(p){
+  const f = el("form", "pnew", `
+    <label for="pe-title">Título</label><input id="pe-title" required maxlength="140">
+    <label for="pe-scene">La escena</label><textarea id="pe-scene" maxlength="400"></textarea>
+    <label for="pe-q">Pregunta para la llamada</label><input id="pe-q" maxlength="300">
+    <label for="pe-gap">Si usan un programa que ya lo anuncia</label><input id="pe-gap" maxlength="300">
+    <label for="pe-who">Quién lo hace</label><input id="pe-who" maxlength="120">
+    <div class="row"><button class="icon-btn primary" type="submit">Guardar</button></div>`);
+  f.querySelector("#pe-title").value = p.title; f.querySelector("#pe-scene").value = p.scene || "";
+  f.querySelector("#pe-q").value = p.question || ""; f.querySelector("#pe-gap").value = p.gap_question || "";
+  f.querySelector("#pe-who").value = p.who || "";
+  f.onsubmit = async e => {
+    e.preventDefault();
+    try {
+      renderPain(await postJSON("/api/pains/" + p.id, { title: $("#pe-title").value, scene: $("#pe-scene").value,
+        question: $("#pe-q").value, gap_question: $("#pe-gap").value, who: $("#pe-who").value }, "PATCH"));
+      toast("Guardado.");
+    } catch (err){ toast("No se pudo guardar: " + err.message); }
+  };
+  return f;
+}
+
+function painMergeForm(p){
+  const f = el("form", "pnew", `
+    <label for="pm-into">Es el mismo trabajo que…</label>
+    <select id="pm-into">${p.others.map(o => `<option value="${o.id}">${esc(o.title)}</option>`).join("")}</select>
+    <p class="gnote">Sus pruebas y llamadas pasan a ese dolor, y este desaparece.</p>
+    <div class="row"><button class="icon-btn primary" type="submit">Unir</button></div>`);
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const into = +$("#pm-into").value;
+    try { await postJSON(`/api/pains/${p.id}/merge`, { into }); toast("Unidos."); go("pains/" + into); }
+    catch (err){ toast("No se pudo unir: " + err.message); }
+  };
+  return f;
+}
+
+// --- a company's pains: in its drawer and in the call card, with the call outcome ---
+async function companyPains(id, host, onChange){
+  let d;
+  try { d = await getJSON(`/api/companies/${id}/pains`); } catch { host.appendChild(el("p", "gnote", "No se pudieron cargar sus dolores.")); return; }
+  drawCompanyPains(id, host, d, onChange);
+}
+
+function drawCompanyPains(id, host, d, onChange){
+  host.innerHTML = "";
+  if (!d.niche){ host.appendChild(el("p", "gnote", "Esta empresa no está en ningún nicho, así que no tiene dolores con los que comparar.")); return; }
+  if (!d.pains.length){
+    host.appendChild(el("p", "gnote", `El nicho aún no tiene dolores${d.pending ? `: hay ${d.pending} pruebas sin ordenar en la sección Dolores` : ""}.`));
+    return;
+  }
+  for (const p of d.pains){
+    const box = el("div", "cpain");
+    const top = el("div", "top");
+    const t = el("button", "linkish", esc(p.title));
+    t.title = "Ver el dolor con todas sus pruebas";
+    t.onclick = () => { if (document.body.classList.contains("drawer-open")) closeDrawer(); go("pains/" + p.id); };
+    const st = el("span", "st " + p.status, PAIN_STATUS[p.status]);
+    st.title = PAIN_STATUS_HELP[p.status];
+    top.append(st, t);
+    box.appendChild(top);
+    if (p.best && p.best.kind !== "call") box.appendChild(evidenceLine(p.best, () => companyPains(id, host, onChange)));
+    if (p.question) box.appendChild(el("blockquote", "say", esc(p.question)));
+    if (p.software.length) box.appendChild(el("p", "warnline", `Usan ${esc(p.software.join(", "))}, que ya anuncia que lo hace${p.gap_question ? ": " + esc(p.gap_question) : "."}`));
+    const calls = p.evidence.filter(e => e.kind === "call");
+    if (calls.length){
+      const ul = el("ul", "said");
+      calls.slice().reverse().forEach(c => {
+        const li = el("li", null, `<span class="d">${esc(c.source || "")}</span><span class="st ${c.verdict === "has_it" ? "confirmed" : c.verdict === "solved" ? "ruled_out" : "guessed"}">${esc(CALL_VERDICT[c.verdict])}</span><span>${esc(c.note || "")}</span>`);
+        const x = el("button", "x", "×"); x.title = "Borrar lo apuntado"; x.setAttribute("aria-label", "Borrar lo apuntado");
+        x.onclick = async () => { await fetch("/api/evidence/" + c.id, { method: "DELETE" }); companyPains(id, host, onChange); onChange?.(); };
+        li.appendChild(x); ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    }
+    const out = el("div", "outcome");
+    const note = el("input"); note.placeholder = "Qué te dijeron (opcional)"; note.maxLength = 2000;
+    note.setAttribute("aria-label", "Qué te dijeron sobre " + p.title);
+    out.appendChild(note);
+    for (const [v, label] of Object.entries(CALL_VERDICT)){
+      const b = el("button", "icon-btn " + v, esc(label));
+      b.onclick = async () => {
+        b.disabled = true;
+        try {
+          const fresh = await postJSON(`/api/companies/${id}/pains/${p.id}/call`, { verdict: v, note: note.value });
+          drawCompanyPains(id, host, fresh, onChange); onChange?.();
+          toast(`Apuntado: ${label.toLowerCase()}.`);
+        } catch (e){ toast("No se pudo apuntar: " + e.message); b.disabled = false; }
+      };
+      out.appendChild(b);
+    }
+    box.appendChild(out);
+    host.appendChild(box);
+  }
+}
+
+function painLine(p){
+  const d = el("div", "crow-pain");
+  const st = el("span", "st " + p.status, PAIN_STATUS[p.status]); st.title = PAIN_STATUS_HELP[p.status];
+  d.append(st, el("span", null, esc(p.title)));
+  if (p.more) d.appendChild(el("span", "m", `+${p.more}`));
+  return d;
+}
+
 // --- niches ---
 toggler($("#n-new-btn"), $("#n-new"), () => $("#nicheQuery").focus());
 
@@ -1421,7 +1894,7 @@ async function showNiches(){
   try { rows = await getJSON("/api/niches"); } catch (e){ toast("No se pudieron cargar los nichos: " + e.message); return; }
   $("#n-count").textContent = plural(rows.length, "nicho", "nichos");
   const t = $("#n-table"); t.innerHTML = `<thead><tr><th>Nicho</th><th>Empresas <small>buenas / todas</small></th><th>Teléfonos</th>
-    <th>Ofertas <small>del sector</small></th><th>Problemas</th><th>Software principal</th><th>Guía</th></tr></thead>`;
+    <th>Ofertas <small>del sector</small></th><th>Dolores</th><th>Software principal</th><th>Guía</th></tr></thead>`;
   const tb = el("tbody");
   if (!rows.length) tb.appendChild(el("tr", null, "<td class='empty-row' colspan='7'>Aún no hay nichos. Pulsa «Nicho nuevo».</td>"));
   for (const n of rows){
@@ -1433,7 +1906,7 @@ async function showNiches(){
       <td class="n">${n.good} <small>/ ${n.companies}</small></td>
       <td class="n ${n.phones ? "" : "warnv"}">${n.phones || "ninguno"}</td>
       <td class="n">${n.ads ? `${n.ads} <small>· ${n.analysed ? n.doable + " automatizables" : "sin analizar"}</small>` : "<span class='none'>—</span>"}</td>
-      <td class="n">${n.problems || "<span class='none'>—</span>"}</td>
+      <td class="n">${n.pains ? `${n.pains}${n.confirmed ? ` <small>· ${n.confirmed} confirmados</small>` : ""}` : "<span class='none'>—</span>"}</td>
       <td>${n.software.length ? esc(n.software.join(", ")) : "<span class='none'>—</span>"}</td>
       <td>${n.guide ? "sí" : "<span class='none'>—</span>"}</td>`;
     tr.onclick = () => go("nichos/" + n.id);
@@ -1445,11 +1918,12 @@ async function showNiches(){
 
 // One niche: what each kind of research found, and buttons to do more of it.
 const NICHE_SUBS = [["empresas", "Empresas"], ["senales", "Web y reseñas"], ["ofertas", "Ofertas"],
-                    ["problemas", "Problemas"], ["software", "Software"], ["guia", "Guía"]];
+                    ["pains", "Dolores"], ["software", "Software"], ["guia", "Guía"]];
 const niche = { data: null, form: null, poll: null };
 
 async function showNiche(id, sub){
   $("#nichos-list").hidden = true; $("#nicho-detail").hidden = false;
+  if (sub === "problemas") sub = "pains";
   sub = NICHE_SUBS.some(([k]) => k === sub) ? sub : "empresas";
   let d;
   try { d = await getJSON("/api/niches/" + id); } catch (e){ toast("No se pudo cargar el nicho: " + e.message); return go("nichos"); }
@@ -1479,7 +1953,8 @@ function coverage(d){
     senales: read ? [`${read}<small> de ${good.length}</small>`, "webs y reseñas leídas"] : null,
     ofertas: j ? [`${j.ads.sector}<small> ofertas</small>`, `${doable} tareas que hace un agente`]
              : d.ads_read ? [`${d.ads_read}<small> leídas</small>`, "sin analizar: pulsa «Analizar ofertas»"] : null,
-    problemas: p ? [`${p.problems.length}<small> problemas</small>`, `${p.problems.filter(x => x.evidence === "strong").length} con varias fuentes`] : null,
+    pains: d.pain_map.count ? [`${d.pain_map.count}<small> dolores</small>`, d.pain_map.confirmed ? `${d.pain_map.confirmed} confirmados llamando` : `${d.pain_map.proven} con pruebas propias`]
+          : d.pain_map.pending ? ["sin ordenar", `${d.pain_map.pending} pruebas esperando`] : null,
     software: d.software.length ? [`${d.software.filter(s => s.core).length}<small> principales</small>`, d.software.filter(s => s.core).slice(0, 2).map(s => s.name).join(", ") || `${d.software.length} programas`] : null,
     guia: d.guide ? ["sí", esc(d.guide.title)] : null,
   };
@@ -1504,7 +1979,7 @@ function renderNiche(d, sub){
   const actions = el("div", "actions"), form = el("div", "panel rform");
   form.hidden = true;
   const ACTIONS = [["companies", "Buscar más empresas"], ["signals", "Leer webs y reseñas"],
-                   ["jobs", "Analizar ofertas"], ["problems", "Investigar problemas"]];
+                   ["jobs", "Analizar ofertas"], ["problems", "Buscar dolores del sector"]];
   for (const [k, label] of ACTIONS){
     const b = el("button", "icon-btn", label);
     b.setAttribute("aria-expanded", String(niche.form === k));
@@ -1557,9 +2032,18 @@ const NICHE_BODY = {
     const p = el("div", "panel"); host.appendChild(p);
     renderJobsSheet(p, d.jobs);
   },
-  problemas(host, d){
-    const p = el("div", "panel guide-flat"); host.appendChild(p);
-    renderPains(d.pains, p);
+  async pains(host, d){
+    const list = el("div"); host.appendChild(list);
+    try { renderPainList(list, await getJSON(`/api/niches/${d.id}/pains`)); }
+    catch (e){ list.appendChild(el("p", "gnote", "No se pudieron cargar los dolores: " + esc(e.message))); }
+    const open = el("button", "linkish", "Abrir en la sección Dolores →");
+    open.onclick = () => go("pains/niche/" + d.id);
+    host.appendChild(el("p", "gnote")).appendChild(open);
+    if (d.pains){
+      const det = el("details", "panel gsec guide-flat", "<summary>La hoja del sector, de donde salieron los primeros dolores</summary>");
+      const inner = el("div"); det.appendChild(inner); renderPains(d.pains, inner);
+      host.appendChild(det);
+    }
   },
   software(host, d){
     if (!d.software.length){ host.appendChild(el("div", "panel", "<p class='calls-empty'>Aún no se sabe qué programas usa este nicho: sale al investigar sus problemas o sus ofertas.</p>")); return; }
@@ -1617,7 +2101,7 @@ const NICHE_FORMS = {
   jobs(d){ return jobsForm(d.id); },
   problems(d){
     const f = el("div");
-    f.innerHTML = `<h2>Investigar los problemas del nicho</h2>
+    f.innerHTML = `<h2>Buscar dolores en el sector: ofertas de empleo y páginas de sus programas</h2>
       <div class="knobs">
         ${knob("Tope de gasto de esta pasada ($)", "f-usd", 2, 0.1, 20, 0.1)}
         ${knob("Ofertas nuevas que leer", "f-ads", 0, 0, 400, 10)}
@@ -1626,7 +2110,7 @@ const NICHE_FORMS = {
       </div>
       <label class="t" for="f-urls">Páginas para leer, una por línea (opcional)</label><textarea id="f-urls" placeholder="https://…"></textarea>
       <div class="go"><button class="icon-btn primary" id="f-go">▶ Investigar</button>
-      <span class="run-hint">Junta ofertas, páginas y lo que se sabe del software, y escribe los problemas para la llamada, con pruebas. Lo ya leído no se vuelve a pagar.</span></div>`;
+      <span class="run-hint">Junta ofertas, páginas y lo que se sabe del software, saca los dolores del sector con sus citas y después ordena las pruebas de cada empresa bajo ellos. Lo ya leído no se vuelve a pagar.</span></div>`;
     f.querySelector("#f-go").onclick = e => startTask(`/api/niches/${d.id}/problems`, {
       max_usd: num("f-usd", 2), max_ads: num("f-ads", 0), job_terms: num("f-terms", 0),
       searches: num("f-search", 0), urls: lines("f-urls") }, e.target);
@@ -1745,6 +2229,9 @@ function drawPicked(){
 // What the other sections know about a company, in its drawer.
 async function relatedSections(id, body){
   const box = el("div"); body.prepend(box);
+  const painBox = el("div");
+  box.appendChild(sec("Dolores", "")).appendChild(painBox);
+  companyPains(id, painBox);
   let r; try { r = await getJSON(`/api/companies/${id}/related`); } catch { return; }
   if (openDrawer._id !== id) return;
   const s = r.signals, h = el("div");

@@ -97,6 +97,7 @@ filters, and each item opens with everything the other sections know about it an
 buttons to research it further. The address says where you are
 (`#nichos/18/ofertas`, `#software/visualtrans`), so the browser's back button works.
 
+- **Dolores** — the centre of the app; see [Dolores](#dolores) below.
 - **Nichos** — every niche with how far each kind of research has gone: good-fit
   companies and phones, job ads, problems, main software, call guide. *Nicho nuevo*
   finds companies for a new niche (or suggests niches for a city). Opening a niche
@@ -127,6 +128,47 @@ buttons to research it further. The address says where you are
 Research runs in the background, one task at a time (`tasks.py`); the pill in the
 tab bar shows it and, clicked, its log. Searches for companies run on their own and
 fill in as each company finishes. Both light and dark themes.
+
+### Dolores
+
+*(Documentación en español.)*
+
+Un **dolor** es un trabajo concreto que alguien hace a mano en la oficina y que un
+agente podría asumir: qué llega, qué se hace a mano y en qué programa termina. Cada
+nicho tiene un catálogo corto de dolores, cada uno con su escena, la pregunta para la
+llamada y la pregunta para quien usa un programa que ya dice hacerlo.
+
+Todo lo que investiga el prospector es **prueba** de un dolor:
+
+| Prueba | De dónde sale | Peso |
+|---|---|---|
+| Llamada | Lo que te contestaron: «les pasa», «ya lo tienen resuelto», «no lo sabe» | La más fuerte |
+| Su web, reseña de Google | `signals.py`, con la cita comprobada | Prueba propia |
+| Oferta de empleo | Una oferta de esa empresa, o del sector | Propia si es suya |
+| Lo supone la investigación | La investigación de la empresa (`agent.py`) | Solo una suposición |
+| Página sobre su programa | Páginas que dicen que se hace a mano | Del sector |
+| Ya lo anuncia | La página de un programa que dice hacerlo | En contra |
+
+En cada empresa, un dolor está **confirmado** o **descartado** según la última llamada
+(«no lo sabe» no cambia nada), **con pruebas** si hay una cita de la propia empresa, y
+**supuesto** si solo lo supone la investigación. La escalera de cada dolor muestra un
+cuadrado por empresa con ese estado, y los dolores se ordenan por lo probados que están.
+
+Cómo se llenan:
+
+- La hoja del sector (*Buscar dolores del sector* en un nicho) crea los primeros
+  dolores con sus ofertas y programas. Cada suposición de la investigación va al
+  dolor que más se le parece, si comparte alguna raíz de palabra con él.
+- Lo demás espera como «pruebas sin ordenar» hasta pulsar *Ordenar pruebas*: un
+  modelo barato (`PROSPECT_READER_MODEL`) pone cada prueba bajo un dolor, propone uno
+  nuevo o la descarta si no es trabajo a mano. Leer webs y reseñas, o buscar los
+  dolores del sector, ordena al terminar (tope de 0,30 $).
+- En la ficha de una empresa y en Llamadas se apunta lo que contestaron, dolor por
+  dolor. En la ficha de un dolor se edita, se une con otro, se archiva, y una prueba
+  mal puesta se quita con «no es esto».
+
+El código está en `prospector/pain_map.py`; las tablas son `pains`, `evidence` y
+`pain_meta`.
 
 ### Website and Google reviews
 
@@ -285,6 +327,7 @@ The code lives in a `prospector/` package; entry points sit at the project root.
 | `prospector/agent.py`   | Core: `discover_candidates()`, `research_company()`, `qualify_company()`, `run_prospect()`. |
 | `prospector/pains.py`, `job_ads.py`, `webpages.py` | [Niche problems](#niche-problems): job ads, software pages and the sheet built from them. |
 | `prospector/niches.py`, `jobs.py`, `software.py`, `signals.py` | The dashboard's entities: niche coverage, job ads, software, website and review signals. |
+| `prospector/pain_map.py` | [Dolores](#dolores): each niche's pains, their evidence and call outcomes. |
 | `prospector/tasks.py`   | The one background research task the dashboard runs at a time. |
 | `prospector/db.py`      | SQLite persistence (`prospector.db`): prospects + runs. |
 | `prospector/gmailer.py` | Gmail send + reply detection for the Outreach tab. See [docs/gmail-setup.md](docs/gmail-setup.md). |

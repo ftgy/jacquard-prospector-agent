@@ -117,6 +117,29 @@ class SignalsRequest(BaseModel):
     max_usd: float = Field(1.0, gt=0, le=20)
 
 
+class SortRequest(BaseModel):
+    max_usd: float = Field(0.5, gt=0, le=10)
+
+
+class PainEdit(BaseModel):
+    title: str | None = None
+    task: str | None = None
+    who: str | None = None
+    scene: str | None = None
+    question: str | None = None
+    gap_question: str | None = None
+    archived: bool | None = None
+
+
+class PainMerge(BaseModel):
+    into: int
+
+
+class CallOutcome(BaseModel):
+    verdict: str = Field(..., pattern="^(has_it|solved|unsure)$")
+    note: str = Field("", max_length=2000)
+
+
 class SoftwareRequest(BaseModel):
     name: str = Field(..., min_length=1)
     what: str = ""
@@ -685,8 +708,10 @@ def api_niche_problems(category_id: int, req: ProblemsRequest):
     cat = _category(category_id)
     options = pains.Options(max_usd=req.max_usd, max_ads=req.max_ads, job_terms=req.job_terms,
                             searches=req.searches, urls=_clean_urls(req.urls))
-    return _start_task("problems", f"Problemas · {pains.niche_title(cat)}",
-                       lambda log: pains.research_niche(cat, _client_maker(), options, log),
+    def work(log):
+        pains.research_niche(cat, _client_maker(), options, log)
+        _sort_after([cat], log)
+    return _start_task("problems", f"Dolores del sector · {pains.niche_title(cat)}", work,
                        {"niche": category_id})
 
 
@@ -734,10 +759,119 @@ def api_companies_signals(req: SignalsRequest):
     ids = list(dict.fromkeys(req.ids))
     label = (db.get_prospect(ids[0]) or {}).get("company", "") if len(ids) == 1 \
         else f"{len(ids)} empresas"
-    return _start_task("signals", f"Web y reseñas · {label}",
-                       lambda log: signals.read_companies(ids, _client_maker(), req.max_usd,
-                                                          req.reviews, log),
-                       {"companies": ids})
+    def work(log):
+        signals.read_companies(ids, _client_maker(), req.max_usd, req.reviews, log)
+        _sort_after(_niches_of(ids), log)
+    return _start_task("signals", f"Web y reseñas · {label}", work, {"companies": ids})
+
+
+def _niches_of(ids: list[int]) -> list[dict]:
+    found = {}
+    for pid in ids:
+        cid = db.prospect_category(pid)
+        if cid is not None and cid not in found:
+            found[cid] = db.get_category(cid)
+    return [c for c in found.values() if c]
+
+
+SORT_AFTER_USD = 0.3
+
+
+def _sort_after(categories: list[dict], log) -> None:
+    """After research that adds evidence, put it under the niche's pains."""
+    from . import pain_map
+    for cat in categories:
+        log(f"Ordenando pruebas en dolores · {cat['name']}")
+        pain_map.sort_pending(cat, _client_maker(), SORT_AFTER_USD, log)
+
+
+# --- pains (pain_map.py): the centre of the app ------------------------------------
+
+@app.get("/api/pains")
+def api_pains_overview():
+    from . import pain_map
+    return pain_map.overview()
+
+
+@app.get("/api/niches/{category_id}/pains")
+def api_niche_pains(category_id: int):
+    from . import pain_map
+    return pain_map.niche_pains(_category(category_id))
+
+
+@app.post("/api/niches/{category_id}/pains")
+def api_add_pain(category_id: int, req: PainEdit):
+    from . import pain_map
+    try:
+        return {"id": pain_map.add(_category(category_id), req.model_dump())}
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.post("/api/niches/{category_id}/pains/sort")
+def api_sort_pains(category_id: int, req: SortRequest):
+    from . import pain_map, pains
+    cat = _category(category_id)
+    return _start_task("pains", f"Ordenar pruebas · {pains.niche_title(cat)}",
+                       lambda log: pain_map.sort_pending(cat, _client_maker(), req.max_usd, log),
+                       {"niche": category_id})
+
+
+@app.get("/api/pains/{pain_id}")
+def api_pain(pain_id: int):
+    from . import pain_map
+    found = pain_map.pain_detail(pain_id)
+    if found is None:
+        raise HTTPException(404, "dolor no encontrado")
+    return found
+
+
+@app.patch("/api/pains/{pain_id}")
+def api_edit_pain(pain_id: int, req: PainEdit):
+    from . import pain_map
+    try:
+        if not pain_map.edit(pain_id, req.model_dump()):
+            raise HTTPException(404, "dolor no encontrado")
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    return pain_map.pain_detail(pain_id)
+
+
+@app.post("/api/pains/{pain_id}/merge")
+def api_merge_pain(pain_id: int, req: PainMerge):
+    from . import pain_map
+    if not pain_map.merge(pain_id, req.into):
+        raise HTTPException(400, "solo se pueden unir dos dolores distintos del mismo nicho")
+    return pain_map.pain_detail(req.into)
+
+
+@app.get("/api/companies/{prospect_id}/pains")
+def api_company_pains(prospect_id: int):
+    from . import pain_map
+    found = pain_map.company_pains(prospect_id)
+    if found is None:
+        raise HTTPException(404, "empresa no encontrada")
+    return found
+
+
+@app.post("/api/companies/{prospect_id}/pains/{pain_id}/call")
+def api_call_outcome(prospect_id: int, pain_id: int, req: CallOutcome):
+    from . import pain_map
+    if db.get_prospect(prospect_id) is None:
+        raise HTTPException(404, "empresa no encontrada")
+    try:
+        return pain_map.record_call(prospect_id, pain_id, req.verdict, req.note)
+    except LookupError as e:
+        raise HTTPException(404, str(e))
+
+
+@app.delete("/api/evidence/{evidence_id}")
+def api_drop_proof(evidence_id: int):
+    """A call outcome is deleted; any other evidence is only untied from its pain."""
+    from . import pain_map
+    if not (pain_map.delete_call(evidence_id) or pain_map.unlink(evidence_id)):
+        raise HTTPException(404, "prueba no encontrada")
+    return {"ok": True}
 
 
 @app.get("/api/ads")

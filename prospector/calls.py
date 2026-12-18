@@ -91,6 +91,9 @@ def niche_detail(category_id: int) -> dict | None:
         return None
     pains = load_pains(category["slug"])
     ads = {h["company_id"]: h for h in (pains["jobs"]["hiring"] if pains else []) if h["company_id"]}
-    companies = [{**c, "hiring": ads.get(c["id"])} for c in db.call_list(category_id)]
+    from . import pain_map
+    lines = pain_map.call_lines(category)
+    companies = [{**c, "hiring": ads.get(c["id"]), "top_pain": lines.get(c["id"])}
+                 for c in db.call_list(category_id)]
     return {"category": category, "companies": companies,
             "guide": load_guide(category["slug"]), "pains": pains}

@@ -157,6 +157,45 @@ def init_db() -> None:
             );
 
             CREATE INDEX IF NOT EXISTS idx_sends_prospect ON sends(prospect_id);
+
+            -- Pains (pain_map.py): a niche's catalogue of manual office work an agent
+            -- could take over, and the evidence of each, per company or for the sector.
+            CREATE TABLE IF NOT EXISTS pains (
+                id           INTEGER PRIMARY KEY AUTOINCREMENT,
+                category_id  INTEGER NOT NULL REFERENCES categories(id) ON DELETE CASCADE,
+                title        TEXT NOT NULL,
+                task         TEXT, who TEXT, scene TEXT, question TEXT, gap_question TEXT,
+                scope        TEXT,            -- between | inside | unclear (programs)
+                origin       TEXT NOT NULL,   -- sheet | sorted | manual
+                origin_key   TEXT NOT NULL,   -- the first title, plain: no duplicates on edit
+                archived_at  TEXT,
+                created_at   TEXT NOT NULL,
+                updated_at   TEXT
+            );
+            CREATE INDEX IF NOT EXISTS idx_pains_category ON pains(category_id);
+
+            CREATE TABLE IF NOT EXISTS evidence (
+                id           INTEGER PRIMARY KEY AUTOINCREMENT,
+                category_id  INTEGER NOT NULL REFERENCES categories(id) ON DELETE CASCADE,
+                pain_id      INTEGER REFERENCES pains(id) ON DELETE SET NULL,
+                prospect_id  INTEGER REFERENCES prospects(id) ON DELETE CASCADE,
+                kind         TEXT NOT NULL,   -- job_ad|website|review|research|page|software|call
+                what TEXT, quote TEXT, url TEXT, source TEXT,
+                verdict      TEXT,            -- calls: has_it | solved | unsure
+                note         TEXT,
+                key          TEXT NOT NULL UNIQUE,
+                sorted_at    TEXT,            -- NULL: waiting for pain_map.sort_pending()
+                created_at   TEXT NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_evidence_pain ON evidence(pain_id);
+            CREATE INDEX IF NOT EXISTS idx_evidence_category ON evidence(category_id, sorted_at);
+
+            CREATE TABLE IF NOT EXISTS pain_meta (
+                category_id  INTEGER NOT NULL REFERENCES categories(id) ON DELETE CASCADE,
+                name         TEXT NOT NULL,
+                value        TEXT,
+                PRIMARY KEY (category_id, name)
+            );
             """
         )
         # Migrate DBs created before newer columns existed.
@@ -1377,6 +1416,14 @@ def company_site(prospect_id: int) -> str | None:
     if not row:
         return None
     return row["domain"] or normalize_domain(row["contact_website"]) or None
+
+
+def prospect_category(prospect_id: int) -> int | None:
+    """The niche a company was found under, through its run."""
+    with _connect() as conn:
+        row = conn.execute("SELECT r.category_id FROM prospects p JOIN runs r ON r.id = p.run_id "
+                           "WHERE p.id=?", (prospect_id,)).fetchone()
+    return row["category_id"] if row else None
 
 
 def get_signals(prospect_id: int) -> dict | None:
