@@ -146,3 +146,15 @@ def test_pain_api(niche):
     assert c.patch(f"/api/pains/{pid}", json={"title": " "}).status_code == 400
     assert c.patch(f"/api/pains/{pid}", json={"archived": True}).json()["archived"] is True
     assert any(n["id"] == cat["id"] for n in c.get("/api/pains").json())
+
+
+def test_search_reads_sources_from_grounding_metadata():
+    from types import SimpleNamespace
+    from prospector import search
+    resp = SimpleNamespace(model_extra={"vertex_ai_grounding_metadata": [{"groundingChunks": [
+        {"web": {"uri": "https://r/1", "title": "visualtrans.com"}},
+        {"web": {"uri": "https://r/2", "title": "visualtrans.com"}},
+        {"web": {"uri": "https://r/3", "title": "transportexxi.com"}}]}]})
+    assert search._sources_from_grounding(resp) == [
+        {"title": "visualtrans.com", "url": "https://r/1"},
+        {"title": "transportexxi.com", "url": "https://r/3"}]

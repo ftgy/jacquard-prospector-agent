@@ -39,9 +39,10 @@ endpoint the SDK speaks.
 **Option A — LiteLLM** (no Anthropic credits needed). In `.env`:
 
 ```bash
-ANTHROPIC_BASE_URL=http://192.168.132.144:4000
+ANTHROPIC_BASE_URL=https://aigate.i2cat.net
 ANTHROPIC_API_KEY=<your LiteLLM virtual key>   # NOT an sk-ant-... key
-PROSPECT_MODEL=vertex_ai/claude-opus-4-8       # LiteLLM's name for the model
+PROSPECT_MODEL=claude-sonnet-5-5               # LiteLLM's name for the model
+SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt   # Cloudflare signs the gateway's TLS
 SEARCH_BACKEND=gemini                          # see "How search works" below
 SEARCH_MODEL=gemini-3.8-flash
 ```
@@ -340,6 +341,13 @@ The code lives in a `prospector/` package; entry points sit at the project root.
 | `scripts/import_results.py`| Backfill the database from an existing `results.json`. |
 
 ## Troubleshooting
+
+*(En español.)* **La pasarela devuelve 302 «Please authenticate via the warp client».**
+La pasarela `aigate.i2cat.net` está detrás de Cloudflare Access: con WARP conectado
+hace falta además una sesión de Access vigente. Ejecuta `warp-cli debug access-reauth`
+e inicia sesión en la página que se abre. La dirección antigua
+(`http://192.168.132.144:4000`) ya no acepta conexiones.
+
 
 **"Your credit balance is too low"** — the API key works, but the account needs
 credits. Add them at console.anthropic.com → Plans & Billing, or point

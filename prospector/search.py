@@ -65,7 +65,24 @@ def grounded_search(system: str, ask: str, max_tokens: int = 4000,
     )
     msg = resp.choices[0].message
     return {"text": (msg.content or "").strip(),
-            "sources": _sources_from_annotations(msg)}
+            "sources": _sources_from_annotations(msg) or _sources_from_grounding(resp)}
+
+
+def _sources_from_grounding(resp) -> list:
+    """{title, url} from Vertex's grounding metadata, where newer LiteLLM versions
+    (the aigate gateway) put the sources instead of message annotations."""
+    meta = getattr(resp, "vertex_ai_grounding_metadata", None)
+    if meta is None and hasattr(resp, "model_extra"):
+        meta = (resp.model_extra or {}).get("vertex_ai_grounding_metadata")
+    seen, out = set(), []
+    for block in meta or []:
+        for chunk in (block or {}).get("groundingChunks") or []:
+            web = chunk.get("web") or {}
+            key = web.get("title") or web.get("uri")
+            if key and key not in seen:
+                seen.add(key)
+                out.append({"title": web.get("title") or "", "url": web.get("uri") or ""})
+    return out
 
 
 def _sources_from_annotations(msg) -> list:
