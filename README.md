@@ -92,40 +92,57 @@ the database once:
 python scripts/import_results.py
 ```
 
-The dashboard has three tabs:
+The dashboard is organized around what you research. Each section is a list with
+filters, and each item opens with everything the other sections know about it and
+buttons to research it further. The address says where you are
+(`#nichos/18/ofertas`, `#software/visualtrans`), so the browser's back button works.
 
-- **Niches** — type a city, get clickable niche suggestions; picking one loads it
-  into Research → *Research a niche*.
-- **Research** — three subtabs:
-  - **Research a niche** — run discovery on a niche. Results are grouped by **niche
-    category**, not by individual search: each run is auto-filed under a
-    location-agnostic category (so "real estate agencies in Barcelona" and
-    "...in Marbella" fold into one *Real estate agencies* list), letting you focus a
-    whole niche at once. The searches that fed a category are shown as chips you can
-    delete individually; the category name is click-to-rename (renaming onto an
-    existing name merges the two). Runs from before this feature can be backfilled
-    with `python scripts/categorize_runs.py`.
-  - **Research companies** — qualify specific named companies, likewise grouped by
-    the query. Unlike discovery, this subtab does **not** skip companies you already
-    have — naming one re-researches it, and the fresh record is kept alongside the
-    old one (nothing is deleted; the new run just shows as its own group). Tick
-    **Thorough** for a deeper pass (more web searches and a longer summary) on
-    companies you care about; it's slower and costs more, so it's off by default.
-  - **Statistics** — the tier breakdown (A/B/C/disqualified) and average fit
-    across all prospects.
-- **Outreach** — phone calls, niche by niche. Pick a niche to see its analyzed
-  companies and phone numbers beside that niche's call guide. Open a company for
-  the reason to call it and to keep notes. Guides are JSON files in
-  `prospector/guides/`, named after the category. Niches that have been researched
-  (see [Niche problems](#niche-problems)) also show a *Problemas del nicho* sheet.
+- **Nichos** — every niche with how far each kind of research has gone: good-fit
+  companies and phones, job ads, problems, main software, call guide. *Nicho nuevo*
+  finds companies for a new niche (or suggests niches for a city). Opening a niche
+  shows a coverage strip (what's known, what's missing) and its tabs: companies and
+  the searches that found them, website and review signals, job ads, problems,
+  software and call guide. Its buttons find more companies, read websites and
+  reviews, analyse job ads and research problems. The name is click-to-rename
+  (renaming onto an existing name merges the two).
+- **Empresas** — every company once, across niches, filterable by niche, tier,
+  phone and signals. Tick some to read their website and Google reviews. A company
+  opens in the drawer, with its signals and an opening line for the call, the
+  programs it uses and the job ads it has published. *Investigar empresas concretas*
+  qualifies named companies (re-researching one keeps the old record too; *A fondo*
+  is a deeper, slower, dearer pass).
+- **Ofertas** — every job ad read, across niches, with the tasks an agent could do.
+  *Buscar ofertas* reads more for a niche.
+- **Software** — every program the research has named: who uses it, which ads ask
+  for it, and what pages say it does and doesn't do. *Investigar* reads its pages
+  (and optional paid searches); what it does then counts for every niche using it,
+  as "ya lo anuncia" on their tasks. Programs can be added by hand.
+- **Llamadas** — phone calls, niche by niche: companies and numbers beside the call
+  guide and the problems sheet. Guides are JSON files in `prospector/guides/`.
   **Email sending is archived:** drafting and sending return 410 and auto-queue
   won't start, while the code and the sent history stay. To restore it, set
   `EMAIL_OUTREACH_ENABLED=1` in `.env`, and unhide the To do and Blocked views in
   `prospector/static/index.html`.
 
-Each prospect row opens a detail drawer (pain points → agent solutions, buying
-signals, sources). Runs stream their results into their group as each company
-finishes. Both light and dark themes.
+Research runs in the background, one task at a time (`tasks.py`); the pill in the
+tab bar shows it and, clicked, its log. Searches for companies run on their own and
+fill in as each company finishes. Both light and dark themes.
+
+### Website and Google reviews
+
+`signals.py` reads a company's home page and up to five of its own pages most
+likely to show how work comes in (contact, orders, quotes, customer area…), and,
+with `GOOGLE_PLACES_API_KEY` in `.env`, its Google Maps place through the Places
+API (New): rating, phone and the up to five reviews Google returns. The model
+picks signals of manual office work, each with a quote checked against the page or
+review, and writes one line to open the call. The place must clearly be the
+company: same website, or a single result with the same name.
+
+Google's terms allow keeping Places content for at most 30 days: older reviews,
+rating and phone are dropped when read (only the place id stays), and so are the
+signals taken from reviews. Reviews are shown with their author, as Google asks.
+To get a key: Google Cloud console → enable *Places API (New)* → create an API
+key restricted to it.
 
 ## Niche problems
 
@@ -160,10 +177,10 @@ up job searches it hasn't done and only pays to read what's new. The sheet goes 
   proxy bills every Google query the model makes (one broad question cost $1.24).
   `PROSPECT_READER_MODEL` sets the model that reads the ads.
 
-### The job-ads tab
+### Job ads in the dashboard
 
-The dashboard's **Ofertas de empleo** tab does the job-ads part on its own, for any
-niche, with the spending knobs in the page. It shares `pain_runs/` with the script,
+A niche's *Analizar ofertas* does the job-ads part on its own, for any niche, with
+the spending knobs in the page. It shares `pain_runs/` with the script,
 so what one has read the other doesn't pay for again. Its sheet goes to
 `prospector/jobs/<niche>.json` (`jobs.py`). For each group of tasks from the ads:
 
@@ -175,7 +192,6 @@ so what one has read the other doesn't pay for again. Its sheet goes to
 - **ya lo anuncia…**: only when a page given under "Páginas de los programas"
   says so, checked quote by quote.
 
-One analysis runs at a time, in the background; the log shows in the page.
 
 ## How search works (and why it's swappable)
 
@@ -268,6 +284,8 @@ The code lives in a `prospector/` package; entry points sit at the project root.
 | `prospector/search.py`  | Grounded web search; swappable backend (Gemini / Anthropic). |
 | `prospector/agent.py`   | Core: `discover_candidates()`, `research_company()`, `qualify_company()`, `run_prospect()`. |
 | `prospector/pains.py`, `job_ads.py`, `webpages.py` | [Niche problems](#niche-problems): job ads, software pages and the sheet built from them. |
+| `prospector/niches.py`, `jobs.py`, `software.py`, `signals.py` | The dashboard's entities: niche coverage, job ads, software, website and review signals. |
+| `prospector/tasks.py`   | The one background research task the dashboard runs at a time. |
 | `prospector/db.py`      | SQLite persistence (`prospector.db`): prospects + runs. |
 | `prospector/gmailer.py` | Gmail send + reply detection for the Outreach tab. See [docs/gmail-setup.md](docs/gmail-setup.md). |
 | `prospector/service.py` | Bridges the agent and the database; shared by the CLI and the web server. |

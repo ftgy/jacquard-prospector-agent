@@ -546,9 +546,13 @@ def gather(category, run, options, meter, client, search_http, keep, log) -> lis
 
 
 def features(run: dict) -> list[dict]:
-    """What the pages say programs or products already do for the sector."""
-    return [{**f, "url": p["url"]} for p in run["pages"] for f in p.get("facts") or []
-            if f["kind"] == "software_does"]
+    """What the pages say programs or products already do for the sector: the
+    niche's own pages, and what was read about each of its programs on its own
+    (software.py)."""
+    from . import software
+    own = [{**f, "url": p["url"]} for p in run["pages"] for f in p.get("facts") or []
+           if f["kind"] == "software_does"]
+    return own + software.facts_for([s["name"] for s in run["software"] or []])
 
 
 def _research(category, run, options, meter, client, search_http, keep, log) -> dict:
@@ -557,6 +561,7 @@ def _research(category, run, options, meter, client, search_http, keep, log) -> 
     companies = gather(category, run, options, meter, client, search_http, keep, log)
     meter.require(2 * TEXT_RESERVE)
     facts = [{**f, "url": p["url"]} for p in run["pages"] for f in p.get("facts") or []]
+    facts += [f for f in features(run) if f not in facts]
     ads = job_ads.relevant(run["ads"])
     tasks = job_ads.doable_tasks(run["ads"])
     groups = job_ads.group(client, niche, tasks, get_reader_model())

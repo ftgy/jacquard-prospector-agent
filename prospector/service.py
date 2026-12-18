@@ -185,15 +185,18 @@ def categorize_run(client: anthropic.Anthropic, query: str) -> int | None:
 
 
 def start_run_async(kind: str, query: str, count: int = 10, thorough: bool = False,
-                    client: anthropic.Anthropic | None = None) -> int:
+                    client: anthropic.Anthropic | None = None,
+                    category_id: int | None = None) -> int:
     """Create a run row and launch it on a daemon thread. Returns the run id
     immediately so the caller (HTTP handler) can respond and the frontend can poll
     GET /api/runs/{id} for progress. Discovery runs are filed under a niche
-    category first (a quick reasoning call) so results group by niche, not run."""
+    category first (a quick reasoning call, unless `category_id` names it) so
+    results group by niche, not run."""
     if kind not in ("discover", "companies"):
         raise ValueError(f"unknown run kind: {kind!r}")
     client = client or make_client()
-    category_id = categorize_run(client, query) if kind == "discover" else None
+    if category_id is None and kind == "discover":
+        category_id = categorize_run(client, query)
     run_id = db.create_run(kind, query, count, category_id=category_id)
     threading.Thread(
         target=_execute_run,

@@ -97,6 +97,38 @@ class JobsRequest(BaseModel):
     urls: list[str] = Field(default_factory=list, max_length=30)
 
 
+class ProblemsRequest(BaseModel):
+    """How far one problems research goes (see pains.Options)."""
+    max_usd: float = Field(2.0, gt=0, le=20)
+    max_ads: int = Field(0, ge=0, le=400)
+    job_terms: int = Field(0, ge=0, le=20)
+    searches: int = Field(0, ge=0, le=7)
+    urls: list[str] = Field(default_factory=list, max_length=30)
+
+
+class FindCompaniesRequest(BaseModel):
+    query: str = Field(..., min_length=1)
+    count: int = Field(10, ge=1, le=50)
+
+
+class SignalsRequest(BaseModel):
+    ids: list[int] = Field(..., min_length=1, max_length=200)
+    reviews: bool = True
+    max_usd: float = Field(1.0, gt=0, le=20)
+
+
+class SoftwareRequest(BaseModel):
+    name: str = Field(..., min_length=1)
+    what: str = ""
+    website: str = ""
+
+
+class SoftwareResearchRequest(BaseModel):
+    urls: list[str] = Field(default_factory=list, max_length=30)
+    searches: int = Field(0, ge=0, le=2)
+    max_usd: float = Field(1.0, gt=0, le=20)
+
+
 class NicheRequest(BaseModel):
     location: str = Field(..., min_length=1)
     count: int = Field(8, ge=1, le=20)
@@ -568,50 +600,201 @@ def api_call_niche(category_id: int):
     return detail
 
 
-# --- job ads -----------------------------------------------------------------
+# --- research by entity: niches, companies, job ads, software -----------------
+# Every "Investigar" in the page starts one background task (tasks.py); the page
+# polls GET /api/tasks for its log.
 
-@app.get("/api/jobs/niches")
-def api_jobs_niches():
-    """Every niche, with what its job-ads analysis found so far."""
-    from . import jobs
-    return jobs.niches()
-
-
-@app.get("/api/jobs/status")
-def api_jobs_status():
-    """The job-ads analysis running in the background, if any, with its log."""
-    from . import jobs
-    return jobs.status()
-
-
-@app.get("/api/jobs/niches/{category_id}")
-def api_jobs_niche(category_id: int):
-    """One niche's job-ads sheet (null if never analysed)."""
-    from . import jobs
-    cat = db.get_category(category_id)
-    if cat is None:
-        raise HTTPException(404, "nicho no encontrado")
-    return {"id": cat["id"], "sheet": jobs.load(cat["slug"])}
-
-
-@app.post("/api/jobs/niches/{category_id}/run")
-def api_jobs_run(category_id: int, req: JobsRequest):
-    """Analyse more of the niche's job ads, in the background. 409 if an analysis
-    is already going."""
-    from . import jobs, pains
-    cat = db.get_category(category_id)
-    if cat is None:
-        raise HTTPException(404, "nicho no encontrado")
-    terms = [t.strip() for t in req.terms if t.strip()]
-    urls = [u.strip() for u in req.urls if u.strip()]
-    if any(not re.match(r"^https?://", u) for u in urls):
-        raise HTTPException(400, "Las páginas tienen que empezar por http:// o https://")
-    options = pains.Options(max_usd=req.max_usd, max_ads=req.max_ads, job_terms=req.job_terms,
-                            terms=terms, ad_pages=req.ad_pages, urls=urls, searches=0)
+def _start_task(kind: str, label: str, work, target: dict) -> dict:
+    from . import tasks
     try:
-        return jobs.start(cat, options, lambda http: make_client(http_client=http))
+        return tasks.start(kind, label, work, target)
     except RuntimeError as e:
         raise HTTPException(409, str(e))
+
+
+def _client_maker():
+    return lambda http: make_client(http_client=http)
+
+
+def _clean_urls(urls: list[str]) -> list[str]:
+    urls = [u.strip() for u in urls if u.strip()]
+    if any(not re.match(r"^https?://", u) for u in urls):
+        raise HTTPException(400, "Las páginas tienen que empezar por http:// o https://")
+    return urls
+
+
+def _category(category_id: int) -> dict:
+    cat = db.get_category(category_id)
+    if cat is None:
+        raise HTTPException(404, "nicho no encontrado")
+    return cat
+
+
+@app.get("/api/tasks")
+def api_tasks():
+    """The research task running in the background, if any, with its log."""
+    from . import tasks
+    return tasks.status()
+
+
+@app.get("/api/niches")
+def api_niches_overview():
+    """Every niche, with how far each kind of research has gone."""
+    from . import niches
+    return niches.overview()
+
+
+@app.get("/api/niches/{category_id}")
+def api_niche_detail(category_id: int):
+    from . import niches
+    found = niches.detail(category_id)
+    if found is None:
+        raise HTTPException(404, "nicho no encontrado")
+    return found
+
+
+@app.post("/api/niches/{category_id}/companies")
+def api_niche_find_companies(category_id: int, req: FindCompaniesRequest):
+    """Look for more companies of this niche (a discovery run filed under it)."""
+    from .service import start_run_async
+    _category(category_id)
+    try:
+        run_id = start_run_async("discover", req.query, req.count, category_id=category_id)
+    except SystemExit as e:  # make_client() with no API key
+        raise HTTPException(400, str(e))
+    return {"run_id": run_id}
+
+
+@app.post("/api/niches/{category_id}/jobs")
+def api_niche_jobs(category_id: int, req: JobsRequest):
+    """Read more of the niche's job ads and decide what an agent can do."""
+    from . import jobs, pains
+    cat = _category(category_id)
+    options = pains.Options(max_usd=req.max_usd, max_ads=req.max_ads, job_terms=req.job_terms,
+                            terms=[t.strip() for t in req.terms if t.strip()],
+                            ad_pages=req.ad_pages, urls=_clean_urls(req.urls), searches=0)
+    return _start_task("jobs", f"Ofertas · {pains.niche_title(cat)}",
+                       lambda log: jobs.research(cat, _client_maker(), options, log),
+                       {"niche": category_id})
+
+
+@app.post("/api/niches/{category_id}/problems")
+def api_niche_problems(category_id: int, req: ProblemsRequest):
+    """Research the niche's problems: the sheet the call view shows."""
+    from . import pains
+    cat = _category(category_id)
+    options = pains.Options(max_usd=req.max_usd, max_ads=req.max_ads, job_terms=req.job_terms,
+                            searches=req.searches, urls=_clean_urls(req.urls))
+    return _start_task("problems", f"Problemas · {pains.niche_title(cat)}",
+                       lambda log: pains.research_niche(cat, _client_maker(), options, log),
+                       {"niche": category_id})
+
+
+@app.get("/api/companies")
+def api_companies():
+    """Every company researched, once each, with its niche and signals."""
+    from . import pains
+    rows, titles = db.all_companies(), {}
+    for r in rows:
+        if r["niche"]:
+            n = r["niche"]
+            n["title"] = titles.setdefault(n["id"], pains.niche_title(n))
+    return rows
+
+
+@app.get("/api/companies/{prospect_id}/related")
+def api_company_related(prospect_id: int):
+    """What the other entities say about one company: its website and review
+    signals, the programs it uses, and the job ads it has published."""
+    from . import signals, software
+    from .quotes import plain
+    p = db.get_prospect(prospect_id)
+    if p is None:
+        raise HTTPException(404, "empresa no encontrada")
+    name = plain(p["company"])
+    programs, ads = [], []
+    for cat, run in software.niche_runs():
+        for s in run.get("software") or []:
+            if name in {plain(c) for c in s["companies"]}:
+                programs.append({"key": software.key(s["name"]), "name": s["name"],
+                                 "what": s["what"]})
+    from . import jobs
+    for ad in jobs.ads_catalog():
+        if ad["relevant"] and not ad["agency"] and ad["employer"] and \
+                (plain(ad["employer"]) in name or name in plain(ad["employer"])):
+            ads.append(ad)
+    return {"signals": signals.load(prospect_id), "software": programs, "ads": ads,
+            "places": signals.places_key() is not None}
+
+
+@app.post("/api/companies/signals")
+def api_companies_signals(req: SignalsRequest):
+    """Read the website and Google reviews of these companies, in the background."""
+    from . import signals
+    ids = list(dict.fromkeys(req.ids))
+    label = (db.get_prospect(ids[0]) or {}).get("company", "") if len(ids) == 1 \
+        else f"{len(ids)} empresas"
+    return _start_task("signals", f"Web y reseñas · {label}",
+                       lambda log: signals.read_companies(ids, _client_maker(), req.max_usd,
+                                                          req.reviews, log),
+                       {"companies": ids})
+
+
+@app.get("/api/ads")
+def api_ads():
+    """Every job ad read, across niches."""
+    from . import jobs
+    return jobs.ads_catalog()
+
+
+@app.get("/api/ads/{ad_id}")
+def api_ad(ad_id: str):
+    from . import jobs
+    found = jobs.ad_detail(ad_id)
+    if found is None:
+        raise HTTPException(404, "oferta no encontrada")
+    return found
+
+
+@app.get("/api/software")
+def api_software():
+    """Every program the research has named, most used first."""
+    from . import software
+    return software.catalog()
+
+
+@app.post("/api/software")
+def api_software_add(req: SoftwareRequest):
+    """Add a program by hand, to research it."""
+    from . import software
+    try:
+        stored = software.add(req.name, req.what, req.website)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    return {"key": stored["key"]}
+
+
+@app.get("/api/software/{key}")
+def api_software_detail(key: str):
+    from . import software
+    found = software.detail(key)
+    if found is None:
+        raise HTTPException(404, "programa no encontrado")
+    return found
+
+
+@app.post("/api/software/{key}/research")
+def api_software_research(key: str, req: SoftwareResearchRequest):
+    """Read more about one program: pages given by hand, optional paid searches."""
+    from . import software
+    found = software.detail(key)
+    if found is None:
+        raise HTTPException(404, "programa no encontrado")
+    urls = _clean_urls(req.urls)
+    return _start_task("software", f"Software · {found['name']}",
+                       lambda log: software.research(key, _client_maker(), urls, req.searches,
+                                                     req.max_usd, log),
+                       {"software": key})
 
 
 @app.get("/api/stats")

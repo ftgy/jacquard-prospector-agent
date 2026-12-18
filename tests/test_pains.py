@@ -329,19 +329,21 @@ def test_job_sheet_shares_the_run_and_shows_who_already_does_it(job_niche, monke
     assert jobs.load(cat["slug"])["tasks"][0]["name"] == "Teclear"
 
 
-def test_job_panel_api(job_niche, monkeypatch):
+def test_job_ads_are_analysed_as_a_background_task(job_niche, monkeypatch):
+    from prospector import tasks
     cat, _ = job_niche
+    started = {}
+    monkeypatch.setattr(tasks, "start", lambda kind, label, work, target: started.update(
+        kind=kind, target=target, work=work) or {"running": True})
     with TestClient(app) as client:
-        assert client.get(f"/api/jobs/niches/{cat['id']}").json()["sheet"] is None
-        assert client.post(f"/api/jobs/niches/{cat['id']}/run",
+        assert client.get(f"/api/niches/{cat['id']}").json()["jobs"] is None
+        assert client.post(f"/api/niches/{cat['id']}/jobs",
                            json={"urls": ["file:///etc/passwd"]}).status_code == 400
-        monkeypatch.setitem(jobs._job, "running", True)
-        monkeypatch.setitem(jobs._job, "niche", "otro")
-        assert client.post(f"/api/jobs/niches/{cat['id']}/run", json={}).status_code == 409
-        monkeypatch.setitem(jobs._job, "running", False)
-        jobs.research(cat, lambda http: None, pains.Options(), log=lambda m: None)
-        listed = client.get("/api/jobs/niches").json()
-    assert listed[0]["id"] == cat["id"] and listed[0]["doable"] == 1
+        assert client.post(f"/api/niches/{cat['id']}/jobs", json={"max_ads": 0}).status_code == 200
+        started["work"](lambda line: None)          # what the task would run
+        listed = {n["id"]: n for n in client.get("/api/niches").json()}
+    assert started["target"] == {"niche": cat["id"]}
+    assert listed[cat["id"]]["doable"] == 1
 
 
 def test_renaming_a_niche_keeps_its_runs_and_sheets(job_niche):

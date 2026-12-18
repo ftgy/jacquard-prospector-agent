@@ -12,6 +12,7 @@ the reading by the model is paid.
   group()    puts the same task from different ads together and counts the ads.
 """
 
+import hashlib
 import json
 import re
 from urllib.parse import quote_plus, urljoin
@@ -261,6 +262,11 @@ GROUPS_SCHEMA = {
 
 def relevant(ads: list[dict]) -> list[dict]:
     return [a for a in ads if (a.get("reading") or {}).get("relevant")]
+
+
+def ad_id(url: str) -> str:
+    """A short, stable id for an ad, for addresses in the page."""
+    return hashlib.sha1(url.encode()).hexdigest()[:12]
 
 
 def ad_key(ad: dict) -> str:

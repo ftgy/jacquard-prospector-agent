@@ -16,12 +16,11 @@ downloaded and read there are not paid for again, and the other way round.
   Whether a program or product already does it is decided by the code from
               quotes on pages (pains._judge with SOLVES), never by the model.
 
-The panel runs one research at a time, on a background thread (start()).
+The page starts it as a background task (tasks.py).
 """
 
 import json
-import threading
-from datetime import date, datetime, timezone
+from datetime import date
 from pathlib import Path
 
 from . import calls, db, job_ads, pains
@@ -167,48 +166,7 @@ def _research(category, run, options, meter, client, search_http, keep, log) -> 
     return sheet
 
 
-# --- the panel's background job ----------------------------------------------------
-
-_job: dict = {"running": False}
-_guard = threading.Lock()
-LOG_LINES = 40
-
-
-def status() -> dict:
-    return {**_job, "log": list(_job.get("log", []))}
-
-
-def start(category: dict, options: pains.Options, make_client) -> dict:
-    """Run research() on a background thread. RuntimeError if one is already going."""
-    with _guard:
-        if _job.get("running"):
-            raise RuntimeError(f"Ya se están analizando las ofertas de «{_job['niche']}».")
-        _job.clear()
-        _job.update(running=True, category_id=category["id"], niche=category["name"],
-                    log=[], error=None, finished_at=None,
-                    started_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
-
-    def log(line: str) -> None:
-        _job["log"] = (_job["log"] + [str(line)])[-LOG_LINES:]
-
-    def work():
-        from .service import friendly_api_error
-        try:
-            research(category, make_client, options, log)
-        except pains.BudgetStop as e:
-            _job["error"] = f"Parado por el tope de gasto. {e}"
-        except SystemExit as e:  # make_client() with no API key
-            _job["error"] = str(e)
-        except Exception as e:  # surface it instead of a stuck job
-            _job["error"] = friendly_api_error(e)
-        finally:
-            _job.update(running=False,
-                        finished_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
-
-    snapshot = status()
-    threading.Thread(target=work, daemon=True).start()
-    return snapshot
-
+# --- the panel ----------------------------------------------------------------------
 
 def niches() -> list[dict]:
     """Every niche, with what its job-ads sheet holds, analysed ones first."""
@@ -222,3 +180,46 @@ def niches() -> list[dict]:
                     "doable": sum(1 for t in tasks if t["verdict"] == "yes"),
                     "spent": sheet.get("spent", 0)})
     return sorted(out, key=lambda n: (n["updated"] is None, -n["ads"], n["title"]))
+
+
+# --- ads as a list of their own -----------------------------------------------------
+
+def _ad_row(cat: dict, ad: dict) -> dict:
+    r = ad.get("reading") or {}
+    tasks = r.get("tasks") or []
+    return {"id": job_ads.ad_id(ad["url"]), "url": ad["url"], "portal": ad.get("portal"),
+            "niche": {"id": cat["id"], "title": pains.niche_title(cat)},
+            "relevant": bool(r.get("relevant")), "title": r.get("title") or "",
+            "employer": r.get("employer") or "", "agency": bool(r.get("is_agency")),
+            "place": r.get("place") or "", "posted": ad.get("posted"),
+            "salary": ad.get("salary"), "software": r.get("software") or [],
+            "doable": sum(t["automatable"] == "yes" for t in tasks),
+            "partly": sum(t["automatable"] == "partly" for t in tasks)}
+
+
+def ads_catalog() -> list[dict]:
+    """Every ad read, across niches, newest first. One row per post: the same post
+    on two portals counts once."""
+    from .software import niche_runs
+    out, seen = [], set()
+    for cat, run in niche_runs():
+        for ad in run.get("ads") or []:
+            if "reading" not in ad:
+                continue
+            k = (cat["id"], job_ads.ad_key(ad)) if ad["reading"].get("relevant") else ad["url"]
+            if k in seen:
+                continue
+            seen.add(k)
+            out.append(_ad_row(cat, ad))
+    return sorted(out, key=lambda a: (not a["relevant"], -(a["doable"] + a["partly"]),
+                                      a["title"].lower()))
+
+
+def ad_detail(ad_id: str) -> dict | None:
+    from .software import niche_runs
+    for cat, run in niche_runs():
+        for ad in run.get("ads") or []:
+            if job_ads.ad_id(ad["url"]) == ad_id and "reading" in ad:
+                return {**_ad_row(cat, ad), "tasks": ad["reading"].get("tasks") or [],
+                        "text": ad["text"][:job_ads.AD_CHARS]}
+    return None

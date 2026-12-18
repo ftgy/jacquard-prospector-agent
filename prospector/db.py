@@ -166,7 +166,7 @@ def init_db() -> None:
                     "contact_source", "contact_at", "sent_at", "gmail_message_id",
                     "gmail_thread_id", "replied_at", "queued_at", "email_review",
                     "draft_lang", "approved_at", "followup_at", "scheduled_at",
-                    "scheduler_job_id", "phone_status"):
+                    "scheduler_job_id", "phone_status", "signals", "signals_at"):
             if col not in cols:
                 conn.execute(f"ALTER TABLE prospects ADD COLUMN {col} TEXT")
         # runs.category_id was added after the first release (niche categories).
@@ -1357,3 +1357,61 @@ def call_list(category_id: int | None) -> list[dict]:
         "notes": r["notes"],
         "emailed": bool(r["sent_at"]),
     } for r in rows]
+
+
+# --- signals from the company's website and reviews (signals.py) ----------------
+
+def set_signals(prospect_id: int, data: dict) -> bool:
+    with _connect() as conn:
+        cur = conn.execute(
+            "UPDATE prospects SET signals=?, signals_at=? WHERE id=?",
+            (json.dumps(data, ensure_ascii=False), data.get("read"), prospect_id))
+        return cur.rowcount > 0
+
+
+def company_site(prospect_id: int) -> str | None:
+    """The company's website domain, from research or from its contact details."""
+    with _connect() as conn:
+        row = conn.execute("SELECT domain, contact_website FROM prospects WHERE id=?",
+                           (prospect_id,)).fetchone()
+    if not row:
+        return None
+    return row["domain"] or normalize_domain(row["contact_website"]) or None
+
+
+def get_signals(prospect_id: int) -> dict | None:
+    with _connect() as conn:
+        row = conn.execute("SELECT signals FROM prospects WHERE id=?", (prospect_id,)).fetchone()
+    return json.loads(row["signals"]) if row and row["signals"] else None
+
+
+def all_companies() -> list[dict]:
+    """Every company researched, once each (its best record), with its niche, for
+    the Companies list."""
+    with _connect() as conn:
+        found = conn.execute(
+            """SELECT p.*, c.id AS cat_id, c.name AS cat_name, c.slug AS cat_slug
+               FROM prospects p LEFT JOIN runs r ON r.id = p.run_id
+               LEFT JOIN categories c ON c.id = r.category_id
+               ORDER BY p.error IS NOT NULL, p.fit_score DESC NULLS LAST, p.id DESC"""
+        ).fetchall()
+    seen, out = set(), []
+    for r in found:
+        key = r["company"].strip().lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        sig = json.loads(r["signals"]) if r["signals"] else {}
+        out.append({
+            "id": r["id"], "company": r["company"], "tier": r["tier"],
+            "fit_score": r["fit_score"], "one_line": r["one_line"], "error": r["error"],
+            "niche": {"id": r["cat_id"], "name": r["cat_name"], "slug": r["cat_slug"]}
+                     if r["cat_id"] else None,
+            "phone": r["contact_phone"] or None, "domain": r["domain"],
+            "queued_at": r["queued_at"], "notes": bool(r["notes"]),
+            "size": estimate_size(r["one_line"], r["research_summary"], r["red_flags"]),
+            "signals": len(sig.get("signals") or []), "signals_at": r["signals_at"],
+            "created_at": r["created_at"],
+        })
+    return out
+
