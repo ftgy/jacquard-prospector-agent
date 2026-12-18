@@ -1,0 +1,862 @@
+{
+  "niche": "Electrical and industrial wholesale distributors",
+  "updated": "2026-12-16",
+  "companies": 11,
+  "software": [
+    {
+      "name": "Plataforma Electronet",
+      "what": "Plataforma B2B de intercambio electrónico de datos",
+      "core": false,
+      "companies": 4,
+      "ads": 0
+    },
+    {
+      "name": "GO!Catalog",
+      "what": "Módulo de sincronización de catálogos y tarifas",
+      "core": false,
+      "companies": 2,
+      "ads": 0
+    },
+    {
+      "name": "GO!Manage",
+      "what": "ERP sectorial para distribuidores de material eléctrico",
+      "core": true,
+      "companies": 2,
+      "ads": 0
+    },
+    {
+      "name": "Almacén Virtual Aúna",
+      "what": "Plataforma de inventario compartido entre distribuidores",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "ELDISSER",
+      "what": "Plataforma de compras de electrodomésticos (Mi Electro)",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "Mecalux",
+      "what": "Sistema de automatización y gestión de almacenes",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "Microsoft Dynamics NAV (Navision)",
+      "what": "ERP central para gestión contable y comercial",
+      "core": true,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "Power BI",
+      "what": "Herramienta de analítica e inteligencia de negocio",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "PowerApps",
+      "what": "Plataforma low-code para crear aplicaciones empresariales",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    }
+  ],
+  "problems": [
+    {
+      "title": "Copiar a mano pedidos de instaladores al ERP",
+      "task": "Copiar los datos de un pedido recibido por correo, PDF o foto de albarán, referencia por referencia, dentro del sistema de gestión.",
+      "who": "administrativo/a comercial",
+      "scene": "Llega un pedido de un instalador por correo con una lista de materiales en PDF, y alguien lo va copiando referencia a referencia en el sistema.",
+      "question": "¿Les pasa esto también a ustedes?",
+      "gap_question": "¿Tienen ya algo que lo meta directo en el sistema, o lo hace siempre una persona a mano?",
+      "evidence": "strong",
+      "ads": 7,
+      "ad_quotes": [
+        {
+          "quote": "GESTIONAR PEDIDOS DE CLIENTES: RECEPCIÓN, INTRODUCCIÓN EN EL SISTEMA Y SEGUIMIENTO.",
+          "url": "https://es.talent.com/view?id=650161650581902353",
+          "employer": "Jobbydoo"
+        },
+        {
+          "quote": "Introducir y tramitar los pedidos de clientes y presupuestos en el sistema",
+          "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-ventas-20-horas/cerdanyola-del-valles/3206131/",
+          "employer": "IMAN TEMPORING ETT, S.L."
+        },
+        {
+          "quote": "el registro y la actualización de pedidos y documentación",
+          "url": "https://es.talent.com/view?id=637869467767543810",
+          "employer": "domestiko.com"
+        },
+        {
+          "quote": "Introducir pedidos en el sistema informático (ERP/SAP).",
+          "url": "https://es.talent.com/view?id=649752147822909115",
+          "employer": "Temporing"
+        },
+        {
+          "quote": "Gestión y mecanización de pedidos en el sistema",
+          "url": "https://es.talent.com/view?id=648677093023288397",
+          "employer": "Aura Staffing"
+        }
+      ],
+      "proof": [],
+      "solved_by": [],
+      "companies": [
+        "Grupo Sesaelec (Suministradora de Electricidad y Materiales, S.A.)",
+        "Maype (Materiales y Protección Eléctrica, S.A.)",
+        "Elektro3",
+        "Industrial Ginés (IGSA)",
+        "Suministradora del Vallès",
+        "Grup CEI",
+        "ABC Grup"
+      ]
+    },
+    {
+      "title": "Comparar el albarán del proveedor con su factura",
+      "task": "Revisar línea por línea el albarán de entrada de un proveedor frente a su factura para ver que las cantidades y precios coinciden.",
+      "who": "administrativo/a de compras o contabilidad",
+      "scene": "Llega la factura de un proveedor y alguien la pone al lado del albarán de entrada para comprobar que las cantidades y los precios cuadran.",
+      "question": "¿Ese repaso lo hace alguien línea por línea en su empresa?",
+      "gap_question": "¿Tienen ya alguna forma de cruzar eso solo, o siempre lo mira alguien a mano?",
+      "evidence": "strong",
+      "ads": 5,
+      "ad_quotes": [
+        {
+          "quote": "RECIBIR LA MERCANCÍA Y COMPROBARLA CONTRA EL ALBARÁN.",
+          "url": "https://es.talent.com/view?id=650161650581902353",
+          "employer": "Jobbydoo"
+        },
+        {
+          "quote": "control de albaranes y facturas",
+          "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-de-compras/girona/3203219/",
+          "employer": "PACTO ETT"
+        },
+        {
+          "quote": "la comprobación de albaranes y facturas",
+          "url": "https://es.talent.com/view?id=637869467767543810",
+          "employer": "domestiko.com"
+        },
+        {
+          "quote": "la gestión y control de albaranes y facturas",
+          "url": "https://es.talent.com/view?id=650161665528239121",
+          "employer": "Veteris Jobs"
+        },
+        {
+          "quote": "Introducir y verificar albaranes y facturas.",
+          "url": "https://es.talent.com/view?id=649752147822909115",
+          "employer": "Temporing"
+        }
+      ],
+      "proof": [],
+      "solved_by": [],
+      "companies": [
+        "Maype (Materiales y Protección Eléctrica, S.A.)",
+        "Elektro3",
+        "Grupo Valle (Valle Industrial, S.A.)",
+        "Seitsa (Suministros Eléctricos Industriales Teixidó, S.A.)",
+        "Industrial Ginés (IGSA)",
+        "Mapel (Mapel S.L.)"
+      ]
+    },
+    {
+      "title": "Preparar la documentación de cada expedición",
+      "task": "Rellenar y pegar los documentos y etiquetas de transporte de cada bulto antes de que salga del almacén.",
+      "who": "administrativo/a de almacén o logística",
+      "scene": "Antes de que salga un camión, alguien prepara la documentación de transporte y las etiquetas de cada bulto, una por una.",
+      "question": "¿Ese papeleo de cada envío lo prepara alguien a mano?",
+      "gap_question": "¿El sistema ya saca esos documentos solo, o hay que rellenarlos cada vez?",
+      "evidence": "strong",
+      "ads": 5,
+      "ad_quotes": [
+        {
+          "quote": "preparar documentos para cargas y descargas",
+          "url": "https://es.talent.com/view?id=639250310527323252",
+          "employer": "domestiko.com"
+        },
+        {
+          "quote": "Realizar la operativa de la logística (entradas y salidas de mercancías, expediciones y etiquetas)",
+          "url": "https://es.talent.com/view?id=649998397555943126",
+          "employer": "PIMEC Jobs"
+        },
+        {
+          "quote": "Gestión documental asociada a pedidos, albaranes, facturas, documentación de transporte y exportación.",
+          "url": "https://es.talent.com/view?id=650363564181235414",
+          "employer": "Iman Temporing"
+        },
+        {
+          "quote": "Preparación de documentación de transporte:",
+          "url": "https://es.talent.com/view?id=649752122431313595",
+          "employer": "Jobbydoo"
+        },
+        {
+          "quote": "Preparar documentos y etiquetas para cargas, descargas y manipulaciones diarias, y entregarlos al supervisor/a de almacén.",
+          "url": "https://es.talent.com/view?id=612309436349419171",
+          "employer": "Adecco"
+        }
+      ],
+      "proof": [],
+      "solved_by": [],
+      "companies": [
+        "Grupo Sesaelec (Suministradora de Electricidad y Materiales, S.A.)",
+        "Elektro3",
+        "Suministradora del Vallès"
+      ]
+    },
+    {
+      "title": "Actualizar la ficha del cliente en el sistema",
+      "task": "Buscar la ficha del cliente y actualizar a mano su dirección, contacto o tarifas cuando llega un cambio.",
+      "who": "administrativo/a comercial",
+      "scene": "Cuando un cliente cambia de dirección o de condiciones, alguien busca su ficha y la va actualizando a mano en el sistema.",
+      "question": "¿Eso de mantener al día las fichas de cliente lo hace alguien a mano?",
+      "gap_question": "¿Se actualiza eso solo desde algún sitio, o siempre hay que entrar y cambiarlo?",
+      "evidence": "strong",
+      "ads": 3,
+      "ad_quotes": [
+        {
+          "quote": "Gestión y actualización de bases de datos de clientes mediante Excel y herramientas de gestión.",
+          "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-comercial-sector-energetico/almeria/3185527/",
+          "employer": "IMAN TEMPORING ETT, S.L."
+        },
+        {
+          "quote": "Actualizar la información de los clientes (direcciones, datos de contacto, tarifas) en el sistema",
+          "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-ventas-20-horas/cerdanyola-del-valles/3206131/",
+          "employer": "IMAN TEMPORING ETT, S.L."
+        },
+        {
+          "quote": "Gestión y actualización de información de clientes en CRM y ERP.",
+          "url": "https://es.talent.com/view?id=650363564181235414",
+          "employer": "Iman Temporing"
+        }
+      ],
+      "proof": [],
+      "solved_by": [],
+      "companies": [
+        "Electro-Tarr (Electro-Tarr 2017, S.L.)"
+      ]
+    },
+    {
+      "title": "Cuadrar el stock entre almacén y delegaciones",
+      "task": "Comparar las existencias que marca el sistema con las que hay en cada almacén o delegación para encontrar las diferencias.",
+      "who": "responsable de almacén o logística",
+      "scene": "Entre el almacén central y las delegaciones a veces el sistema dice una cosa y el almacén tiene otra, y alguien se pone a buscar dónde está el fallo.",
+      "question": "¿Les pasa esto entre sus almacenes?",
+      "gap_question": "¿Tienen ya algo que les avise de esas diferencias, o se descubren cuando falta algo?",
+      "evidence": "some",
+      "ads": 2,
+      "ad_quotes": [
+        {
+          "quote": "PREPARAR PEDIDOS Y ORGANIZAR LAS EXPEDICIONES. HACER INVENTARIOS PERIÓDICOS.",
+          "url": "https://es.talent.com/view?id=650161650581902353",
+          "employer": "Jobbydoo"
+        },
+        {
+          "quote": "llevar un control preciso de los inventarios",
+          "url": "https://es.talent.com/view?id=639250310527323252",
+          "employer": "domestiko.com"
+        }
+      ],
+      "proof": [],
+      "solved_by": [],
+      "companies": [
+        "Grupo Sesaelec (Suministradora de Electricidad y Materiales, S.A.)",
+        "Maype (Materiales y Protección Eléctrica, S.A.)",
+        "Electro-Tarr (Electro-Tarr 2017, S.L.)",
+        "Seitsa (Suministros Eléctricos Industriales Teixidó, S.A.)",
+        "Suministradora del Vallès",
+        "Grup CEI"
+      ]
+    },
+    {
+      "title": "Actualizar tarifas de fabricantes una a una",
+      "task": "Cambiar precios, descuentos y fichas técnicas de las referencias de cada fabricante dentro del sistema cuando llega una lista nueva.",
+      "who": "administrativo/a de compras o producto",
+      "scene": "Cada vez que un fabricante manda la lista de precios nueva, alguien abre el Excel y va cambiando uno a uno los precios en el programa.",
+      "question": "¿Ese cambio de tarifas lo hace alguien a mano en su empresa?",
+      "gap_question": "¿El programa ya carga las tarifas solo, o siempre hace falta que alguien las meta?",
+      "evidence": "some",
+      "ads": 1,
+      "ad_quotes": [
+        {
+          "quote": "Registrar referencias, precios y datos de proveedores.",
+          "url": "https://es.talent.com/view?id=649752147822909115",
+          "employer": "Temporing"
+        }
+      ],
+      "proof": [],
+      "solved_by": [],
+      "companies": [
+        "Grupo Sesaelec (Suministradora de Electricidad y Materiales, S.A.)",
+        "Maype (Materiales y Protección Eléctrica, S.A.)",
+        "Electro-Tarr (Electro-Tarr 2017, S.L.)",
+        "Grupo Valle (Valle Industrial, S.A.)",
+        "Mapel (Mapel S.L.)",
+        "Suministradora del Vallès",
+        "Grup CEI",
+        "ABC Grup"
+      ]
+    },
+    {
+      "title": "Montar presupuestos técnicos desde listados o planos",
+      "task": "Pasar un listado de materiales o un esquema enviado por el cliente a un presupuesto, buscando cada referencia y su precio en el catálogo.",
+      "who": "comercial técnico/a o ingeniero/a",
+      "scene": "Un instalador manda un esquema con todo lo que necesita, y alguien va buscando cada referencia en el catálogo para montar el presupuesto.",
+      "question": "¿Preparar un presupuesto así les lleva bastante tiempo?",
+      "gap_question": "¿Tienen alguna plantilla que arme eso sola, o lo monta siempre una persona desde cero?",
+      "evidence": "guess",
+      "ads": 0,
+      "ad_quotes": [],
+      "proof": [],
+      "solved_by": [],
+      "companies": [
+        "Grupo Sesaelec (Suministradora de Electricidad y Materiales, S.A.)",
+        "Electro-Tarr (Electro-Tarr 2017, S.L.)",
+        "Grupo Valle (Valle Industrial, S.A.)",
+        "Seitsa (Suministros Eléctricos Industriales Teixidó, S.A.)",
+        "Industrial Ginés (IGSA)",
+        "Mapel (Mapel S.L.)",
+        "Suministradora del Vallès"
+      ]
+    },
+    {
+      "title": "Buscar una referencia equivalente cuando falta stock",
+      "task": "Buscar en catálogos de otras marcas qué referencia hace la misma función cuando el producto pedido no está disponible.",
+      "who": "comercial técnico/a",
+      "scene": "Cuando no hay stock de un producto, alguien se pone a mirar catálogos de otras marcas para ver cuál sería el equivalente y no perder la venta.",
+      "question": "¿Esa búsqueda de equivalencias la hace alguien a mano?",
+      "gap_question": "¿Tienen ya un listado de equivalencias hecho, o se busca cada vez que hace falta?",
+      "evidence": "guess",
+      "ads": 0,
+      "ad_quotes": [],
+      "proof": [],
+      "solved_by": [],
+      "companies": [
+        "Mapel (Mapel S.L.)"
+      ]
+    }
+  ],
+  "jobs": {
+    "ads": 31,
+    "terms": [
+      "administrativo distribución eléctrica",
+      "administrativo material eléctrico",
+      "administrativo back office Navision",
+      "administrativo GO!Manage",
+      "auxiliar administrativo almacén eléctrico",
+      "administrativo atención al cliente eléctrico",
+      "administrativo ventas Navision",
+      "administrativo facturación distribuidor eléctrico",
+      "gestión pedidos material eléctrico",
+      "administrativo logística industrial Navision",
+      "administrativo compras material eléctrico",
+      "back office distribuidor industrial",
+      "administrativo ERP Dynamics NAV",
+      "auxiliar administrativo GO!Manage"
+    ],
+    "tasks": [
+      {
+        "name": "Emisión y gestión de albaranes, facturas y cobros",
+        "ads": 12,
+        "automatable": "yes",
+        "family": "documents",
+        "quotes": [
+          {
+            "quote": "PREPARAR ALBARANES Y FACTURAS, Y ARCHIVAR LA DOCUMENTACIÓN.",
+            "url": "https://es.talent.com/view?id=650161650581902353",
+            "employer": "Jobbydoo"
+          },
+          {
+            "quote": "Gestión de albaranes.",
+            "url": "https://es.talent.com/view?id=648677099140746317",
+            "employer": "RAS Tempo"
+          },
+          {
+            "quote": "emitir los albaranes de salida",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-ventas-20-horas/cerdanyola-del-valles/3206131/",
+            "employer": "IMAN TEMPORING ETT, S.L."
+          },
+          {
+            "quote": "Tramitación y seguimiento de pedidos, facturas y albaranes.",
+            "url": "https://es.talent.com/view?id=644899349063667014",
+            "employer": "Grupo 360 Recursos Humanos ETT"
+          }
+        ]
+      },
+      {
+        "name": "Introducción y seguimiento de pedidos de clientes",
+        "ads": 9,
+        "automatable": "partly",
+        "family": "systems",
+        "quotes": [
+          {
+            "quote": "GESTIONAR PEDIDOS DE CLIENTES: RECEPCIÓN, INTRODUCCIÓN EN EL SISTEMA Y SEGUIMIENTO.",
+            "url": "https://es.talent.com/view?id=650161650581902353",
+            "employer": "Jobbydoo"
+          },
+          {
+            "quote": "Informar sobre el estado de las compras",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-ventas-20-horas/cerdanyola-del-valles/3206131/",
+            "employer": "IMAN TEMPORING ETT, S.L."
+          },
+          {
+            "quote": "Introducir pedidos en el sistema informático (ERP/SAP).",
+            "url": "https://es.talent.com/view?id=649752147822909115",
+            "employer": "Temporing"
+          },
+          {
+            "quote": "Comunicación con clientes para informar del estado de sus pedidos o posibles incidencias",
+            "url": "https://es.talent.com/view?id=648677093023288397",
+            "employer": "Aura Staffing"
+          }
+        ]
+      },
+      {
+        "name": "Resolución de incidencias, reclamaciones y devoluciones",
+        "ads": 9,
+        "automatable": "partly",
+        "family": "follow_up",
+        "quotes": [
+          {
+            "quote": "seguimiento de incidencias o cambios en pedidos",
+            "url": "https://es.talent.com/view?id=645973559701674304",
+            "employer": "Mur Partners"
+          },
+          {
+            "quote": "Tramitación de devoluciones, reclamaciones y abonos, asegurando una adecuada satisfacción del cliente.",
+            "url": "https://es.talent.com/view?id=650363564181235414",
+            "employer": "Iman Temporing"
+          },
+          {
+            "quote": "Control y seguimiento de incidencias administrativas.",
+            "url": "https://es.talent.com/view?id=644899349063667014",
+            "employer": "Grupo 360 Recursos Humanos ETT"
+          },
+          {
+            "quote": "resolver dudas técnicas y gestionar incidencias",
+            "url": "https://es.talent.com/view?id=648677085246721101",
+            "employer": "Domestiko"
+          }
+        ]
+      },
+      {
+        "name": "Mantenimiento de datos maestros de artículos, clientes y proveedores",
+        "ads": 8,
+        "automatable": "yes",
+        "family": "systems",
+        "quotes": [
+          {
+            "quote": "Seguimiento y control de referencias mediante Excel",
+            "url": "https://es.talent.com/view?id=648508230783538875",
+            "employer": "ADALIS INDUSTRIAL SOLUTIONS"
+          },
+          {
+            "quote": "Preparación de archivos en Excel",
+            "url": "https://es.talent.com/view?id=650161635198309393",
+            "employer": "Roeirasa"
+          },
+          {
+            "quote": "Gestión y actualización de bases de datos de clientes mediante Excel y herramientas de gestión.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-comercial-sector-energetico/almeria/3185527/",
+            "employer": "IMAN TEMPORING ETT, S.L."
+          },
+          {
+            "quote": "Actualizar la información de los clientes (direcciones, datos de contacto, tarifas) en el sistema",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-ventas-20-horas/cerdanyola-del-valles/3206131/",
+            "employer": "IMAN TEMPORING ETT, S.L."
+          }
+        ]
+      },
+      {
+        "name": "Elaboración y seguimiento de presupuestos y ofertas",
+        "ads": 8,
+        "automatable": "partly",
+        "family": "documents",
+        "quotes": [
+          {
+            "quote": "Elaboración y seguimiento de presupuestos y ofertas comerciales.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-comercial-sector-energetico/almeria/3185527/",
+            "employer": "IMAN TEMPORING ETT, S.L."
+          },
+          {
+            "quote": "se elaborarán, presentarán y harán seguimiento de presupuestos comerciales",
+            "url": "https://es.talent.com/view?id=648677085246721101",
+            "employer": "Domestiko"
+          },
+          {
+            "quote": "La elaboración y envío de presupuestos comerciales",
+            "url": "https://es.talent.com/view?id=650161665528239121",
+            "employer": "Veteris Jobs"
+          },
+          {
+            "quote": "Elaborar ofertas comerciales, negociar condiciones y realizar seguimiento de pedidos y oportunidades de negocio.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/comercial-de-material-electrico-canal-instalador/barcelona/3213880/",
+            "employer": "MICHAEL PAGE"
+          }
+        ]
+      },
+      {
+        "name": "Control y seguimiento de stock e inventarios",
+        "ads": 7,
+        "automatable": "yes",
+        "family": "systems",
+        "quotes": [
+          {
+            "quote": "PREPARAR PEDIDOS Y ORGANIZAR LAS EXPEDICIONES. HACER INVENTARIOS PERIÓDICOS.",
+            "url": "https://es.talent.com/view?id=650161650581902353",
+            "employer": "Jobbydoo"
+          },
+          {
+            "quote": "Gestión del inventario y control de stock",
+            "url": "https://es.talent.com/view?id=648508230783538875",
+            "employer": "ADALIS INDUSTRIAL SOLUTIONS"
+          },
+          {
+            "quote": "llevar un control preciso de los inventarios",
+            "url": "https://es.talent.com/view?id=639250310527323252",
+            "employer": "domestiko.com"
+          },
+          {
+            "quote": "el seguimiento del inventario y el stock",
+            "url": "https://es.talent.com/view?id=650161665528239121",
+            "employer": "Veteris Jobs"
+          }
+        ]
+      },
+      {
+        "name": "Archivo y gestión documental de expedientes",
+        "ads": 6,
+        "automatable": "yes",
+        "family": "documents",
+        "quotes": [
+          {
+            "quote": "Gestión de archivo.",
+            "url": "https://es.talent.com/view?id=578633597069886159",
+            "employer": "R&S Jobs"
+          },
+          {
+            "quote": "Gestión documental, archivo y control de expedientes.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-comercial-sector-energetico/almeria/3185527/",
+            "employer": "IMAN TEMPORING ETT, S.L."
+          },
+          {
+            "quote": "Organización y archivo de documentación.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-de-compras/girona/3203219/",
+            "employer": "PACTO ETT"
+          },
+          {
+            "quote": "la gestión y el archivo de la documentación relacionada con compras",
+            "url": "https://es.talent.com/view?id=637869467767543810",
+            "employer": "domestiko.com"
+          }
+        ]
+      },
+      {
+        "name": "Etiquetado y documentación de cargas y expediciones",
+        "ads": 6,
+        "automatable": "yes",
+        "family": "documents",
+        "quotes": [
+          {
+            "quote": "preparar documentos para cargas y descargas",
+            "url": "https://es.talent.com/view?id=639250310527323252",
+            "employer": "domestiko.com"
+          },
+          {
+            "quote": "Preparar documentos y etiquetas para cargas, descargas y manipulaciones diarias, y entregarlos al supervisor/a de almacén.",
+            "url": "https://es.talent.com/view?id=612309436349419171",
+            "employer": "Adecco"
+          },
+          {
+            "quote": "Proceso de preparación de documentación para las expediciones diarias.",
+            "url": "https://es.talent.com/view?id=649998397555943126",
+            "employer": "PIMEC Jobs"
+          },
+          {
+            "quote": "Preparación de documentación de transporte:",
+            "url": "https://es.talent.com/view?id=649752122431313595",
+            "employer": "Jobbydoo"
+          }
+        ]
+      },
+      {
+        "name": "Programación de flujos y coordinación con almacenes externos",
+        "ads": 4,
+        "automatable": "partly",
+        "family": "systems",
+        "quotes": [
+          {
+            "quote": "Se coordina con almacenes externos, ajustando la programación y gestionando el transporte",
+            "url": "https://es.talent.com/view?id=639250310527323252",
+            "employer": "domestiko.com"
+          },
+          {
+            "quote": "Coordinar con almacenes externos, ajustando la programación de entradas y salidas, y gestionando la contratación de transporte cuando sea necesario.",
+            "url": "https://es.talent.com/view?id=612309436349419171",
+            "employer": "Adecco"
+          },
+          {
+            "quote": "Realizar la operativa de la logística (entradas y salidas de mercancías, expediciones y etiquetas)",
+            "url": "https://es.talent.com/view?id=649998397555943126",
+            "employer": "PIMEC Jobs"
+          },
+          {
+            "quote": "seguimiento de ofertas, contacto con empresas de transporte",
+            "url": "https://es.talent.com/view?id=647561021914229537",
+            "employer": "Faster Empleo"
+          }
+        ]
+      },
+      {
+        "name": "Gestión de pedidos y solicitudes de compra a proveedores",
+        "ads": 4,
+        "automatable": "partly",
+        "family": "follow_up",
+        "quotes": [
+          {
+            "quote": "Gestión y seguimiento de compras y pedidos.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-de-compras/girona/3203219/",
+            "employer": "PACTO ETT"
+          },
+          {
+            "quote": "el control de plazos de entrega y recepción de mercancías",
+            "url": "https://es.talent.com/view?id=637869467767543810",
+            "employer": "domestiko.com"
+          },
+          {
+            "quote": "resolución de incidencias/reclamaciones a proveedores",
+            "url": "https://es.talent.com/view?id=650161635198309393",
+            "employer": "Roeirasa"
+          },
+          {
+            "quote": "Seguimiento de pedidos, plazos de entrega e incidencias.",
+            "url": "https://es.talent.com/view?id=650300537880974353",
+            "employer": "Noawork ETT"
+          }
+        ]
+      },
+      {
+        "name": "Atención por correo y llamadas",
+        "ads": 4,
+        "automatable": "partly",
+        "family": "follow_up",
+        "quotes": [
+          {
+            "quote": "Gestión de correo electrónico y llamadas telefónicas.",
+            "url": "https://es.talent.com/view?id=648677099140746317",
+            "employer": "RAS Tempo"
+          },
+          {
+            "quote": "Gestión de correos electrónicos e incidencias operativas, coordinando las acciones necesarias",
+            "url": "https://es.talent.com/view?id=648508230783538875",
+            "employer": "ADALIS INDUSTRIAL SOLUTIONS"
+          },
+          {
+            "quote": "Atención telefónica o por mail de consultas procedentes del departamento comercial",
+            "url": "https://es.talent.com/view?id=650161635198309393",
+            "employer": "Roeirasa"
+          },
+          {
+            "quote": "Capacidad para redactar y responder correos electrónicos profesionales",
+            "url": "https://es.talent.com/view?id=647686205370275429",
+            "employer": "Lotta Talent"
+          }
+        ]
+      },
+      {
+        "name": "Gestión de importaciones y exportaciones",
+        "ads": 4,
+        "automatable": "partly",
+        "family": "documents",
+        "quotes": [
+          {
+            "quote": "Control, archivo y seguimiento de documentación relacionada con importaciones.",
+            "url": "https://es.talent.com/view?id=650363568865224406",
+            "employer": "Adecco"
+          },
+          {
+            "quote": "Aplicación y seguimiento de Incoterms en operaciones comerciales.",
+            "url": "https://es.talent.com/view?id=649752122431313595",
+            "employer": "Jobbydoo"
+          },
+          {
+            "quote": "planificación y seguimiento de los pedidos",
+            "url": "https://es.talent.com/view?id=647561021914229537",
+            "employer": "Faster Empleo"
+          },
+          {
+            "quote": "Comprensión y preparación de documentación comercial y logística en inglés",
+            "url": "https://es.talent.com/view?id=647686205370275429",
+            "employer": "Lotta Talent"
+          }
+        ]
+      },
+      {
+        "name": "Tramitación de contratos energéticos y firmas",
+        "ads": 3,
+        "automatable": "partly",
+        "family": "documents",
+        "quotes": [
+          {
+            "quote": "Solicitud de firma y/o documentos administrativos pendientes",
+            "url": "https://es.talent.com/view?id=578633597069886159",
+            "employer": "R&S Jobs"
+          },
+          {
+            "quote": "Tramitación de contratos, altas, modificaciones y documentación administrativa.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-comercial-sector-energetico/almeria/3185527/",
+            "employer": "IMAN TEMPORING ETT, S.L."
+          },
+          {
+            "quote": "el procesamiento de contratos",
+            "url": "https://es.talent.com/view?id=641147279583937044",
+            "employer": "domestiko.com"
+          }
+        ]
+      },
+      {
+        "name": "Recepción y verificación de mercancía entrante",
+        "ads": 3,
+        "automatable": "yes",
+        "family": "documents",
+        "quotes": [
+          {
+            "quote": "RECIBIR LA MERCANCÍA Y COMPROBARLA CONTRA EL ALBARÁN.",
+            "url": "https://es.talent.com/view?id=650161650581902353",
+            "employer": "Jobbydoo"
+          },
+          {
+            "quote": "Recepción y registro de mercancías, verificando entradas, salidas y movimientos de producto.",
+            "url": "https://es.talent.com/view?id=648508230783538875",
+            "employer": "ADALIS INDUSTRIAL SOLUTIONS"
+          },
+          {
+            "quote": "Recepción de albaranes de compra",
+            "url": "https://es.talent.com/view?id=650161635198309393",
+            "employer": "Roeirasa"
+          }
+        ]
+      },
+      {
+        "name": "Elaboración de informes periódicos",
+        "ads": 3,
+        "automatable": "yes",
+        "family": "systems",
+        "quotes": [
+          {
+            "quote": "Elaboración de informes y reporting periódico a la dirección comercial.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-comercial-sector-energetico/almeria/3185527/",
+            "employer": "IMAN TEMPORING ETT, S.L."
+          },
+          {
+            "quote": "Elaboración de informes y reportes de seguimiento.",
+            "url": "https://es.talent.com/view?id=644899349063667014",
+            "employer": "Grupo 360 Recursos Humanos ETT"
+          },
+          {
+            "quote": "Elaboración de informes.\nGestión documental.",
+            "url": "https://es.talent.com/view?id=571875684411704808",
+            "employer": "Siderúrgica Sevillana S.A."
+          }
+        ]
+      },
+      {
+        "name": "Liquidación de producción, derivados y datos energéticos",
+        "ads": 1,
+        "automatable": "partly",
+        "family": "systems",
+        "quotes": [
+          {
+            "quote": "Follow the onboarding process of a new asset and relationship, settlement, invoicing and payment status",
+            "url": "https://es.talent.com/view?id=650300542877897745",
+            "employer": "Nadara"
+          }
+        ]
+      }
+    ],
+    "hiring": [
+      {
+        "employer": "ADALIS INDUSTRIAL SOLUTIONS",
+        "company_id": null,
+        "title": "Sales Back Office - Industrial",
+        "place": "Lliçà de Vall, Barcelona",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=648508230783538875",
+        "software": [
+          "Excel"
+        ],
+        "tasks": [
+          "Gestión del inventario y control de stock de materiales",
+          "Recepción y registro de mercancías en el sistema",
+          "Creación y codificación de nuevos artículos",
+          "Seguimiento y control de referencias en Excel"
+        ]
+      },
+      {
+        "employer": "domestiko.com",
+        "company_id": null,
+        "title": "Administrativo/a Logistica",
+        "place": "Cheste, Valencia",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=639250310527323252",
+        "software": [
+          "Microsoft Excel",
+          "Microsoft Word",
+          "SAP"
+        ],
+        "tasks": [
+          "Emitir etiquetas de materia prima y producto terminado",
+          "Preparar documentos para cargas y descargas",
+          "Registrar flujos de entrada y salida en el sistema"
+        ]
+      },
+      {
+        "employer": "Roeirasa",
+        "company_id": null,
+        "title": "Administrativo/a Compras Nacional",
+        "place": "Pontevedra, Pontevedra",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=650161635198309393",
+        "software": [
+          "Libra",
+          "Excel"
+        ],
+        "tasks": [
+          "Recepción de albaranes de compra",
+          "Introducción de pedidos de compra en el ERP",
+          "Preparación de archivos en Excel"
+        ]
+      },
+      {
+        "employer": "Siderúrgica Sevillana S.A.",
+        "company_id": null,
+        "title": "Administrativo de Compras",
+        "place": "Sevilla, Sevilla",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=571875684411704808",
+        "software": [],
+        "tasks": [
+          "Controlar stock y seguimiento de sistemas de gestión",
+          "Gestión documental"
+        ]
+      },
+      {
+        "employer": "Nadara",
+        "company_id": null,
+        "title": "Back Office Specialist",
+        "place": "Madrid, Madrid",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=650300542877897745",
+        "software": [],
+        "tasks": [
+          "Informar periódicamente de KPIs y devengos de costes e ingresos"
+        ]
+      }
+    ]
+  },
+  "pages": 0,
+  "unread": []
+}

@@ -14,6 +14,8 @@ from pathlib import Path
 from . import db
 
 GUIDES = Path(__file__).parent / "guides"
+# What research found about each niche's problems (see pains.py), same naming.
+PAINS = Path(__file__).parent / "pains"
 
 # Companies researched by name belong to no niche. They get their own list, under
 # an id no category can have (category ids start at 1).
@@ -21,11 +23,27 @@ UNFILED_ID = 0
 UNFILED_NAME = "Empresas investigadas por nombre"
 
 
-def _guide_path(slug: str) -> Path:
-    """The guide file for a category slug. The name is reduced to [a-z0-9-], so a
-    slug can never point outside the guides directory."""
+def _file_name(slug: str) -> str:
+    """A category slug as a file name. Reduced to [a-z0-9-], so a slug can never
+    point outside its directory."""
     name = re.sub(r"[^a-z0-9]+", "-", (slug or "").lower()).strip("-")
-    return GUIDES / f"{name or '_'}.json"
+    return f"{name or '_'}.json"
+
+
+def _guide_path(slug: str) -> Path:
+    """The guide file for a category slug."""
+    return GUIDES / _file_name(slug)
+
+
+def pains_path(slug: str) -> Path:
+    """The problem sheet for a category slug."""
+    return PAINS / _file_name(slug)
+
+
+def load_pains(slug: str) -> dict | None:
+    """The niche's problem sheet, or None if it hasn't been researched yet."""
+    path = pains_path(slug)
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
 def load_guide(slug: str) -> dict | None:
@@ -34,12 +52,14 @@ def load_guide(slug: str) -> dict | None:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
-def move_guide(old_slug: str, new_slug: str) -> None:
-    """Keep a guide attached to its niche when the category is renamed. An
-    existing guide at the new name wins (renaming onto a name merges niches)."""
-    old, new = _guide_path(old_slug), _guide_path(new_slug)
-    if old != new and old.exists() and not new.exists():
-        old.rename(new)
+def move_guide(old_slug: str, new_slug: str, *more) -> None:
+    """Keep a guide and problem sheet attached to their niche when the category is
+    renamed, and the files of `more` (functions from a slug to a path). Existing
+    files at the new name win (renaming onto a name merges niches)."""
+    for path in (_guide_path, pains_path, *more):
+        old, new = path(old_slug), path(new_slug)
+        if old != new and old.exists() and not new.exists():
+            old.rename(new)
 
 
 def niches() -> list[dict]:
@@ -65,9 +85,12 @@ def niche_detail(category_id: int) -> dict | None:
     """One niche's companies and call guide, or None if the category is unknown."""
     if category_id == UNFILED_ID:
         return {"category": {"id": UNFILED_ID, "name": UNFILED_NAME, "slug": ""},
-                "companies": db.call_list(None), "guide": None}
+                "companies": db.call_list(None), "guide": None, "pains": None}
     category = db.get_category(category_id)
     if category is None:
         return None
-    return {"category": category, "companies": db.call_list(category_id),
-            "guide": load_guide(category["slug"])}
+    pains = load_pains(category["slug"])
+    ads = {h["company_id"]: h for h in (pains["jobs"]["hiring"] if pains else []) if h["company_id"]}
+    companies = [{**c, "hiring": ads.get(c["id"])} for c in db.call_list(category_id)]
+    return {"category": category, "companies": companies,
+            "guide": load_guide(category["slug"]), "pains": pains}

@@ -86,6 +86,17 @@ class RunRequest(BaseModel):
     thorough: bool = False  # deeper research pass (Research-companies tab opt-in)
 
 
+class JobsRequest(BaseModel):
+    """How far one job-ads analysis goes (see pains.Options). All zero = just
+    decide again with what's already read."""
+    max_usd: float = Field(1.0, gt=0, le=20)
+    max_ads: int = Field(60, ge=0, le=400)
+    job_terms: int = Field(5, ge=0, le=20)
+    terms: list[str] = Field(default_factory=list, max_length=30)
+    ad_pages: int = Field(1, ge=1, le=3)
+    urls: list[str] = Field(default_factory=list, max_length=30)
+
+
 class NicheRequest(BaseModel):
     location: str = Field(..., min_length=1)
     count: int = Field(8, ge=1, le=20)
@@ -557,6 +568,52 @@ def api_call_niche(category_id: int):
     return detail
 
 
+# --- job ads -----------------------------------------------------------------
+
+@app.get("/api/jobs/niches")
+def api_jobs_niches():
+    """Every niche, with what its job-ads analysis found so far."""
+    from . import jobs
+    return jobs.niches()
+
+
+@app.get("/api/jobs/status")
+def api_jobs_status():
+    """The job-ads analysis running in the background, if any, with its log."""
+    from . import jobs
+    return jobs.status()
+
+
+@app.get("/api/jobs/niches/{category_id}")
+def api_jobs_niche(category_id: int):
+    """One niche's job-ads sheet (null if never analysed)."""
+    from . import jobs
+    cat = db.get_category(category_id)
+    if cat is None:
+        raise HTTPException(404, "nicho no encontrado")
+    return {"id": cat["id"], "sheet": jobs.load(cat["slug"])}
+
+
+@app.post("/api/jobs/niches/{category_id}/run")
+def api_jobs_run(category_id: int, req: JobsRequest):
+    """Analyse more of the niche's job ads, in the background. 409 if an analysis
+    is already going."""
+    from . import jobs, pains
+    cat = db.get_category(category_id)
+    if cat is None:
+        raise HTTPException(404, "nicho no encontrado")
+    terms = [t.strip() for t in req.terms if t.strip()]
+    urls = [u.strip() for u in req.urls if u.strip()]
+    if any(not re.match(r"^https?://", u) for u in urls):
+        raise HTTPException(400, "Las páginas tienen que empezar por http:// o https://")
+    options = pains.Options(max_usd=req.max_usd, max_ads=req.max_ads, job_terms=req.job_terms,
+                            terms=terms, ad_pages=req.ad_pages, urls=urls, searches=0)
+    try:
+        return jobs.start(cat, options, lambda http: make_client(http_client=http))
+    except RuntimeError as e:
+        raise HTTPException(409, str(e))
+
+
 @app.get("/api/stats")
 def api_stats():
     return db.stats()
@@ -591,7 +648,8 @@ def api_rename_category(category_id: int, req: CategoryRequest):
         raise HTTPException(400, str(e))
     if cat is None:
         raise HTTPException(404, "nicho no encontrado")
-    calls.move_guide(old["slug"], cat["slug"])
+    from . import jobs, pains
+    calls.move_guide(old["slug"], cat["slug"], jobs.jobs_path, pains._run_path)
     return cat
 
 

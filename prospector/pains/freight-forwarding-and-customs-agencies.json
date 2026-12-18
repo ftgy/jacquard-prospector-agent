@@ -1,0 +1,1234 @@
+{
+  "niche": "Transitarios y agencias de aduanas",
+  "updated": "2026-12-16",
+  "companies": 32,
+  "software": [
+    {
+      "name": "Portic",
+      "what": "Sistema de comunidad portuaria (Barcelona)",
+      "core": false,
+      "companies": 7,
+      "ads": 1
+    },
+    {
+      "name": "Visual Trans",
+      "what": "ERP/TMS para transitarios y agentes aduaneros",
+      "core": true,
+      "companies": 7,
+      "ads": 2
+    },
+    {
+      "name": "ValenciaportPCS",
+      "what": "Sistema de comunidad portuaria de Valencia",
+      "core": false,
+      "companies": 5,
+      "ads": 0
+    },
+    {
+      "name": "A3 Software",
+      "what": "Software de nóminas y RRHH",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "Bitácora ERP",
+      "what": "ERP para gestión de tráficos, facturación y almacén",
+      "core": true,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "Exchange/Outlook",
+      "what": "Plataforma de correo electrónico corporativo",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "INTTRA",
+      "what": "Plataforma de reservas y datos marítimos",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "Microsoft 365",
+      "what": "Suite ofimática y de productividad en la nube",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "Microsoft Dynamics NAV / Business Central",
+      "what": "ERP corporativo de Microsoft",
+      "core": true,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "Payflow",
+      "what": "Plataforma de beneficios y anticipo salarial",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "PortCastelló",
+      "what": "Sistema de comunidad portuaria de Castellón",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "SIGCPIOPER V3",
+      "what": "Sistema telemático para certificados de pesca",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "TRAXON",
+      "what": "Plataforma de gestión de carga aérea",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "Teleport",
+      "what": "Plataforma telemática del puerto de Algeciras",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "Tookane",
+      "what": "Plataforma agregadora de tracking multi-transportista",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "_b first",
+      "what": "Plataforma cloud de gestión aduanera y financiera",
+      "core": true,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "eConnect",
+      "what": "Plataforma de visibilidad de envíos del grupo",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    },
+    {
+      "name": "eVan",
+      "what": "Sistema de telemetría de flotas Mercedes-Benz",
+      "core": false,
+      "companies": 1,
+      "ads": 0
+    }
+  ],
+  "problems": [
+    {
+      "title": "Buscar el código arancelario de cada producto",
+      "task": "Buscar y asignar manualmente el código arancelario correspondiente a cada referencia antes de clasificarla en el DUA.",
+      "who": "técnico de aduanas",
+      "scene": "Llega una referencia nueva del cliente y alguien se pone a buscar cuál es el código arancelario que le corresponde.",
+      "question": "¿Esa búsqueda la hace alguien a mano cada vez que llega un producto nuevo?",
+      "gap_question": "¿El programa les propone ya el código, o hay que buscarlo cada vez?",
+      "evidence": "strong",
+      "ads": 10,
+      "ad_quotes": [
+        {
+          "quote": "Gestionar la clasificación arancelaria de mercancías y determinar los impuestos y aranceles aplicables.",
+          "url": "https://www.infoempleo.com/ofertasdetrabajo/profesional-de-comercio-internacional-y-aduanas/jaen/3207346/",
+          "employer": "IMAN TEMPORING ETT, S.L."
+        },
+        {
+          "quote": "Determinar la clasificación correcta y el valor imponible del producto",
+          "url": "https://es.talent.com/view?id=627775625278194689",
+          "employer": "ALS Customs Services GmbH"
+        },
+        {
+          "quote": "Classify goods in accordance with the Harmonized System and EU Combined Nomenclature",
+          "url": "https://es.talent.com/view?id=649998406649784022",
+          "employer": "OVRSEA"
+        },
+        {
+          "quote": "Clasificación arancelaria de mercancías según el Sistema Armonizado (HS Code / TARIC).",
+          "url": "https://es.talent.com/view?id=644077888002337575",
+          "employer": "ANTICA ADUANAS, SL"
+        },
+        {
+          "quote": "Supervisar la clasificación arancelaria, partidas HS/TARIC, origen, valoración aduanera y aranceles.",
+          "url": "https://es.talent.com/view?id=648508028856241229",
+          "employer": "La Casa De Las Carcasas"
+        }
+      ],
+      "proof": [],
+      "solved_by": [
+        {
+          "kind": "software_does",
+          "voice": "vendor",
+          "software": "Visual Trans Suite",
+          "quote": "Extracción de información de documentos no estructurados, propuesta de códigos TARIC según la normativa vigente y validaciones previas de regímenes y datos de peso antes del envío formal a la autoridad tributaria.",
+          "url": "https://ecosistemastartup.com/visual-trans-lanza-agentes-de-ia-para-transitarios-y-aduanas/"
+        }
+      ],
+      "companies": [
+        "Aduanas Llobet",
+        "Logisber",
+        "Arola Aduanas y Consignaciones",
+        "Trans Ocean Transits (TOT)",
+        "Gómez Macías Cargo (Macías Cargo)",
+        "IllaExport",
+        "Abad Aduanas y Logística Valenciana",
+        "Aduanas y Transportes Lázaro (Lázaro Cargo)"
+      ]
+    },
+    {
+      "title": "Copiar a mano los datos de la factura al DUA",
+      "task": "Transcribir manualmente los datos de la factura comercial y la lista de mercancías a la declaración aduanera DUA.",
+      "who": "agente de aduanas o administrativo de tráfico",
+      "scene": "Llega el email con la factura y la lista de mercancías, y alguien va copiando a mano cada partida en el DUA antes de presentarlo.",
+      "question": "¿Les pasa esto con cada expediente?",
+      "gap_question": "¿El programa que usan ahora copia esos datos directamente, o alguien los sigue tecleando?",
+      "evidence": "strong",
+      "ads": 4,
+      "ad_quotes": [
+        {
+          "quote": "Prepare, review and manage customs declarations and associated documentation.",
+          "url": "https://es.talent.com/view?id=646965940423890533",
+          "employer": "Customs Wise España, S.L."
+        },
+        {
+          "quote": "Controlar y supervisar las declaraciones aduaneras",
+          "url": "https://es.talent.com/view?id=650234935650161681",
+          "employer": "CACESA tech&logistics"
+        },
+        {
+          "quote": "Preparar toda la documentación necesaria del cliente, según el tipo de mercancía y país, y elaborar el D.U.A.",
+          "url": "https://es.talent.com/view?id=627775625278194689",
+          "employer": "ALS Customs Services GmbH"
+        },
+        {
+          "quote": "Preparación y presentación de declaraciones aduaneras (DUA) de importación y exportación.",
+          "url": "https://es.talent.com/view?id=644077888002337575",
+          "employer": "ANTICA ADUANAS, SL"
+        }
+      ],
+      "proof": [],
+      "solved_by": [
+        {
+          "kind": "software_does",
+          "voice": "vendor",
+          "software": "Visual Trans Suite",
+          "quote": "Ingesta automática de datos procedentes de instrucciones de embarque, apertura de expedientes a partir de PDF y actualización desatendida de estados de carga mediante el seguimiento de plataformas de navieras y aerolíneas.",
+          "url": "https://ecosistemastartup.com/visual-trans-lanza-agentes-de-ia-para-transitarios-y-aduanas/"
+        },
+        {
+          "kind": "software_does",
+          "voice": "vendor",
+          "software": "Visual Trans Suite",
+          "quote": "Extracción de información de documentos no estructurados, propuesta de códigos TARIC según la normativa vigente y validaciones previas de regímenes y datos de peso antes del envío formal a la autoridad tributaria.",
+          "url": "https://ecosistemastartup.com/visual-trans-lanza-agentes-de-ia-para-transitarios-y-aduanas/"
+        }
+      ],
+      "companies": [
+        "Badenes Logistics",
+        "eGlobe Cargo",
+        "Algetransit S.L.",
+        "Aduanas Llobet",
+        "Logisber",
+        "Anexa Logística",
+        "Arola Aduanas y Consignaciones",
+        "Total Logistic Services S.L.",
+        "Gabriel Ravello de la Quintana S.L. (Ravello)",
+        "Bernardino Abad S.L.",
+        "Trans Ocean Transits (TOT)",
+        "Tránsitos Europa Valencia (TEV)",
+        "Gómez Macías Cargo (Macías Cargo)",
+        "Amura Cargo",
+        "IllaExport",
+        "Salvat Logística",
+        "Abad Aduanas y Logística Valenciana",
+        "Aduanas y Transportes Lázaro (Lázaro Cargo)",
+        "CST Grupo (CS Transitarios)",
+        "Grupo Raminatrans",
+        "Transitarios Mega Cargo S.L.",
+        "Nadal Forwarding"
+      ]
+    },
+    {
+      "title": "Contestar por teléfono dónde va un envío",
+      "task": "Responder manualmente las consultas de clientes sobre el estado del despacho o la llegada del contenedor, repitiendo la misma información.",
+      "who": "comercial o atención al cliente",
+      "scene": "Suena el teléfono, un cliente pregunta por su envío, y alguien deja lo que está haciendo para mirarlo en el sistema y contárselo.",
+      "question": "¿Reciben muchas llamadas o correos así cada día preguntando por un envío?",
+      "gap_question": "¿El cliente puede consultarlo él mismo en algún sitio, o siempre tiene que preguntar a alguien?",
+      "evidence": "strong",
+      "ads": 3,
+      "ad_quotes": [
+        {
+          "quote": "manteniendo informados sobre el estado de los embarques",
+          "url": "https://es.talent.com/view?id=650363575859029718",
+          "employer": "COTRANSA"
+        },
+        {
+          "quote": "Informar a clientes internacionales sobre el estado de sus pedidos",
+          "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-con-ingles/librilla/3158836/",
+          "employer": "ANANDA GESTION ETT"
+        },
+        {
+          "quote": "Monitorizar el estado de los envíos y proporcionar actualizaciones proactivas a los clientes",
+          "url": "https://www.infoempleo.com/ofertasdetrabajo/customer-service-departamento-de-exportacion/barcelona/3180186/",
+          "employer": "EULEN Flexiplán"
+        }
+      ],
+      "proof": [],
+      "solved_by": [
+        {
+          "kind": "software_does",
+          "voice": "vendor",
+          "software": "ERP vForwarding de Visual Trans",
+          "quote": "un sistema de seguimiento en línea para consultar en tiempo real el estado de los envíos, realizar reservas de carga, descargar facturas y documentación o acceder a estadísticas de todos los envíos realizados",
+          "url": "https://www.cio.com/article/3477924/el-grupo-moldtrans-se-digitaliza-en-aire-y-mar-con-un-nuevo-erp.html"
+        }
+      ],
+      "companies": [
+        "Badenes Logistics",
+        "Disnet",
+        "Logisber",
+        "Bernardino Abad S.L.",
+        "Consigmar",
+        "Tránsitos Europa Valencia (TEV)",
+        "Amura Cargo",
+        "IllaExport",
+        "Abad Aduanas y Logística Valenciana",
+        "Transitarios Mega Cargo S.L.",
+        "Nadal Forwarding"
+      ]
+    },
+    {
+      "title": "Cuadrar el extracto del banco con las facturas",
+      "task": "Comparar manualmente los movimientos del extracto bancario con las facturas emitidas para comprobar qué cobros están pendientes.",
+      "who": "administrativo de facturación",
+      "scene": "A final de mes, alguien coge el extracto del banco y lo va comparando factura por factura para ver qué clientes han pagado ya.",
+      "question": "¿Ese punteo del banco también se hace a mano?",
+      "gap_question": "¿Su programa cruza esos cobros solo, o hay que mirarlos uno por uno?",
+      "evidence": "some",
+      "ads": 2,
+      "ad_quotes": [
+        {
+          "quote": "ayuda en la conciliación de cuentas",
+          "url": "https://es.talent.com/view?id=648595984884629747",
+          "employer": "Grupo Arola"
+        },
+        {
+          "quote": "Realizar el seguimiento y control de cobros.",
+          "url": "https://es.talent.com/view?id=648705107651526899",
+          "employer": "BERGÉ"
+        }
+      ],
+      "proof": [],
+      "solved_by": [
+        {
+          "kind": "software_does",
+          "voice": "vendor",
+          "software": "Visual Trans Suite",
+          "quote": "Punteo bancario a partir del procesamiento de extractos, comparación de facturas de proveedores contra los costes previstos en cada expediente, autorización de gastos dentro de tolerancias predefinidas y avisos específicos cuando detecta desviaciones, como recargos imprevistos o demoras.",
+          "url": "https://ecosistemastartup.com/visual-trans-lanza-agentes-de-ia-para-transitarios-y-aduanas/"
+        }
+      ],
+      "companies": [
+        "Badenes Logistics",
+        "Partida Logistics (AGSA Partida)",
+        "Across Logistics",
+        "Grupo Raminatrans"
+      ]
+    },
+    {
+      "title": "Cuadrar la factura del transportista con lo cotizado",
+      "task": "Comparar manualmente la factura final del transportista marítimo o terrestre con la tarifa cotizada al cliente para detectar diferencias.",
+      "who": "administrativo de facturación o tráfico",
+      "scene": "Llega la factura del transportista marítimo, con sus recargos, y alguien la compara línea a línea con lo que se le cotizó al cliente.",
+      "question": "¿Ese cruce de facturas lo hace alguien a mano cada mes?",
+      "gap_question": "¿El programa que tienen cuadra solo esas facturas, o hay que revisarlas una por una?",
+      "evidence": "some",
+      "ads": 1,
+      "ad_quotes": [
+        {
+          "quote": "Comprobar que los importes facturados coinciden con las ofertas y servicios contratados.",
+          "url": "https://es.talent.com/view?id=637279057465051221",
+          "employer": "ARQUIMEA"
+        }
+      ],
+      "proof": [],
+      "solved_by": [
+        {
+          "kind": "software_does",
+          "voice": "vendor",
+          "software": "Visual Trans Suite",
+          "quote": "Punteo bancario a partir del procesamiento de extractos, comparación de facturas de proveedores contra los costes previstos en cada expediente, autorización de gastos dentro de tolerancias predefinidas y avisos específicos cuando detecta desviaciones, como recargos imprevistos o demoras.",
+          "url": "https://ecosistemastartup.com/visual-trans-lanza-agentes-de-ia-para-transitarios-y-aduanas/"
+        }
+      ],
+      "companies": [
+        "Badenes Logistics",
+        "eGlobe Cargo",
+        "AM Cargo Logistic",
+        "Across Logistics",
+        "Total Logistic Services S.L.",
+        "Trans Ocean Transits (TOT)",
+        "Tránsitos Europa Valencia (TEV)",
+        "Mediterranea Forwarding",
+        "Salvat Logística",
+        "Aduanas y Transportes Lázaro (Lázaro Cargo)",
+        "CST Grupo (CS Transitarios)",
+        "Grupo Raminatrans"
+      ]
+    },
+    {
+      "title": "Cotejar los documentos de un mismo expediente",
+      "task": "Comparar manualmente el documento de embarque, la factura, la lista de mercancías y el certificado de origen para comprobar que coinciden antes de presentar el expediente.",
+      "who": "agente de tráfico o técnico de aduanas",
+      "scene": "Antes de presentar el expediente, alguien pone el documento de embarque, la factura y el certificado uno al lado del otro para ver si los números cuadran.",
+      "question": "¿Esa comprobación la hace alguien a mano cada vez?",
+      "gap_question": "¿Su sistema avisa solo si hay una diferencia entre esos documentos, o hay que mirarlos uno a uno?",
+      "evidence": "some",
+      "ads": 1,
+      "ad_quotes": [
+        {
+          "quote": "Revisión de documentación comercial: facturas, packing lists, certificados de origen y otros documentos.",
+          "url": "https://es.talent.com/view?id=641140497210540971",
+          "employer": "Plaza Forwarding"
+        }
+      ],
+      "proof": [],
+      "solved_by": [
+        {
+          "kind": "software_does",
+          "voice": "vendor",
+          "software": "Visual Trans Suite",
+          "quote": "Extracción de información de documentos no estructurados, propuesta de códigos TARIC según la normativa vigente y validaciones previas de regímenes y datos de peso antes del envío formal a la autoridad tributaria.",
+          "url": "https://ecosistemastartup.com/visual-trans-lanza-agentes-de-ia-para-transitarios-y-aduanas/"
+        }
+      ],
+      "companies": [
+        "Badenes Logistics",
+        "Algetransit S.L.",
+        "Partida Logistics (AGSA Partida)",
+        "Aduanas Llobet",
+        "Anexa Logística",
+        "AM Cargo Logistic",
+        "Arola Aduanas y Consignaciones",
+        "Gabriel Ravello de la Quintana S.L. (Ravello)",
+        "Gómez Macías Cargo (Macías Cargo)",
+        "Nadal Forwarding"
+      ]
+    },
+    {
+      "title": "Cotejar el certificado sanitario con la declaración",
+      "task": "Comparar manualmente el certificado sanitario con la declaración sumaria antes de enviarlo al organismo de control correspondiente.",
+      "who": "técnico de aduanas",
+      "scene": "Antes de enviarlo al organismo de control, alguien mira el certificado sanitario y lo compara con la declaración, para que no haya ninguna diferencia.",
+      "question": "¿Esa revisión también la hacen a mano antes de presentarla?",
+      "gap_question": "¿Algo les avisa si el certificado no coincide, o hay que comprobarlo uno mismo?",
+      "evidence": "some",
+      "ads": 1,
+      "ad_quotes": [
+        {
+          "quote": "Control de las sumarias y G4 del ADT de Iberia",
+          "url": "https://es.talent.com/view?id=643883965760351015",
+          "employer": "Iberia"
+        }
+      ],
+      "proof": [],
+      "solved_by": [
+        {
+          "kind": "software_does",
+          "voice": "vendor",
+          "software": "Visual Trans Suite",
+          "quote": "Extracción de información de documentos no estructurados, propuesta de códigos TARIC según la normativa vigente y validaciones previas de regímenes y datos de peso antes del envío formal a la autoridad tributaria.",
+          "url": "https://ecosistemastartup.com/visual-trans-lanza-agentes-de-ia-para-transitarios-y-aduanas/"
+        }
+      ],
+      "companies": [
+        "Algetransit S.L.",
+        "Partida Logistics (AGSA Partida)",
+        "Gabriel Ravello de la Quintana S.L. (Ravello)",
+        "Bernardino Abad S.L.",
+        "Consigmar",
+        "Gómez Macías Cargo (Macías Cargo)",
+        "Abad Aduanas y Logística Valenciana",
+        "Transitarios Mega Cargo S.L."
+      ]
+    },
+    {
+      "title": "Copiar la reserva de la naviera al expediente",
+      "task": "Copiar manualmente los datos de la reserva o instrucción de embarque de la naviera a la ficha del expediente en el programa.",
+      "who": "agente de tráfico",
+      "scene": "Llega la reserva de la naviera por correo, y alguien abre el expediente en el programa y copia el número de contenedor, la fecha y el buque.",
+      "question": "¿Eso también lo tienen que copiar a mano cada vez que llega una reserva?",
+      "gap_question": "¿Su programa coge esos datos solo del correo, o hay que meterlos uno por uno?",
+      "evidence": "some",
+      "ads": 1,
+      "ad_quotes": [
+        {
+          "quote": "Ejecutar reservas en el ERP corporativo",
+          "url": "https://es.talent.com/view?id=650363585191290582",
+          "employer": "Eulen Group"
+        }
+      ],
+      "proof": [],
+      "solved_by": [
+        {
+          "kind": "software_does",
+          "voice": "vendor",
+          "software": "Visual Trans Suite",
+          "quote": "Ingesta automática de datos procedentes de instrucciones de embarque, apertura de expedientes a partir de PDF y actualización desatendida de estados de carga mediante el seguimiento de plataformas de navieras y aerolíneas.",
+          "url": "https://ecosistemastartup.com/visual-trans-lanza-agentes-de-ia-para-transitarios-y-aduanas/"
+        }
+      ],
+      "companies": [
+        "Ibercondor",
+        "Partida Logistics (AGSA Partida)",
+        "Logisber",
+        "IllaExport",
+        "Salvat Logística",
+        "Mertramar Algeciras S.L."
+      ]
+    }
+  ],
+  "jobs": {
+    "ads": 73,
+    "terms": [
+      "administrativo aduanas",
+      "auxiliar tránsito aduanero",
+      "administrativo Visual Trans",
+      "agente aduanas documentación",
+      "back office transitarios",
+      "administrativo Taric",
+      "operativo tráfico aduanero",
+      "administrativo Bytemaster",
+      "administrativo tráfico aduanero",
+      "documentación aduanera exportación",
+      "administrativo importación exportación",
+      "facturación transitarios",
+      "administrativo Bitácora ERP",
+      "operativo aduanas marítimo"
+    ],
+    "tasks": [
+      {
+        "name": "Preparar y presentar declaraciones aduaneras DUA",
+        "ads": 23,
+        "automatable": "partly",
+        "family": "documents",
+        "quotes": [
+          {
+            "quote": "Prepare, review and manage customs declarations and associated documentation.",
+            "url": "https://es.talent.com/view?id=647485482357558548",
+            "employer": "Customs Wise España, S.L."
+          },
+          {
+            "quote": "Preparar, revisar y tramitar la documentación de importación y exportación.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/profesional-de-comercio-internacional-y-aduanas/jaen/3207346/",
+            "employer": "IMAN TEMPORING ETT, S.L."
+          },
+          {
+            "quote": "Tramitación y revisión de documentación aduanera de importación y exportación.",
+            "url": "https://es.talent.com/view?id=642678985370707473",
+            "employer": "Adecco"
+          },
+          {
+            "quote": "Elaborar y gestionar documentos como facturas comerciales, packing lists, certificados de origen",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-con-ingles/librilla/3158836/",
+            "employer": "ANANDA GESTION ETT"
+          }
+        ]
+      },
+      {
+        "name": "Seguir expedientes y embarques de inicio a fin",
+        "ads": 21,
+        "automatable": "partly",
+        "family": "follow_up",
+        "quotes": [
+          {
+            "quote": "controlando plazos y resolviendo posibles incidencias",
+            "url": "https://es.talent.com/view?id=650363575859029718",
+            "employer": "COTRANSA"
+          },
+          {
+            "quote": "Gestión y seguimiento de operaciones de transporte nacional e internacional",
+            "url": "https://es.talent.com/view?id=642678985370707473",
+            "employer": "Adecco"
+          },
+          {
+            "quote": "Seguimiento de embarques y cargas",
+            "url": "https://es.talent.com/view?id=650300547814659089",
+            "employer": "Empresa Confidencial"
+          },
+          {
+            "quote": "Seguimiento interno, y con clientes y proveedores",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-con-ingles-zona-franca/barcelona/3211976/",
+            "employer": "GRUPO CRIT"
+          }
+        ]
+      },
+      {
+        "name": "Vigilar normativa y controlar cumplimiento de procedimientos",
+        "ads": 17,
+        "automatable": "partly",
+        "family": "knowledge",
+        "quotes": [
+          {
+            "quote": "Actualización de procedimientos aduaneros",
+            "url": "https://es.talent.com/view?id=643883965760351015",
+            "employer": "Iberia"
+          },
+          {
+            "quote": "Monitor developments in Spanish and EU customs legislation and ensure relevant procedures are updated accordingly.",
+            "url": "https://es.talent.com/view?id=647485482357558548",
+            "employer": "Customs Wise España, S.L."
+          },
+          {
+            "quote": "Asegurar la correcta ejecución, mantenimiento y control documental de los procedimientos",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/tecnicoa-aduanas/aguimes/3213651/",
+            "employer": "EULEN Flexiplan"
+          },
+          {
+            "quote": "Actualizar los procedimientos internos en materia aduanera y de cumplimiento",
+            "url": "https://es.talent.com/view?id=650234935650161681",
+            "employer": "CACESA tech&logistics"
+          }
+        ]
+      },
+      {
+        "name": "Facturar, controlar costes y gestionar cobros",
+        "ads": 15,
+        "automatable": "partly",
+        "family": "documents",
+        "quotes": [
+          {
+            "quote": "tareas administrativas asociadas a la facturación y a la provisión de costes",
+            "url": "https://es.talent.com/view?id=650300530520822801",
+            "employer": "Veteris Jobs"
+          },
+          {
+            "quote": "Manejar remesas, créditos documentarios (cartas de crédito) y dar seguimiento a cobros",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-con-ingles/librilla/3158836/",
+            "employer": "ANANDA GESTION ETT"
+          },
+          {
+            "quote": "ayuda en la conciliación de cuentas",
+            "url": "https://es.talent.com/view?id=648595984884629747",
+            "employer": "Grupo Arola"
+          },
+          {
+            "quote": "Facturación a departamentos internos de la compañía y clientes externos.",
+            "url": "https://es.talent.com/view?id=648677145732844621",
+            "employer": "Jobbydoo"
+          }
+        ]
+      },
+      {
+        "name": "Atender consultas y estado de envíos de clientes",
+        "ads": 14,
+        "automatable": "partly",
+        "family": "support",
+        "quotes": [
+          {
+            "quote": "Support clients with customs-related queries and provide appropriate solutions.",
+            "url": "https://es.talent.com/view?id=647485482357558548",
+            "employer": "Customs Wise España, S.L."
+          },
+          {
+            "quote": "manteniendo informados sobre el estado de los embarques",
+            "url": "https://es.talent.com/view?id=650363575859029718",
+            "employer": "COTRANSA"
+          },
+          {
+            "quote": "Atención y soporte al cliente",
+            "url": "https://es.talent.com/view?id=650300547814659089",
+            "employer": "Empresa Confidencial"
+          },
+          {
+            "quote": "Actualización de la información al cliente",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-con-ingles-zona-franca/barcelona/3211976/",
+            "employer": "GRUPO CRIT"
+          }
+        ]
+      },
+      {
+        "name": "Clasificar mercancías y calcular aranceles e impuestos",
+        "ads": 13,
+        "automatable": "partly",
+        "family": "knowledge",
+        "quotes": [
+          {
+            "quote": "Calcular y gestionar los aranceles, el IVA y otros impuestos asociados a las operaciones comerciales.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/profesional-de-comercio-internacional-y-aduanas/jaen/3207346/",
+            "employer": "IMAN TEMPORING ETT, S.L."
+          },
+          {
+            "quote": "Resolución de consultas sobre partidas arancelarias, derechos anti-dumping e IVA.",
+            "url": "https://es.talent.com/view?id=648677145732844621",
+            "employer": "Jobbydoo"
+          },
+          {
+            "quote": "Determinar la clasificación correcta y el valor imponible del producto",
+            "url": "https://es.talent.com/view?id=627775625278194689",
+            "employer": "ALS Customs Services GmbH"
+          },
+          {
+            "quote": "Calculate applicable duties, VAT, and other taxes",
+            "url": "https://es.talent.com/view?id=649998406649784022",
+            "employer": "OVRSEA"
+          }
+        ]
+      },
+      {
+        "name": "Gestionar documentación de transporte e Incoterms",
+        "ads": 13,
+        "automatable": "partly",
+        "family": "documents",
+        "quotes": [
+          {
+            "quote": "asociada a la operativa.",
+            "url": "https://es.talent.com/view?id=650363575859029718",
+            "employer": "COTRANSA"
+          },
+          {
+            "quote": "Gestión documental y administrativo/a de expediciones.",
+            "url": "https://es.talent.com/view?id=642678985370707473",
+            "employer": "Adecco"
+          },
+          {
+            "quote": "documentación aérea asociada a la operativa.",
+            "url": "https://es.talent.com/view?id=650300547814659089",
+            "employer": "Empresa Confidencial"
+          },
+          {
+            "quote": "Control de listas de carga, etiquetado, albaranes y documentación aduanera",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/coordinadora-de-trafico-y-logistica-disponente-automocion-jitjis/teruel/3188474/",
+            "employer": "EULEN Flexiplán"
+          }
+        ]
+      },
+      {
+        "name": "Contratar transporte, negociar tarifas y planificar rutas",
+        "ads": 11,
+        "automatable": "partly",
+        "family": "follow_up",
+        "quotes": [
+          {
+            "quote": "coordinación y el control de las mercancías del cliente a lo largo de todas las etapas del transporte",
+            "url": "https://es.talent.com/view?id=650300530520822801",
+            "employer": "Veteris Jobs"
+          },
+          {
+            "quote": "Gestión diaria de cargas y optimización de rutas de transporte nacional e internacional",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/coordinadora-de-trafico-y-logistica-disponente-automocion-jitjis/teruel/3188474/",
+            "employer": "EULEN Flexiplán"
+          },
+          {
+            "quote": "Capacidad para localizar cargas, negociar con transportistas subcontratados",
+            "url": "https://es.talent.com/view?id=650234897581544465",
+            "employer": "Alianza Logistics"
+          },
+          {
+            "quote": "te encargarás de la coordinación diaria entre nuestros clientes, almacenes y proveedores de transporte",
+            "url": "https://es.talent.com/view?id=632352086801127045",
+            "employer": "Tamdis"
+          }
+        ]
+      },
+      {
+        "name": "Responder requerimientos e investigar incidencias aduaneras",
+        "ads": 10,
+        "automatable": "partly",
+        "family": "follow_up",
+        "quotes": [
+          {
+            "quote": "Contestación a los requerimientos de la Agencia Tributaria",
+            "url": "https://es.talent.com/view?id=643883965760351015",
+            "employer": "Iberia"
+          },
+          {
+            "quote": "Identify, investigate and resolve customs-related issues and discrepancies.",
+            "url": "https://es.talent.com/view?id=647485482357558548",
+            "employer": "Customs Wise España, S.L."
+          },
+          {
+            "quote": "Tramitar y atender los requerimientos de despachos en curso.",
+            "url": "https://es.talent.com/view?id=627775625278194689",
+            "employer": "ALS Customs Services GmbH"
+          },
+          {
+            "quote": "Seguimiento de expedientes y resolución de incidencias en el despacho aduanero.",
+            "url": "https://es.talent.com/view?id=644077888002337575",
+            "employer": "ANTICA ADUANAS, SL"
+          }
+        ]
+      },
+      {
+        "name": "Gestionar despachos en terminales y organismos de control",
+        "ads": 10,
+        "automatable": "partly",
+        "family": "follow_up",
+        "quotes": [
+          {
+            "quote": "Gestionar solicitudes ante el SOIVRE, Sanidad Exterior, Sanidad Animal/Vegetal y Farmacia",
+            "url": "https://es.talent.com/view?id=617322150870127269",
+            "employer": "SEUR"
+          },
+          {
+            "quote": "Tramitación de documentos con agencias de mensajería correspondientes y organismos públicos.",
+            "url": "https://es.talent.com/view?id=648677145732844621",
+            "employer": "Jobbydoo"
+          },
+          {
+            "quote": "Manage customs files within relevant port community systems",
+            "url": "https://es.talent.com/view?id=649998406649784022",
+            "employer": "OVRSEA"
+          },
+          {
+            "quote": "Tramitación de documentos con agencias de mensajería correspondientes y organismos públicos.",
+            "url": "https://es.talent.com/view?id=548301952526848281",
+            "employer": "Adecco"
+          }
+        ]
+      },
+      {
+        "name": "Gestionar pedidos, reservas y órdenes de transporte",
+        "ads": 10,
+        "automatable": "yes",
+        "family": "systems",
+        "quotes": [
+          {
+            "quote": "Ejecutar reservas en el ERP corporativo",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/tecnicoa-aduanas/aguimes/3213651/",
+            "employer": "EULEN Flexiplan"
+          },
+          {
+            "quote": "Controlar y supervisar los pedidos desde que se reciben hasta la entrega",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-con-ingles/librilla/3158836/",
+            "employer": "ANANDA GESTION ETT"
+          },
+          {
+            "quote": "Monitorización de pedidos en sistemas internos y portales de clientes",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/coordinadora-de-trafico-y-logistica-disponente-automocion-jitjis/teruel/3188474/",
+            "employer": "EULEN Flexiplán"
+          },
+          {
+            "quote": "Gestión de pedidos internacionales, cartas de porte, aduanas, cartas de crédito, proformas, transporte internacional",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-comercio-internacional/almussafes/3200681/",
+            "employer": "IMAN TEMPORING ETT, S.L."
+          }
+        ]
+      },
+      {
+        "name": "Elaborar KPIs, informes y análisis de costes operativos",
+        "ads": 10,
+        "automatable": "partly",
+        "family": "systems",
+        "quotes": [
+          {
+            "quote": "elaboración de estadísticas/evaluaciones de operativa",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/tecnicoa-aduanas/aguimes/3213651/",
+            "employer": "EULEN Flexiplan"
+          },
+          {
+            "quote": "Elaboración de informes y análisis de datos mediante Excel avanzado.",
+            "url": "https://es.talent.com/view?id=642678985370707473",
+            "employer": "Adecco"
+          },
+          {
+            "quote": "Elaborar informes e indicadores de cumplimiento y riesgos",
+            "url": "https://es.talent.com/view?id=650234935650161681",
+            "employer": "CACESA tech&logistics"
+          },
+          {
+            "quote": "Elaboración y seguimiento de KPIs logísticos",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/coordinadora-de-trafico-y-logistica-disponente-automocion-jitjis/teruel/3188474/",
+            "employer": "EULEN Flexiplán"
+          }
+        ]
+      },
+      {
+        "name": "Registrar datos en ERP y custodiar documentación aduanera",
+        "ads": 10,
+        "automatable": "yes",
+        "family": "systems",
+        "quotes": [
+          {
+            "quote": "Actualización y mantenimiento de información en ERP y otros sistemas de gestión.",
+            "url": "https://es.talent.com/view?id=642678985370707473",
+            "employer": "Adecco"
+          },
+          {
+            "quote": "realizar inventarios periódicos y asegurar la integridad del registro de material",
+            "url": "https://es.talent.com/view?id=629360511226027508",
+            "employer": "TARMAC Aerosave"
+          },
+          {
+            "quote": "Traspasar a archivo digital las declaraciones presentadas ante la AEAT.",
+            "url": "https://es.talent.com/view?id=627775625278194689",
+            "employer": "ALS Customs Services GmbH"
+          },
+          {
+            "quote": "actualización de existencias y reporte de discrepancias",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/auxiliar-administrativoa-sector-logistica-zona-manises/manises/3194461/",
+            "employer": "EULEN Flexiplán"
+          }
+        ]
+      },
+      {
+        "name": "Preparar cotizaciones y apoyar a Ventas en ofertas",
+        "ads": 5,
+        "automatable": "partly",
+        "family": "systems",
+        "quotes": [
+          {
+            "quote": "Colaboración en la preparación de informes de ventas y análisis de mercado.",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/comercial-back-office-terrestre/barcelona/3189341/",
+            "employer": "EULEN Flexiplán"
+          },
+          {
+            "quote": "Mantener actualizada la información de clientes y proveedores",
+            "url": "https://www.infoempleo.com/ofertasdetrabajo/administrativoa-con-ingles/librilla/3158836/",
+            "employer": "ANANDA GESTION ETT"
+          },
+          {
+            "quote": "apoyará a Ventas en propuestas y diseño de soluciones",
+            "url": "https://es.talent.com/view?id=650017004697097233",
+            "employer": "DHL Group"
+          },
+          {
+            "quote": "Prestar apoyo en cotizaciones y facturación.",
+            "url": "https://es.talent.com/view?id=641491465803206540",
+            "employer": "Cotransa Group"
+          }
+        ]
+      },
+      {
+        "name": "Revisar y corregir declaraciones aduaneras y sumarias",
+        "ads": 4,
+        "automatable": "partly",
+        "family": "documents",
+        "quotes": [
+          {
+            "quote": "Control de la ultimación de las declaraciones de exportación y gestión de las incidencias derivadas",
+            "url": "https://es.talent.com/view?id=643883965760351015",
+            "employer": "Iberia"
+          },
+          {
+            "quote": "Identificar errores y patrones de incumplimiento",
+            "url": "https://es.talent.com/view?id=650234935650161681",
+            "employer": "CACESA tech&logistics"
+          },
+          {
+            "quote": "La persona incorporada controlará declaraciones aduaneras",
+            "url": "https://es.talent.com/view?id=650363558936127190",
+            "employer": "CACESA Tech&logistics"
+          },
+          {
+            "quote": "Verificar la correcta ultimación de DUAS y tránsitos",
+            "url": "https://es.talent.com/view?id=617322150870127269",
+            "employer": "SEUR"
+          }
+        ]
+      },
+      {
+        "name": "Gestionar garantías, autorizaciones y expedientes T1",
+        "ads": 2,
+        "automatable": "partly",
+        "family": "follow_up",
+        "quotes": [
+          {
+            "quote": "Control de las garantías aduaneras",
+            "url": "https://es.talent.com/view?id=643883965760351015",
+            "employer": "Iberia"
+          },
+          {
+            "quote": "preparar y tramitar expedientes de llegada de aeronaves bajo control aduanero",
+            "url": "https://es.talent.com/view?id=629360511226027508",
+            "employer": "TARMAC Aerosave"
+          }
+        ]
+      }
+    ],
+    "hiring": [
+      {
+        "employer": "Grupo Arola",
+        "company_id": 325,
+        "title": "Administrativo",
+        "place": "Barcelona",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=648595984884629747",
+        "software": [],
+        "tasks": [
+          "Verificar y gestionar facturas en plataformas"
+        ]
+      },
+      {
+        "employer": "ARQUIMEA",
+        "company_id": null,
+        "title": "Técnico/a de Transporte nacional, internacional y Aduanas.",
+        "place": "Torrejón de Ardoz, Madrid",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=637279057465051221",
+        "software": [
+          "Excel",
+          "NetSuite"
+        ],
+        "tasks": [
+          "Realizar el seguimiento completo de las expediciones",
+          "Revisar CMR, AWB, B/L, certificados y justificantes de entrega",
+          "Revisar y tramitar facturas de transportistas, transitarios y aduanas",
+          "Comprobar que importes facturados coinciden con ofertas contratadas",
+          "Imputar costes de transporte y aduanas a sociedad, pedido o proyecto",
+          "Mantener archivo y trazabilidad documental de cada operación"
+        ]
+      },
+      {
+        "employer": "TARMAC Aerosave",
+        "company_id": null,
+        "title": "Técnico Aduanas",
+        "place": "Teruel (Teruel)",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=629360511226027508",
+        "software": [],
+        "tasks": [
+          "Cumplimentar y actualizar tablas de control de despachos y T1",
+          "Introducir y mantener datos en el ERP",
+          "Archivar y custodiar la documentación aduanera y logística",
+          "Realizar inventarios periódicos del Depósito Aduanero"
+        ]
+      },
+      {
+        "employer": "ALS Customs Services GmbH",
+        "company_id": null,
+        "title": "Despachante de Aduanas",
+        "place": "El Prat de Llobregat, Barcelona",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=627775625278194689",
+        "software": [],
+        "tasks": [
+          "Abrir expedientes de encargo introduciendo datos en el sistema",
+          "Presentar el D.U.A. por conexión de red para su registro",
+          "Archivar digitalmente las declaraciones presentadas ante la AEAT"
+        ]
+      },
+      {
+        "employer": "BERGÉ",
+        "company_id": null,
+        "title": "TÉCNICO DE FACTURACIÓN OPERATIVA",
+        "place": "Madrid, Madrid",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=648705107651526899",
+        "software": [
+          "SAP",
+          "Fullstep",
+          "Transkal",
+          "Microsoft Office 365"
+        ],
+        "tasks": [
+          "Tramitar pedidos de venta, compras y entradas de mercancía",
+          "Gestionar pedidos en Fullstep y herramientas asociadas",
+          "Realizar seguimiento y control de cobros"
+        ]
+      },
+      {
+        "employer": "stefinfo (STEF)",
+        "company_id": null,
+        "title": "COORDINADOR/A TRAFICO LOCAL H/M",
+        "place": "Torrejón de Ardoz, Madrid",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=649963888173192209",
+        "software": [
+          "STT"
+        ],
+        "tasks": [
+          "Alta y actualización de tarifas en STT",
+          "Gestión y control de documentación de proveedores",
+          "Solicitud y seguimiento de registros de temperatura"
+        ]
+      },
+      {
+        "employer": "Iberia",
+        "company_id": null,
+        "title": "Administrativo de Aduanas",
+        "place": "España",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=643883965760351015",
+        "software": [],
+        "tasks": [
+          "Controlar las garantías aduaneras",
+          "Controlar las sumarias y G4 del ADT de Iberia"
+        ]
+      },
+      {
+        "employer": "SEUR",
+        "company_id": null,
+        "title": "TÉCNICO/A ADUANAS",
+        "place": "Coslada, Madrid",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=617322150870127269",
+        "software": [],
+        "tasks": [
+          "Revisar documentación de envíos: facturas, certificados de origen, licencias",
+          "Verificar la correcta cumplimentación de DUAs y tránsitos"
+        ]
+      },
+      {
+        "employer": "OVRSEA",
+        "company_id": null,
+        "title": "Customs Broker (Representante Aduanero/a) - Spain (Barcelona)",
+        "place": "Barcelona",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=649998406649784022",
+        "software": [],
+        "tasks": [
+          "Presentar declaraciones de importación, exportación y tránsito",
+          "Gestionar expedientes aduaneros en sistemas de comunidad portuaria"
+        ]
+      },
+      {
+        "employer": "La Casa de las Carcasas",
+        "company_id": null,
+        "title": "Especialista En Importaciones Y Aduanas",
+        "place": "Jaraíz de la Vera (Cáceres)",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=649752145586951867",
+        "software": [
+          "Excel"
+        ],
+        "tasks": [
+          "Revisar y validar la documentación para los despachos de importación",
+          "Crear indicadores para evaluar el rendimiento de operaciones internacionales"
+        ]
+      },
+      {
+        "employer": "Angulas Aguinaga",
+        "company_id": null,
+        "title": "Gestor Import/Export",
+        "place": "Irura, Guipúzcoa",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=648997406519725133",
+        "software": [],
+        "tasks": [
+          "Supervisar tránsitos y actualizar fechas de llegada de mercancías",
+          "Mantener actualizada la información de pedidos y embarques en sistemas"
+        ]
+      },
+      {
+        "employer": "Mercadis",
+        "company_id": null,
+        "title": "Administrativo de almacenamiento y recepción-",
+        "place": "Madrid, Madrid",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=641491430431461260",
+        "software": [],
+        "tasks": [
+          "Grabar y gestionar datos de mercancías",
+          "Registrar entradas y salidas de mercancía"
+        ]
+      },
+      {
+        "employer": "Customs Wise España, S.L.",
+        "company_id": null,
+        "title": "Representante Aduanero",
+        "place": "Algeciras, Cádiz",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=647485482357558548",
+        "software": [],
+        "tasks": [
+          "Mantener registros aduaneros y documentación actualizados"
+        ]
+      },
+      {
+        "employer": "Cotransa Group",
+        "company_id": null,
+        "title": "Operativo marítimo exportación Cotransa Madrid",
+        "place": "Madrid",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=641491465803206540",
+        "software": [],
+        "tasks": [
+          "Seguir los tráficos y cargas asignadas"
+        ]
+      },
+      {
+        "employer": "Madeinbucanera",
+        "company_id": null,
+        "title": "BUC-246 OPERATIVO TRÁFICO MARÍTIMO ENTREGAS FCL",
+        "place": "Valencia, Valencia",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=627075496914584080",
+        "software": [
+          "Portic"
+        ],
+        "tasks": [
+          "Consultar estado de buques y contenedores en Valencia Port y Portic"
+        ]
+      },
+      {
+        "employer": "TRANSPED",
+        "company_id": null,
+        "title": "Customer service importacion marítima internacional",
+        "place": "Valencia (Valencia)",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=650300571019514897",
+        "software": [],
+        "tasks": [
+          "Abrir expedientes de importación marítima"
+        ]
+      },
+      {
+        "employer": "Avion Base Cargo Partners",
+        "company_id": null,
+        "title": "Operativa/o trafico import-export maritimo",
+        "place": "Barcelona",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=650363576480048854",
+        "software": [],
+        "tasks": [
+          "Seguir embarques y llegadas y actualizar sistemas internos"
+        ]
+      },
+      {
+        "employer": "Plaza Forwarding",
+        "company_id": null,
+        "title": "Técnico de Aduanas - Coslada, Madrid",
+        "place": "Coslada, Madrid",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=641140497210540971",
+        "software": [
+          "Excel"
+        ],
+        "tasks": [
+          "Revisión de facturas, packing lists y certificados de origen"
+        ]
+      },
+      {
+        "employer": "DHL Global Forwarding Spain, S.L.",
+        "company_id": null,
+        "title": "Especialista En Aduanas (Importación) – Remoto 20%",
+        "place": "Madrid, Madrid",
+        "posted": null,
+        "url": "https://es.talent.com/view?id=647261767448069492",
+        "software": [],
+        "tasks": [
+          "Preparar y tramitar la documentación para despacho aduanero"
+        ]
+      }
+    ]
+  },
+  "pages": 8,
+  "unread": [
+    "https://www.capterra.es/software/197744/visual-trans"
+  ]
+}

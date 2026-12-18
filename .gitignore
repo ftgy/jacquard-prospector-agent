@@ -23,6 +23,9 @@ populate.log
 draft_queued.log
 .draft_queued.lock
 
+# Paid search results kept between runs of scripts/niche_pains.py
+pain_runs/
+
 # Editor / IDE
 .idea/
 .vscode/

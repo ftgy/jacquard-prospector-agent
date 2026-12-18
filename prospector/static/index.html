@@ -534,15 +534,44 @@
   .guide .gsum { font-size: 13px; margin: 0 0 12px; }
   .gsec { border-top: 1px solid var(--hairline-2); padding: 8px 0; }
   .gsec > summary { font-weight: 650; cursor: pointer; }
-  .guide .say { margin: 8px 0; padding: 8px 11px; border-left: 3px solid var(--accent); font-size: 13.5px;
+  .guide .say, .jobs .say { margin: 8px 0; padding: 8px 11px; border-left: 3px solid var(--accent); font-size: 13.5px;
     background: color-mix(in srgb, var(--accent) 7%, var(--surface)); border-radius: 0 7px 7px 0; }
   .guide .slot { color: var(--tier-c); font-weight: 600; }
-  .guide .gnote { font-size: 12.5px; color: var(--ink-2); margin: 8px 0; }
-  .guide h5 { font-size: 12.5px; margin: 8px 0 2px; }
-  .guide ul { margin: 6px 0; padding-left: 18px; font-size: 13px; }
-  .guide li { margin: 3px 0; }
+  .guide .gnote, .jobs .gnote { font-size: 12.5px; color: var(--ink-2); margin: 8px 0; }
+  .guide h5, .jobs h5 { font-size: 12.5px; margin: 8px 0 2px; }
+  .guide ul, .jobs ul { margin: 6px 0; padding-left: 18px; font-size: 13px; }
+  .guide li, .jobs li { margin: 3px 0; }
   .objection { margin: 6px 0; }
   .objection > summary { cursor: pointer; font-size: 13px; }
+  .side-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+  .side-tabs[hidden] { display: none; }
+  .ptags { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 2px 0 0 16px; }
+  .guide .quote, .jobs .quote { font-size: 12.5px; color: var(--ink-2); margin: 6px 0; overflow-wrap: anywhere; }
+  .guide .quote a, .jobs .quote a { white-space: nowrap; }
+  /* job-ads tab */
+  .jobs .stats { grid-template-columns: repeat(5, 1fr); margin-bottom: 16px; }
+  .jobs .stat .v { font-size: 22px; }
+  .jobs .stat.yes .v { color: var(--tier-a); } .jobs .stat.part .v { color: var(--tier-c); }
+  .jobs .jtask { border-top: 1px solid var(--hairline-2); padding: 9px 0; }
+  .jobs .jtask:first-of-type { border-top: 0; }
+  .jobs .jtask > summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+  .jobs .jtask .ptags { margin-left: 16px; }
+  .jobs .how { margin: 8px 0; font-size: 13.5px; }
+  .jobs .jlegend { font-size: 12.5px; color: var(--ink-2); margin: 0 0 12px; }
+  .jobs .jlegend b { font-weight: 600; }
+  .jobs .knobs { display: grid; grid-template-columns: 1fr auto; gap: 8px 10px; align-items: center;
+    font-size: 13px; color: var(--ink-2); margin-bottom: 10px; }
+  .jobs .knobs input[type=number] { width: 84px; }
+  .jobs .knobs-text label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 3px; }
+  .jobs .knobs-text textarea { width: 100%; min-height: 58px; resize: vertical; font: inherit; font-size: 13px;
+    color: var(--ink); background: var(--surface-2); border: 1px solid var(--hairline); border-radius: 8px; padding: 7px 10px; }
+  .jobs .run-btn { width: 100%; margin-top: 12px; justify-content: center; }
+  .jobs .jlog { font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); white-space: pre-wrap;
+    overflow-wrap: anywhere; margin: 10px 0 0; max-height: 220px; overflow: auto; }
+  .jobs .jlog:empty { display: none; }
+  .jobs .jerr { color: var(--tier-d); font-size: 13px; margin: 10px 0 0; }
+  .jobs .jerr:empty { display: none; }
+  @media (max-width: 900px) { .jobs .stats { grid-template-columns: 1fr 1fr; } }
   .calls-empty { font-size: 13px; color: var(--muted); padding: 14px 2px; margin: 0; }
   .archived-note { font-size: 13px; color: var(--ink-2); margin: 0 0 14px; }
   @media (max-width: 900px) {
@@ -579,6 +608,7 @@
     <nav class="tabs" id="tabs">
       <button data-tab="niches">Nichos</button>
       <button data-tab="research">Investigación</button>
+      <button data-tab="jobs">Ofertas de empleo</button>
       <button data-tab="outreach">Contacto</button>
     </nav>
     <button class="budget" id="budget" hidden></button>
@@ -664,7 +694,46 @@
     </div>
   </section>
 
-  <!-- Tab 3: Outreach -->
+  <!-- Tab 3: Job ads — per niche, what employers pay people to do by hand, and what an agent could take over -->
+  <section class="tabpane jobs" id="pane-jobs">
+    <div class="calls-bar">
+      <label for="j-niche">Nicho</label>
+      <select id="j-niche"></select>
+      <span class="calls-count" id="j-count"></span>
+    </div>
+    <div class="calls-grid">
+      <div>
+        <section class="stats" id="j-stats" aria-label="Resumen de las ofertas"></section>
+        <div class="panel">
+          <h2>Qué piden las ofertas y qué puede hacer un agente</h2>
+          <p class="jlegend"><b>Entre programas</b>: el trabajo llega de fuera del programa de la empresa (correo, PDF, WhatsApp, el portal de otro). El asistente de IA de un programa no lo ve hasta que alguien lo teclea. <b>Dentro del programa</b>: los datos ya están en su programa, y es ahí donde su asistente llegará primero.</p>
+          <div id="j-tasks"></div>
+        </div>
+        <div id="j-more"></div>
+      </div>
+      <aside class="panel guide">
+        <h2>Analizar ofertas</h2>
+        <div class="knobs">
+          <label for="j-usd">Tope de gasto de esta pasada ($)</label><input type="number" id="j-usd" value="1" min="0.1" max="20" step="0.1">
+          <label for="j-ads">Ofertas nuevas que leer</label><input type="number" id="j-ads" value="60" min="0" max="400" step="10">
+          <label for="j-terms">Búsquedas nuevas que propone la IA</label><input type="number" id="j-terms" value="5" min="0" max="20">
+          <label for="j-pages">Páginas de resultados por búsqueda</label><input type="number" id="j-pages" value="1" min="1" max="3">
+        </div>
+        <div class="knobs-text">
+          <label for="j-manual">Búsquedas tuyas, una por línea (opcional)</label>
+          <textarea id="j-manual" placeholder="comercial interno material eléctrico"></textarea>
+          <label for="j-urls">Páginas de los programas del sector, una por línea (opcional)</label>
+          <textarea id="j-urls" placeholder="https://…"></textarea>
+        </div>
+        <button class="icon-btn primary run-btn" id="j-run">▶ Analizar ofertas</button>
+        <div class="run-hint">Las ofertas y páginas ya leídas no se vuelven a pagar. Con 0 ofertas nuevas solo vuelve a decidir con lo que ya hay. Las páginas de programas sirven para saber qué tareas ya anuncian.</div>
+        <p class="jerr" id="j-err"></p>
+        <pre class="jlog" id="j-log"></pre>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Tab 4: Outreach -->
   <section class="tabpane" id="pane-outreach">
     <div class="subtabs" id="o-subtabs">
       <button class="chip" data-sub="calls">Llamadas</button>
@@ -686,7 +755,14 @@
           <h2>Empresas</h2>
           <div id="c-companies"></div>
         </div>
-        <aside class="panel guide" id="c-guide"></aside>
+        <aside class="panel guide">
+          <div class="side-tabs" id="c-side" role="tablist" hidden>
+            <button class="chip on" role="tab" data-side="guide" aria-selected="true">Guía</button>
+            <button class="chip" role="tab" data-side="pains" aria-selected="false">Problemas del nicho</button>
+          </div>
+          <div id="c-guide"></div>
+          <div id="c-pains" hidden></div>
+        </aside>
       </div>
     </div>
 
@@ -834,6 +910,8 @@ function switchTab(tab){
     loadStats(); loadGroups(tab);
   } else if (tab === "rstats"){
     loadStats();
+  } else if (tab === "jobs"){
+    loadJobs();
   } else if (tab === "outreach"){
     loadCalls();
     loadOutreach();   // the archived Sent and Statistics views
@@ -892,7 +970,19 @@ async function loadNiche(id){
   const host = $("#c-companies"); host.innerHTML = "";
   d.companies.forEach(c => host.appendChild(callRow(c)));
   renderGuide(d.guide);
+  renderPains(d.pains);
 }
+
+// The right-hand column shows the call guide or the niche's problem sheet.
+function showSide(side){
+  document.querySelectorAll("#c-side button").forEach(b => {
+    const on = b.dataset.side === side;
+    b.classList.toggle("on", on); b.setAttribute("aria-selected", on);
+  });
+  $("#c-guide").hidden = side !== "guide";
+  $("#c-pains").hidden = side !== "pains";
+}
+document.querySelectorAll("#c-side button").forEach(b => b.onclick = () => showSide(b.dataset.side));
 
 function phoneCell(c){
   const cell = el("div", "crow-phone");
@@ -919,6 +1009,7 @@ function phoneCell(c){
   if (c.phone_status === "confirmed") tags.appendChild(el("span", "ctag ok", "✓ en su web"));
   if (c.phone_status === "unconfirmed") tags.appendChild(el("span", "ctag warn", "sin confirmar"));
   if (c.emailed) tags.appendChild(el("span", "ctag", "correo enviado"));
+  if (c.hiring) tags.appendChild(el("span", "ctag ok", "contratando"));
   if (tags.children.length) cell.appendChild(tags);
   return cell;
 }
@@ -952,6 +1043,8 @@ function callRow(c){
 function callCard(c, onNote){
   const card = el("div", "crow-card");
   const field = (k, v) => { if (v) card.append(el("div", "k", esc(k)), el("p", null, esc(v))); };
+  if (c.hiring) card.append(el("div", "k", "Están contratando"),
+    quoteLine([c.hiring.title, c.hiring.place].filter(Boolean).join(", "), c.hiring.url));
   field("Por qué llamarles", c.angle);
   field("Problema probable", c.pain?.pain);
   field("Señal a comprobar", c.signal);
@@ -996,6 +1089,222 @@ function renderGuide(g){
     s.blocks.forEach(b => d.appendChild(guideBlock(b)));
     host.appendChild(d);
   }
+}
+
+// The niche's problem sheet (prospector/pains.py): what to raise, and the proof.
+const EVIDENCE = { strong: ["ok", "varias fuentes"], some: ["warn", "una o dos fuentes"], guess: ["stop", "sin fuentes"] };
+const FAMILY = { documents: "documentos", systems: "conectar programas", follow_up: "seguimiento",
+                 research: "investigación", support: "atención al cliente", knowledge: "conocimiento" };
+
+// A quote from the web with a link to where it was found (http(s) only).
+function quoteLine(text, url, who){
+  let host = "";
+  try { const u = new URL(url); if (/^https?:$/.test(u.protocol)) host = u.hostname.replace(/^www\./, ""); } catch {}
+  const p = el("p", "quote", `«${esc(text)}»${who ? " " + esc(who.replace(/\.$/, "")) + "." : ""} `);
+  if (host){
+    const a = el("a", null, esc(host) + " ↗");
+    a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+    p.appendChild(a);
+  }
+  return p;
+}
+
+function problemBlock(p, companies){
+  const d = el("details", "gsec"), [cls, label] = EVIDENCE[p.evidence] || EVIDENCE.guess;
+  const covered = [...new Set(p.solved_by.map(f => f.software).filter(Boolean))];
+  const tags = [`<span class="ctag ${cls}">${label}</span>`];
+  if (p.ads) tags.push(`<span class="ctag">${plural(p.ads, "oferta lo pide", "ofertas lo piden")}</span>`);
+  if (p.solved_by.length) tags.push(`<span class="ctag stop">ya lo anuncia ${esc(covered.join(", ") || "un programa")}</span>`);
+  d.appendChild(el("summary", null, `${esc(p.title)}<div class="ptags">${tags.join("")}</div>`));
+  d.appendChild(el("blockquote", "say", esc(`${p.scene} ${p.question}`)));
+  d.append(el("h5", null, "Para saber si su programa ya lo hace"), el("blockquote", "say", esc(p.gap_question)));
+  if (p.solved_by.length){
+    d.appendChild(el("h5", null, "Lo que dicen que ya hace un programa"));
+    p.solved_by.forEach(f => d.appendChild(quoteLine(f.quote, f.url, f.software)));
+  }
+  d.appendChild(el("h5", null, "Pruebas"));
+  p.ad_quotes.forEach(q => d.appendChild(quoteLine(q.quote, q.url, q.employer)));
+  p.proof.forEach(f => d.appendChild(quoteLine(f.quote, f.url)));
+  if (!p.ad_quotes.length && !p.proof.length)
+    d.appendChild(el("p", "gnote", "Ninguna todavía: es una deducción de la IA. Pregúntalo, no lo afirmes."));
+  if (p.companies.length) d.appendChild(el("p", "gnote",
+    `La IA lo supone en ${p.companies.length} de ${companies} empresas investigadas.`));
+  return d;
+}
+
+function renderPains(s){
+  const host = $("#c-pains"); host.innerHTML = "";
+  $("#c-side").hidden = !s;
+  if (!s) return showSide("guide");
+  host.appendChild(el("h2", null, "Problemas del nicho"));
+  host.appendChild(el("p", "gbasis", esc(
+    `${plural(s.jobs.ads, "oferta de empleo", "ofertas de empleo")} y ${plural(s.pages, "página", "páginas")} leídas. Actualizado el ${s.updated}.`)));
+  host.appendChild(el("p", "gnote", "Las citas prueban que alguien hace ese trabajo, no que les moleste. Eso lo sabes preguntando."));
+  s.problems.forEach(p => host.appendChild(problemBlock(p, s.companies)));
+
+  const section = (title, fill) => {
+    const d = el("details", "gsec", `<summary>${esc(title)}</summary>`);
+    fill(d); host.appendChild(d);
+  };
+  if (s.jobs.tasks.length) section("Qué piden las ofertas que se puede automatizar", d => s.jobs.tasks.forEach(t => {
+    const o = el("details", "objection", `<summary>${esc(t.name)}<div class="ptags">
+      <span class="ctag">${t.ads} de ${s.jobs.ads} ofertas</span>
+      <span class="ctag ${t.automatable === "yes" ? "ok" : "warn"}">${t.automatable === "yes" ? "automatizable" : "en parte"}</span>
+      <span class="ctag">${esc(FAMILY[t.family] || "")}</span></div></summary>`);
+    t.quotes.forEach(q => o.appendChild(quoteLine(q.quote, q.url, q.employer)));
+    d.appendChild(o);
+  }));
+  if (s.jobs.hiring.length) section("Quién está contratando para esto", d => {
+    d.appendChild(el("p", "gnote", "Pagan a alguien por un trabajo que se puede automatizar en buena parte."));
+    s.jobs.hiring.forEach(h => {
+      d.appendChild(el("h5", null, esc(h.employer) + (h.company_id ? " <span class='ctag ok'>en tu lista</span>" : "")));
+      d.appendChild(quoteLine([h.title, h.place].filter(Boolean).join(", "), h.url));
+      d.appendChild(el("ul", null, h.tasks.map(t => `<li>${esc(t)}</li>`).join("")));
+    });
+  });
+  if (s.software.length) section("Programas que usan", d => d.appendChild(el("ul", null, s.software.map(x =>
+    `<li><b>${esc(x.name)}</b>: ${esc(x.what)}. ${plural(x.companies, "empresa", "empresas")}${x.ads ? `, ${plural(x.ads, "oferta", "ofertas")}` : ""}</li>`).join(""))));
+  if (s.unread.length) section("Páginas que no se dejaron leer", d => s.unread.forEach(u => d.appendChild(quoteLine("Ábrela tú", u))));
+}
+
+// --- job ads ---
+// One niche at a time: what its job ads ask for, grouped into tasks, each with
+// whether an agent can do it, how, where its input comes from, and whether a
+// program is already said to do it. The run panel on the right analyses more.
+const jobState = { niche: null, poll: null };
+const VERDICT = { yes: ["ok", "lo puede hacer un agente"], partly: ["warn", "un agente lo prepara"], no: ["stop", "necesita una persona"] };
+const WHERE = { between: ["ok", "entre programas"], inside: ["warn", "dentro del programa"], unclear: ["", "no se sabe de dónde llega"] };
+
+$("#j-niche").onchange = e => { jobState.niche = +e.target.value; loadJobNiche(); };
+
+async function loadJobs(){
+  let niches;
+  try { niches = await fetch("/api/jobs/niches").then(r=>r.json()); }
+  catch { toast("No se pudo cargar la lista de nichos."); return; }
+  const select = $("#j-niche"); select.innerHTML = "";
+  for (const n of niches){
+    const opt = el("option", null, esc(n.updated ? `${n.title} · ${plural(n.ads, "oferta", "ofertas")} · ${n.updated}` : `${n.title} · sin analizar`));
+    opt.value = n.id; select.appendChild(opt);
+  }
+  if (!niches.some(n => n.id === jobState.niche)) jobState.niche = niches[0]?.id ?? null;
+  if (jobState.niche == null){ $("#j-tasks").innerHTML = "<p class='calls-empty'>Aún no hay nichos.</p>"; return; }
+  select.value = jobState.niche;
+  loadJobNiche();
+  watchJobRun();
+}
+
+async function loadJobNiche(){
+  const id = jobState.niche;
+  let d;
+  try { d = await fetch("/api/jobs/niches/" + id).then(r=>r.json()); }
+  catch { toast("No se pudo cargar ese nicho."); return; }
+  if (id !== jobState.niche) return;          // the user moved on meanwhile
+  renderJobs(d.sheet);
+}
+
+function jobTask(t, total){
+  const [vc, vl] = VERDICT[t.verdict] || VERDICT.partly, [wc, wl] = WHERE[t.where] || WHERE.unclear;
+  const covered = [...new Set(t.covered_by.map(f => f.software).filter(Boolean))];
+  const tags = [`<span class="ctag">${t.ads} de ${total} ofertas</span>`,
+                `<span class="ctag ${vc}">${vl}</span>`];
+  if (t.verdict !== "no") tags.push(`<span class="ctag ${wc}">${wl}</span>`);
+  if (t.covered_by.length) tags.push(`<span class="ctag stop">ya lo anuncia ${esc(covered.join(", ") || "un programa")}</span>`);
+  const d = el("details", "jtask", `<summary>${esc(t.name)}<div class="ptags">${tags.join("")}</div></summary>`);
+  if (t.how) d.appendChild(el("p", "how", esc(t.how)));
+  if (t.why_not) d.appendChild(el("p", "gnote", "Por qué no: " + esc(t.why_not)));
+  if (t.covered_by.length){
+    d.appendChild(el("h5", null, "Lo que dicen que ya hace un programa"));
+    t.covered_by.forEach(f => d.appendChild(quoteLine(f.quote, f.url, f.software)));
+  }
+  d.appendChild(el("h5", null, "Así lo piden las ofertas"));
+  t.quotes.forEach(q => d.appendChild(quoteLine(q.quote, q.url, q.employer)));
+  return d;
+}
+
+function renderJobs(s){
+  const stats = $("#j-stats"), tasks = $("#j-tasks"), more = $("#j-more");
+  stats.innerHTML = tasks.innerHTML = more.innerHTML = "";
+  if (!s){
+    $("#j-count").textContent = "";
+    stats.hidden = true;
+    tasks.appendChild(el("p", "calls-empty", "Este nicho aún no tiene ofertas analizadas. Pulsa «Analizar ofertas»."));
+    return;
+  }
+  stats.hidden = false;
+  $("#j-count").textContent = `actualizado el ${s.updated} · ${s.spent.toFixed(2)} $ gastados en el nicho`;
+  const count = v => s.tasks.filter(t => t.verdict === v).length;
+  const tile = (k, v, cls = "") => stats.appendChild(el("div", "stat " + cls, `<div class="k">${k}</div><div class="v">${v}</div>`));
+  tile("Ofertas del sector", s.ads.sector);
+  tile("De ETT o selección", s.ads.agencies);
+  tile("Tareas que hace un agente", count("yes"), "yes");
+  tile("Que un agente prepara", count("partly"), "part");
+  tile("Entre programas", s.tasks.filter(t => t.verdict !== "no" && t.where === "between").length);
+  if (!s.tasks.length) tasks.appendChild(el("p", "calls-empty", "Ninguna oferta pide algo que se pueda automatizar, todavía."));
+  s.tasks.forEach(t => tasks.appendChild(jobTask(t, s.ads.sector)));
+  if (!s.features) tasks.appendChild(el("p", "gnote", "No hay páginas de programas leídas: no se sabe qué tareas ya anuncian. Añade alguna a la derecha."));
+
+  const section = (title, fill) => {
+    const p = el("div", "panel"), d = el("details", "gsec", `<summary>${esc(title)}</summary>`);
+    fill(d); p.appendChild(d); more.appendChild(p);
+  };
+  if (s.hiring.length) section(`Quién está contratando para esto (${s.hiring.length})`, d => {
+    d.appendChild(el("p", "gnote", "Empresas que pagan a alguien por trabajo que un agente puede hacer. Las de ETT no salen: no se sabe para quién es."));
+    s.hiring.forEach(h => {
+      d.appendChild(el("h5", null, esc(h.employer) + (h.company_id ? " <span class='ctag ok'>en tu lista</span>" : "")));
+      d.appendChild(quoteLine([h.title, h.place, h.posted].filter(Boolean).join(", "), h.url));
+      d.appendChild(el("ul", null, h.tasks.map(t => `<li>${esc(t)}</li>`).join("")));
+    });
+  });
+  if (s.terms.length) section("Búsquedas hechas", d => d.appendChild(el("ul", null, s.terms.map(t =>
+    `<li>${esc(t.term)}: ${esc(t.result.replace(/(\d+) of (\d+) ads useful/, "$1 de $2 ofertas útiles"))}</li>`).join(""))));
+  if (s.software.length) section("Programas que usan las empresas investigadas", d => d.appendChild(el("ul", null, s.software.map(x =>
+    `<li><b>${esc(x.name)}</b>: ${plural(x.companies, "empresa", "empresas")}${x.core ? " · programa principal" : ""}</li>`).join(""))));
+}
+
+function jobOptions(){
+  const lines = id => $(id).value.split("\n").map(x => x.trim()).filter(Boolean);
+  return { max_usd: +$("#j-usd").value || 1, max_ads: +$("#j-ads").value || 0,
+           job_terms: +$("#j-terms").value || 0, ad_pages: +$("#j-pages").value || 1,
+           terms: lines("#j-manual"), urls: lines("#j-urls") };
+}
+
+$("#j-run").onclick = async () => {
+  if (jobState.niche == null) return;
+  const btn = $("#j-run"); btn.disabled = true; $("#j-err").textContent = "";
+  try {
+    const r = await fetch(`/api/jobs/niches/${jobState.niche}/run`, { method: "POST",
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify(jobOptions()) });
+    if (!r.ok){
+      const e = await r.json().catch(() => ({}));
+      throw new Error(typeof e.detail === "string" ? e.detail : "revisa los valores");
+    }
+    $("#j-manual").value = $("#j-urls").value = "";
+    watchJobRun(true);
+  } catch (e){ $("#j-err").textContent = "No se pudo empezar: " + e.message; btn.disabled = false; }
+};
+
+function drawJobRun(j){
+  const btn = $("#j-run");
+  btn.disabled = !!j.running;
+  btn.textContent = j.running ? `Analizando ${j.niche}…` : "▶ Analizar ofertas";
+  $("#j-log").textContent = (j.log || []).join("\n");
+  $("#j-err").textContent = j.error || "";
+}
+
+function watchJobRun(started = false){
+  clearInterval(jobState.poll);
+  const tick = async () => {
+    let j; try { j = await fetch("/api/jobs/status").then(r=>r.json()); } catch { return; }
+    drawJobRun(j);
+    if (j.running){ started = true; return; }
+    clearInterval(jobState.poll);
+    if (started){
+      if (!j.error) toast("Análisis terminado.");
+      loadJobs();
+    }
+  };
+  tick();
+  jobState.poll = setInterval(tick, 2500);
 }
 
 // --- outreach ---
@@ -2355,7 +2664,7 @@ $("#budget").onclick = () => loadBudget(true);
 const [hTab, hSub] = location.hash.slice(1).split("/");
 switchSub(hTab === "outreach" && ["sent", "stats"].includes(hSub) ? hSub : "calls");
 switchTab(hTab === "research" ? ({ companies: "companies", stats: "rstats" }[hSub] || "niche")
-        : ["niches", "niche", "companies", "outreach"].includes(hTab) ? hTab : "niche");
+        : ["niches", "niche", "companies", "jobs", "outreach"].includes(hTab) ? hTab : "niche");
 // Fill every subtab counter up front, not just the landing view's: load the
 // result lists and outreach lists the view above didn't already fetch.
 for (const v of ["niche", "companies"]) if (v !== state.tab) loadGroups(v);

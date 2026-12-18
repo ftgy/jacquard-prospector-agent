@@ -33,24 +33,29 @@ def get_search_model() -> str:
     return os.environ.get("SEARCH_MODEL", "gemini-3.8-flash")
 
 
-def _openai_client() -> OpenAI:
-    """OpenAI-compatible client. Gemini speaks this shape, not /v1/messages."""
+def _openai_client(http_client=None) -> OpenAI:
+    """OpenAI-compatible client. Gemini speaks this shape, not /v1/messages.
+    `http_client` lets a caller watch the responses (see pains.CostMeter)."""
     base = get_base_url()
     if not base:
         raise RuntimeError(
             "SEARCH_BACKEND=gemini needs ANTHROPIC_BASE_URL (your LiteLLM URL)."
         )
     return OpenAI(base_url=base.rstrip("/") + "/v1",
-                  api_key=os.environ["ANTHROPIC_API_KEY"])
+                  api_key=os.environ["ANTHROPIC_API_KEY"], http_client=http_client)
 
 
-def grounded_search(system: str, ask: str, max_tokens: int = 4000) -> dict:
+def grounded_search(system: str, ask: str, max_tokens: int = 4000,
+                    http_client=None) -> dict:
     """Answer `ask` using live web search. Returns {'text': ..., 'sources': [...]}.
+
+    The proxy bills every Google query the model decides to make (about $0.035
+    each), not the call: a broad question can fan out into dozens. Ask narrowly.
 
     Sources come from the model's citation annotations, so they reflect pages it
     actually consulted rather than anything it invented.
     """
-    client = _openai_client()
+    client = _openai_client(http_client)
     resp = client.chat.completions.create(
         model=get_search_model(),
         messages=[{"role": "system", "content": system},

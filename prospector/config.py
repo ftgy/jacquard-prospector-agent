@@ -63,6 +63,12 @@ def get_model() -> str:
     return os.environ.get("PROSPECT_MODEL", DEFAULT_MODEL)
 
 
+def get_reader_model() -> str:
+    """Model that reads job ads, a bulk job. Falls back to the pipeline model.
+    Override with PROSPECT_READER_MODEL."""
+    return os.environ.get("PROSPECT_READER_MODEL") or get_model()
+
+
 def get_email_model() -> str:
     """Model for the outreach-email draft stage.
 
@@ -262,8 +268,9 @@ def use_native_structured_output() -> bool:
     return not using_proxy()
 
 
-def make_client() -> anthropic.Anthropic:
-    """Build the SDK client, pointed at a proxy if ANTHROPIC_BASE_URL is set."""
+def make_client(http_client=None) -> anthropic.Anthropic:
+    """Build the SDK client, pointed at a proxy if ANTHROPIC_BASE_URL is set.
+    `http_client` lets a caller watch the responses (see pains.CostMeter)."""
     load_env()
     use_system_ca_bundle()
 
@@ -275,7 +282,8 @@ def make_client() -> anthropic.Anthropic:
 
     base_url = get_base_url()
     # A LiteLLM key is a virtual key; the SDK sends it as x-api-key either way.
-    return anthropic.Anthropic(base_url=base_url) if base_url else anthropic.Anthropic()
+    kwargs = {"base_url": base_url} if base_url else {}
+    return anthropic.Anthropic(**kwargs, http_client=http_client)
 
 
 def make_deepseek_client():

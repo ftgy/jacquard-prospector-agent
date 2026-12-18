@@ -116,7 +116,8 @@ The dashboard has three tabs:
 - **Outreach** — phone calls, niche by niche. Pick a niche to see its analyzed
   companies and phone numbers beside that niche's call guide. Open a company for
   the reason to call it and to keep notes. Guides are JSON files in
-  `prospector/guides/`, named after the category.
+  `prospector/guides/`, named after the category. Niches that have been researched
+  (see [Niche problems](#niche-problems)) also show a *Problemas del nicho* sheet.
   **Email sending is archived:** drafting and sending return 410 and auto-queue
   won't start, while the code and the sent history stay. To restore it, set
   `EMAIL_OUTREACH_ENABLED=1` in `.env`, and unhide the To do and Blocked views in
@@ -125,6 +126,56 @@ The dashboard has three tabs:
 Each prospect row opens a detail drawer (pain points → agent solutions, buying
 signals, sources). Runs stream their results into their group as each company
 finishes. Both light and dark themes.
+
+## Niche problems
+
+Companies don't publish their problems, so `scripts/niche_pains.py` researches the
+**niche** instead: what its job ads ask people to do by hand, which programs it
+uses, what those programs already do, and what users and the trade press say.
+
+```bash
+python scripts/niche_pains.py freight                      # 5 new job searches
+python scripts/niche_pains.py freight --job-terms 15 --ad-pages 3 --max-ads 200
+python scripts/niche_pains.py freight --term "administrativo aduanas"
+python scripts/niche_pains.py freight --url https://…      # a page you found
+python scripts/niche_pains.py freight --searches 2         # paid Google searches
+python scripts/niche_pains.py freight --max-ads 0          # just redo the sheet
+```
+
+Every run **adds** to the earlier ones (kept in `pain_runs/`, not in git): it thinks
+up job searches it hasn't done and only pays to read what's new. The sheet goes to
+`prospector/pains/<niche>.json`.
+
+- **Job ads** come from Talent.com and Infoempleo, read directly (robots.txt is
+  respected, one request per second per site), so they cost no searches. InfoJobs
+  and LinkedIn don't allow it; paste what you find there with `--url` only if the
+  page opens, or add a portal in `job_ads.PORTALS`.
+- **Evidence** is worked out by the code: every quote is checked against its page
+  and dropped if it isn't there. Three or more separate sources is "varias fuentes",
+  none is "sin fuentes". A job ad proves the work exists, not that it bothers them.
+  What a vendor says about the sector's problems never counts.
+- **"Ya lo anuncia…"** means a page says a program already does it. No such tag means
+  we don't know, not that the feature is missing: ask.
+- **Cost**: `--max-usd` caps each run. `--searches` is the expensive part, since the
+  proxy bills every Google query the model makes (one broad question cost $1.24).
+  `PROSPECT_READER_MODEL` sets the model that reads the ads.
+
+### The job-ads tab
+
+The dashboard's **Ofertas de empleo** tab does the job-ads part on its own, for any
+niche, with the spending knobs in the page. It shares `pain_runs/` with the script,
+so what one has read the other doesn't pay for again. Its sheet goes to
+`prospector/jobs/<niche>.json` (`jobs.py`). For each group of tasks from the ads:
+
+- **verdict**: an agent does it (a person reviews), an agent prepares it (a person
+  decides), or it needs a person. Never above what the ads' readers said.
+- **where**: *entre programas* (the work arrives by email, PDF, WhatsApp, another
+  company's portal…) or *dentro del programa* (the data is already in their ERP,
+  where its own AI assistant will get first).
+- **ya lo anuncia…**: only when a page given under "Páginas de los programas"
+  says so, checked quote by quote.
+
+One analysis runs at a time, in the background; the log shows in the page.
 
 ## How search works (and why it's swappable)
 
@@ -216,12 +267,14 @@ The code lives in a `prospector/` package; entry points sit at the project root.
 | `prospector/config.py`  | Client + model setup; switches between Anthropic and LiteLLM. |
 | `prospector/search.py`  | Grounded web search; swappable backend (Gemini / Anthropic). |
 | `prospector/agent.py`   | Core: `discover_candidates()`, `research_company()`, `qualify_company()`, `run_prospect()`. |
+| `prospector/pains.py`, `job_ads.py`, `webpages.py` | [Niche problems](#niche-problems): job ads, software pages and the sheet built from them. |
 | `prospector/db.py`      | SQLite persistence (`prospector.db`): prospects + runs. |
 | `prospector/gmailer.py` | Gmail send + reply detection for the Outreach tab. See [docs/gmail-setup.md](docs/gmail-setup.md). |
 | `prospector/service.py` | Bridges the agent and the database; shared by the CLI and the web server. |
 | `prospector/server.py`  | FastAPI backend + dashboard (`prospector/static/index.html`). |
 | `run_server.py`         | Web entry: launches the dashboard server. |
 | `scripts/check_setup.py`   | Diagnostic: what your endpoint serves and supports. **Run first.** |
+| `scripts/niche_pains.py`   | Research a niche's problems, adding to earlier runs. |
 | `scripts/gmail_auth.py`    | One-time Gmail authorization for the Outreach tab. |
 | `scripts/import_results.py`| Backfill the database from an existing `results.json`. |
 
