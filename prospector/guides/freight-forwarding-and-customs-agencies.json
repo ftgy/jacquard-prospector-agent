@@ -1,8 +1,8 @@
 {
   "title": "Transitarios y agencias de aduanas",
-  "updated": "2026-12-11",
-  "based_on": "32 empresas con buen encaje investigadas en este nicho (7 A, 25 B).",
-  "summary": "Una apertura de un tirón a quien conteste: quién eres, qué hace Feina en una frase, la señal de su web y tres casos probables, y acabas con «¿con quién podría hablar de esto?». Los tres casos les dan una idea de lo que haces y, si uno no les toca, tienen otros dos para engancharse. El más extendido sigue siendo pasar a mano los papeles de cada envío (29 de 32 empresas). No hace falta saber de aduanas: pregunta y deja que hablen ellos. 21 tienen una alerta sobre regulación, así que deja claro pronto que el técnico sigue decidiendo y presentando.",
+  "updated": "2026-12-19",
+  "based_on": "36 empresas del nicho (32 con buen encaje) y sus dolores: 266 tareas de ofertas de empleo del sector, sus webs y sus reseñas de Google.",
+  "summary": "Una apertura de un tirón a quien conteste: quién eres, qué hace Feina en una frase, un dato de su empresa y tres casos probables, y acabas con «¿con quién podría hablar de esto?». Los tres casos son los dolores con más pruebas: copiar la factura al DUA (23 de 36 empresas, 12 ofertas de empleo lo piden), cuadrar las facturas de transporte con lo cotizado (18) y pasar a mano las peticiones de presupuesto (20). Visual Trans anunció en noviembre agentes de IA que hacen parte de esto, pero solo 7 de las 32 lo usan: si te lo sacan, pregunta si ya lo tienen funcionando. Después de cada llamada, marca en la tarjeta qué te dijeron de cada dolor.",
   "sections": [
     {
       "title": "Antes de marcar",
@@ -11,8 +11,8 @@
         {
           "type": "list",
           "items": [
-            "Abre la empresa abajo y elige UNA señal para mencionar.",
-            "Comprueba antes esa señal en su propia web. La investigación la ha recopilado una IA, y decir algo erróneo en los primeros 20 segundos acaba con la llamada.",
+            "Abre la empresa abajo. Arriba salen sus dolores, los que tienen prueba primero: elige UNO para mencionar.",
+            "Usa mejor un dolor «con pruebas» (una cita de su web, una reseña o una oferta suya) que uno «supuesto». Comprueba la cita en su web antes de llamar: la ha recopilado una IA, y decir algo erróneo en los primeros 20 segundos acaba con la llamada.",
             "No pidas que te pasen con nadie. Di la apertura a quien conteste: la pregunta del final te lleva a la persona adecuada.",
             "Si en las notas ya tienes un nombre de una llamada anterior, pregunta por esa persona antes de la apertura.",
             "Llama desde un número fijo, en persona, nunca con un marcador automático. Si te piden que no vuelvas a llamar, apúntalo en las notas y no llames.",
@@ -51,14 +51,14 @@
         },
         {
           "type": "say",
-          "text": "Veo en su web que [la señal de la ficha], e imagino que alguna de estas cosas les pasa:"
+          "text": "Veo que [el dato de la ficha: su web, una oferta de empleo suya o una reseña], e imagino que alguna de estas cosas les pasa:"
         },
         {
           "type": "list",
           "items": [
-            "que alguien tiene que pasar a mano la documentación de cada envío a su programa,",
-            "que hay que cuadrar las facturas de las navieras con lo que se cotizó,",
-            "o que los clientes llaman o escriben para preguntar cómo va su envío."
+            "que alguien copia a mano los datos de cada factura al DUA,",
+            "que hay que cuadrar las facturas de las navieras y los transportistas con lo que se cotizó,",
+            "o que las peticiones de presupuesto llegan por correo o por la web y alguien las pasa a mano para cotizar."
           ]
         },
         {
@@ -115,31 +115,33 @@
         },
         {
           "type": "list",
-          "title": "Si es la documentación de cada envío (29 de 32)",
+          "title": "Si es copiar la factura al DUA (23 de 36 · 12 ofertas de empleo lo piden)",
           "items": [
-            "¿Cuántos envíos llevan al mes, más o menos?",
-            "¿Se teclea todo, o el programa puede importar algo desde un fichero?",
+            "¿Les pasa con cada expediente? ¿Cuántos llevan al mes, más o menos?",
+            "¿El programa que usan ahora copia esos datos directamente, o alguien los sigue tecleando?",
             "¿Dónde se equivocan más, y qué pasa cuando ocurre?"
           ]
         },
         {
           "type": "note",
-          "text": "La respuesta sobre importar desde un fichero es la que más importa: te dice si puedes meter datos en su programa. Muchos usan Visual Trans. No prometas conectarte a su programa hasta saberlo."
+          "text": "La respuesta sobre el programa es la que más importa: te dice si puedes meter datos en él y si ya lo resuelve. Si usan Visual Trans, pregunta si ya tienen activados sus agentes de IA nuevos. No prometas conectarte a su programa hasta saberlo."
         },
         {
           "type": "list",
-          "title": "Si son las facturas de navieras (22 de 32)",
+          "title": "Si son las facturas de transporte (18 de 36)",
           "items": [
-            "¿Quién comprueba que lo que factura la naviera, con todos sus recargos, cuadra con lo que se cotizó?",
-            "¿Cuántas facturas de navieras les llegan al mes? ¿Cuántas veces encuentran diferencias?"
+            "¿Quién comprueba que lo que factura la naviera o el transportista, con todos sus recargos, cuadra con lo que se cotizó al cliente?",
+            "¿Lo hace alguien a mano cada mes, o el programa las cuadra solo?",
+            "¿Cuántas facturas les llegan al mes? ¿Cuántas veces encuentran diferencias?"
           ]
         },
         {
           "type": "list",
-          "title": "Si es el seguimiento de envíos (17 de 32)",
+          "title": "Si son las peticiones de presupuesto (20 de 36)",
           "items": [
-            "¿Cuánto tiempo se va en mirar cómo va cada envío y contestar a los clientes?",
-            "¿Por dónde preguntan los clientes: teléfono, correo, WhatsApp?"
+            "¿Cómo les llegan las peticiones: correo, formulario de la web, teléfono?",
+            "¿Cuánto tardan en pasarlas al sistema y pedir tarifas para cotizar?",
+            "¿Cuántas les llegan a la semana? ¿Se les queda alguna sin contestar?"
           ]
         },
         {
@@ -166,14 +168,15 @@
         },
         {
           "type": "say",
-          "text": "Por ejemplo, preparar cotizaciones, comprobar certificados… o que cuando alguien tiene una duda, cómo se hace con tal cliente o qué tarifa se aplicó la última vez, siempre acaban preguntándole a la misma persona."
+          "text": "Por ejemplo, contestar a los clientes que preguntan cómo va su envío, comprobar que los papeles del expediente cuadran entre sí… o que cuando alguien tiene una duda, cómo se hace con tal cliente o qué tarifa se aplicó la última vez, siempre acaban preguntándole a la misma persona."
         },
         {
           "type": "list",
           "title": "Si sale uno de estos, pregunta",
           "items": [
-            "Cotizaciones (16 de 32): ¿Cuánto tarda hoy una cotización, desde que piden precio hasta que sale?",
-            "Certificados (11 de 32): ¿Quién comprueba que los certificados sanitarios y de calidad cuadran con el resto de papeles del envío?",
+            "Seguimiento de envíos (16 de 36): ¿Cuántas llamadas o correos les llegan al día preguntando por un envío? ¿El cliente puede mirarlo él solo en algún sitio?",
+            "Cotejar los papeles (17 de 36 · 11 ofertas): antes de presentar, ¿alguien pone el BL, la factura y el certificado uno al lado del otro para ver si cuadran?",
+            "Preguntar a las navieras dónde está cada envío (17 ofertas de empleo): ¿cuántas veces al día llaman o entran en sus webs, y lo apuntan a mano?",
             "La persona a la que todos preguntan: ¿Quién es? ¿Cuántas veces al día la interrumpen, y qué pasa cuando está de vacaciones?"
           ]
         },
@@ -197,6 +200,10 @@
         },
         {
           "type": "say",
+          "text": "Si son los presupuestos: Le entiendo. Lo que hago es que cada petición, venga por correo o por la web, quede ya pasada a su hoja con los datos que faltan marcados, para que su comercial solo pida tarifas y conteste."
+        },
+        {
+          "type": "say",
           "text": "Si es otra cosa: Le entiendo. Ese es justo el tipo de trabajo que automatizo: [lo que te han contado, con sus palabras]. Una persona sigue revisando y decidiendo; la herramienta le quita la parte repetitiva."
         }
       ]
@@ -212,6 +219,10 @@
         {
           "type": "say",
           "text": "Si es la documentación: me pasa cinco expedientes ya cerrados y en veinte minutos le enseño cómo quedan los datos rellenados y cuántos errores hay."
+        },
+        {
+          "type": "say",
+          "text": "Si son los presupuestos: me pasa diez peticiones de las últimas semanas y en veinte minutos le enseño cómo quedarían pasadas a su hoja, y qué datos faltaban."
         },
         {
           "type": "say",
@@ -249,8 +260,9 @@
         },
         {
           "type": "objection",
-          "q": "Ya tenemos Visual Trans / nuestro programa",
-          "a": "Perfecto, y no vengo a cambiárselo. Pregunto por lo de antes: las facturas y los papeles del envío, ¿entran solos al programa o alguien los teclea?"
+          "q": "Ya tenemos Visual Trans / nuestro programa ya lo hace con IA",
+          "a": "Perfecto, y no vengo a cambiárselo. ¿Ya lo tienen funcionando? Si lo tienen, estupendo: entonces le pregunto por lo que queda fuera del programa, los correos, las webs de las navieras o la persona a la que todos preguntan. ¿Qué es lo que más se repite ahí?",
+          "tip": "Visual Trans anunció en noviembre de 2026 agentes que leen PDFs para abrir expedientes, revisan facturas de proveedores y siguen envíos. Que lo hayan anunciado no quiere decir que esa empresa lo tenga activado: pregunta antes de cambiar de tema."
         },
         {
           "type": "objection",
@@ -329,7 +341,7 @@
             "Packing list: la lista de bultos, es decir, qué va en cada caja o palé, con pesos y medidas.",
             "BL (conocimiento de embarque): el documento del transporte en barco. Dice qué se envía, de quién y a quién.",
             "Partida arancelaria o TARIC: el código que clasifica la mercancía y decide cuánto paga. Lo decide el técnico: no prometas hacerlo tú.",
-            "Visual Trans: el programa de gestión más común en el sector (15 de las 32 empresas lo mencionan)."
+            "Visual Trans: un programa de gestión del sector (7 de las 32 empresas lo usan, según la investigación). En noviembre de 2026 anunció agentes de IA que leen PDFs, revisan facturas de proveedores y siguen envíos."
           ]
         }
       ]
@@ -339,19 +351,23 @@
       "open": true,
       "blocks": [
         {
+          "type": "note",
+          "text": "Primero, en la tarjeta de la empresa, marca en cada dolor del que hablasteis qué te dijeron: «lo tiene», «ya lo resolvió» o «no lo sabe». Eso confirma o descarta el dolor y ordena la lista para las siguientes llamadas."
+        },
+        {
           "type": "list",
           "title": "Escribe en las notas de la empresa, en ese momento",
           "items": [
             "Fecha, con quién hablaste y el siguiente paso con día.",
             "Su programa, y si puede importar desde un fichero.",
-            "Envíos al mes, y minutos por envío.",
+            "Expedientes al mes, y minutos por expediente.",
             "Si salió otro problema: cuál, con sus palabras, y cuánto tiempo les lleva.",
             "Si fue un no: por qué, con sus palabras."
           ]
         },
         {
           "type": "note",
-          "text": "Tras 30 llamadas, esas notas nos dirán si este nicho y este discurso funcionan, y qué otros problemas salen. Y pasa directo al siguiente número."
+          "text": "Tras 30 llamadas, los dolores confirmados y descartados nos dirán si este nicho y este discurso funcionan, y qué otros problemas salen. Y pasa directo al siguiente número."
         }
       ]
     },

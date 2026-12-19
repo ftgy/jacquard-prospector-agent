@@ -1,0 +1,398 @@
+{
+  "title": "Mayoristas de material eléctrico e industrial",
+  "updated": "2026-12-19",
+  "based_on": "13 mayoristas del nicho (11 con buen encaje) y sus dolores: 236 tareas de ofertas de empleo del sector, sus webs y sus reseñas de Google.",
+  "summary": "Una apertura de un tirón a quien conteste, con tres casos de trabajo que llega de fuera del ERP: los pedidos que mandan los instaladores por correo, PDF o WhatsApp y alguien pasa referencia a referencia (18 ofertas de empleo lo piden), los presupuestos que se montan buscando cada referencia del listado del cliente (29 ofertas, el que más), y las tarifas nuevas de los fabricantes que alguien carga a mano. Ojo: aún no hay ninguna cita propia de estas empresas que lo pruebe, todo sale de las ofertas del sector. Por eso estas primeras llamadas sirven sobre todo para preguntar. Muchos ya tienen tienda o portal B2B: pregunta qué parte de los pedidos sigue llegando por correo o teléfono.",
+  "sections": [
+    {
+      "title": "Antes de marcar",
+      "open": true,
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Abre la empresa abajo. Mira sus dolores y su web: si tiene tienda online o portal para profesionales, la pregunta es qué parte de los pedidos NO entra por ahí.",
+            "No pidas que te pasen con nadie. Di la apertura a quien conteste: la pregunta del final te lleva a la persona adecuada.",
+            "Si en las notas ya tienes un nombre de una llamada anterior, pregunta por esa persona antes de la apertura.",
+            "Llama desde un número fijo, en persona, nunca con un marcador automático. Si te piden que no vuelvas a llamar, apúntalo en las notas y no llames.",
+            "No necesitas saber de material eléctrico. Ellos saben de su catálogo y tú de software: tu trabajo es preguntar y escuchar.",
+            "Pregunta por quien lleva la oficina de pedidos o la administración. En los grupos con muchas tiendas, por el responsable de operaciones.",
+            "Objetivo de la llamada: una videollamada de 20 minutos. Nada más."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Los cuatro pasos",
+      "open": true,
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Apertura: de un tirón, a quien conteste. Acaba en «¿con quién podría hablar de esto?».",
+            "Pregunta: con la persona adecuada, cuál de los tres casos les pasa más, y una o dos preguntas sobre ese. Si ninguno, la pregunta puente.",
+            "Encaje: una frase, con sus palabras.",
+            "Videollamada: 20 minutos con casos reales suyos, sobre el problema que haya salido. Jueves o viernes."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "1 · Apertura",
+      "open": true,
+      "blocks": [
+        {
+          "type": "say",
+          "text": "Buenas, ¿qué tal? Mi nombre es Francisco, le llamo desde Feina dev, le robo un minuto nada más."
+        },
+        {
+          "type": "say",
+          "text": "Somos una consultora de software: automatizamos procesos y organizamos el conocimiento de la empresa con inteligencia artificial."
+        },
+        {
+          "type": "say",
+          "text": "Veo que [el dato de la ficha: su web, una oferta de empleo suya o una reseña], e imagino que alguna de estas cosas les pasa:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "que los instaladores mandan los pedidos por correo, en un PDF o por WhatsApp, y alguien los pasa referencia a referencia al programa,",
+            "que para un presupuesto alguien va buscando en el catálogo cada línea del listado que manda el cliente,",
+            "o que cuando un fabricante manda la tarifa nueva, alguien cambia los precios a mano en el programa."
+          ]
+        },
+        {
+          "type": "say",
+          "text": "¿Con quién podría hablar de esto?"
+        },
+        {
+          "type": "note",
+          "text": "Y para. No rellenes el silencio. Di los tres casos despacio, con una pequeña pausa entre uno y otro."
+        },
+        {
+          "type": "note",
+          "text": "¿Marcada abajo como «correo enviado»? Puedes añadir, antes de los casos: «Les escribí un correo hace unas semanas, no hace falta que lo busque.»"
+        }
+      ]
+    },
+    {
+      "title": "Según lo que te contesten",
+      "open": true,
+      "blocks": [
+        {
+          "type": "say",
+          "text": "«Conmigo» / «Soy yo» / «Lo llevamos entre varios»: Perfecto. ¿Cuál de esas les pasa más? → sigue en el paso 2."
+        },
+        {
+          "type": "say",
+          "text": "«Es Fulano, ahora le paso»: cuando te pase, repite la apertura en corto: «Le comentaba a su compañera: somos una consultora de software, automatizamos trabajo manual de oficina con IA, e imagino que les pasa alguna de estas…»"
+        },
+        {
+          "type": "say",
+          "text": "«Es Fulano, pero ahora no está»: ¿Cómo se llama? ¿Y cuándo le pillo mejor? Muchas gracias, ¿y con quién he hablado?"
+        },
+        {
+          "type": "say",
+          "text": "«¿De qué se trata?»: De eso que le comentaba: el trabajo que se hace a mano con los pedidos y los presupuestos que mandan los clientes. ¿Quién sería la mejor persona para comentarlo?"
+        },
+        {
+          "type": "note",
+          "text": "Apunta en las notas el nombre de la persona adecuada, cuándo llamarla y quién te atendió. La siguiente vez preguntas por ella con nombre: eso cambia mucho cómo te trata recepción."
+        }
+      ]
+    },
+    {
+      "title": "2 · La pregunta",
+      "open": true,
+      "blocks": [
+        {
+          "type": "say",
+          "text": "¿Cuál de esas les pasa más? ¿Cómo lo hacen hoy?"
+        },
+        {
+          "type": "note",
+          "text": "Y para. Cuenta hasta tres antes de decir nada. Quieres que hablen ellos el 70% del tiempo. Haz una o dos preguntas del caso que elijan, no más."
+        },
+        {
+          "type": "list",
+          "title": "Si son los pedidos (8 de 13 · 18 ofertas de empleo)",
+          "items": [
+            "¿Qué parte de los pedidos les llega por correo, PDF o WhatsApp, y no por la tienda online?",
+            "¿Alguien los teclea en el programa, o hay algo que los meta solo?",
+            "¿Dónde se equivocan más: referencias, cantidades, el cliente que pide con el código de otro fabricante?"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "La pregunta del programa es la que más importa: te dice si puedes meter datos en él. Telematel ha anunciado un agente de IA solo para facturas de proveedores; no prometas conectarte a su programa hasta saberlo."
+        },
+        {
+          "type": "list",
+          "title": "Si son los presupuestos (7 de 13 · 29 ofertas de empleo, el que más)",
+          "items": [
+            "¿Cuánto tarda hoy un presupuesto de una obra, desde que llega el listado hasta que sale?",
+            "¿Cuántos presupuestos hacen a la semana, y cuántos acaban en pedido?",
+            "¿Qué pasa cuando una referencia no está o el cliente pide una marca que no trabajan?"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Si son las tarifas (8 de 13)",
+          "items": [
+            "¿Cuántos fabricantes les mandan tarifa, y cada cuánto?",
+            "¿El programa la carga sola desde el fichero del fabricante, o alguien la mete?"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "En cualquier caso, al final: «Si esto se arreglara, ¿quién lo decidiría?»"
+        }
+      ]
+    },
+    {
+      "title": "2b · Si ninguna les pasa: la pregunta puente",
+      "open": true,
+      "blocks": [
+        {
+          "type": "note",
+          "text": "No cierres la llamada porque ninguno de los tres les duela. Pregunta en abierto y deja que te cuenten."
+        },
+        {
+          "type": "say",
+          "text": "Perfecto, entonces eso lo tienen bien. Por curiosidad, ¿qué es lo que más se repite en la oficina en el día a día, eso que nadie quiere hacer?"
+        },
+        {
+          "type": "note",
+          "text": "Espera. Si se quedan en blanco, dales uno o dos ejemplos de estos y deja que elijan."
+        },
+        {
+          "type": "say",
+          "text": "Por ejemplo, cuadrar las facturas de los proveedores con los albaranes, buscar dónde está el stock entre delegaciones, contestar a los clientes que preguntan por su pedido… o que cuando alguien busca una referencia equivalente o cómo se le hizo un precio a tal cliente, siempre acaban preguntándole a la misma persona."
+        },
+        {
+          "type": "list",
+          "title": "Si sale uno de estos, pregunta",
+          "items": [
+            "Facturas de proveedores (7 de 13): ¿Quién comprueba que la factura cuadra con el albarán de entrada, línea a línea?",
+            "Stock entre delegaciones (5 de 13): ¿Cómo se enteran cuando el programa dice una cosa y el almacén tiene otra?",
+            "Estado de los pedidos (12 ofertas): ¿Cuántas llamadas les llegan preguntando cuándo llega un pedido?",
+            "La persona a la que todos preguntan (referencias equivalentes, precios especiales): ¿Quién es? ¿Qué pasa cuando está de vacaciones?"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Si sale algo que no es leer, copiar, cuadrar o buscar información (una web, arreglar su programa de gestión), apúntalo en las notas y vuelve a lo que sí haces."
+        }
+      ]
+    },
+    {
+      "title": "3 · Encaje",
+      "open": true,
+      "blocks": [
+        {
+          "type": "note",
+          "text": "Solo después de que te hayan contado algo. Una frase, con sus palabras, sin lista de funciones."
+        },
+        {
+          "type": "say",
+          "text": "Si son los pedidos: Le entiendo. Lo que hago es una herramienta a medida que lee el pedido, venga por correo, PDF o WhatsApp, busca cada referencia en su catálogo y lo deja preparado en su programa, con las dudas marcadas. Su gente solo revisa y confirma."
+        },
+        {
+          "type": "say",
+          "text": "Si son los presupuestos: Le entiendo. Lo que hago es que el listado del cliente salga ya cruzado con su catálogo, con lo que no encuentra marcado, para que su comercial solo revise precios y lo mande."
+        },
+        {
+          "type": "say",
+          "text": "Si es otra cosa: Le entiendo. Ese es justo el tipo de trabajo que automatizo: [lo que te han contado, con sus palabras]. Una persona sigue revisando y decidiendo; la herramienta le quita la parte repetitiva."
+        }
+      ]
+    },
+    {
+      "title": "4 · La videollamada",
+      "open": true,
+      "blocks": [
+        {
+          "type": "say",
+          "text": "No le quiero vender nada por teléfono. ¿Le parece que lo veamos en una videollamada de veinte minutos? Le propongo algo fácil de comprobar, con el acuerdo de confidencialidad que usted quiera, y no le cuesta nada:"
+        },
+        {
+          "type": "say",
+          "text": "Si son los pedidos: me pasa diez pedidos de las últimas semanas, tal como llegaron, y en veinte minutos le enseño cómo quedarían pasados a su programa y cuántos fallos hay."
+        },
+        {
+          "type": "say",
+          "text": "Si son los presupuestos: me pasa tres o cuatro listados de obras ya presupuestadas y le enseño cómo quedarían cruzados con su catálogo, comparado con lo que hicieron ustedes."
+        },
+        {
+          "type": "say",
+          "text": "Si es otro trabajo repetitivo: me enseña cómo lo hacen hoy con cinco casos reales ya cerrados, y en veinte minutos le digo si se puede automatizar y cómo quedaría."
+        },
+        {
+          "type": "say",
+          "text": "Si es la persona a la que todos preguntan: me pasa veinte o treinta preguntas que se hacen siempre, con dónde está la respuesta, y en veinte minutos le enseño cómo las contestaría."
+        },
+        {
+          "type": "say",
+          "text": "¿Le viene mejor el jueves por la mañana o el viernes?"
+        },
+        {
+          "type": "note",
+          "text": "Elige solo la propuesta que encaje con lo que te han contado. No las leas todas."
+        }
+      ]
+    },
+    {
+      "title": "Objeciones",
+      "open": true,
+      "blocks": [
+        {
+          "type": "objection",
+          "q": "Ya tenemos tienda online / portal B2B",
+          "a": "Perfecto, y no vengo a cambiársela. Pregunto por lo que no entra por ahí: los pedidos que siguen llegando por correo, por teléfono o en un PDF. ¿Qué parte es, más o menos?",
+          "tip": "Varias de la lista tienen portal (ABC Grup, Elektro3, Suministradora del Vallès). Casi nunca entra todo por ahí: pregunta antes de cambiar de tema."
+        },
+        {
+          "type": "objection",
+          "q": "Nuestro programa ya lo hace / ya tenemos IA",
+          "a": "Estupendo. ¿Lo tienen ya funcionando con los pedidos que llegan por correo? Si es así, le pregunto por lo que queda fuera: presupuestos, tarifas, la persona a la que todos preguntan."
+        },
+        {
+          "type": "objection",
+          "q": "Nuestro catálogo es muy técnico / tenemos cientos de miles de referencias",
+          "a": "Justo por eso. Lo que hago trabaja con su catálogo, no con uno genérico, y lo que no reconoce lo marca para que lo mire su gente. Lo comprobamos con sus pedidos antes de hablar de nada."
+        },
+        {
+          "type": "objection",
+          "q": "Mándeme un email",
+          "a": "Con mucho gusto. ¿Me confirma a qué dirección le escribo? Y, para no mandarle algo genérico, ¿cuántos pedidos les llegan al día, más o menos?",
+          "tip": "Escribe solo si te dieron la dirección y te lo pidieron. Apúntalo en las notas de la empresa."
+        },
+        {
+          "type": "objection",
+          "q": "¿Lo ha hecho ya para otra empresa como la nuestra?",
+          "a": "No, en su sector todavía no, y prefiero decírselo. Por eso le propongo comprobarlo con sus propios casos, en vez de pedirle que me crea.",
+          "tip": "No lo suavices nunca. Se puede comprobar, y es el momento en que deciden si fiarse de ti."
+        },
+        {
+          "type": "objection",
+          "q": "¿Cuánto cuesta?",
+          "a": "La prueba no le cuesta nada. Si luego tiene sentido construirlo, es un proyecto cerrado, desde cinco mil euros y a precio fijo. Para decirle algo más exacto necesito ver su volumen. ¿Lo vemos en veinte minutos?"
+        },
+        {
+          "type": "objection",
+          "q": "Somos pocos / no tenemos presupuesto",
+          "a": "Lo entiendo. Justo por eso son proyectos pequeños y cerrados, sin cuotas obligatorias. Y la prueba no le cuesta nada: si no le ahorra horas de verdad, no tiene sentido seguir."
+        },
+        {
+          "type": "objection",
+          "q": "Ahora no es buen momento",
+          "a": "Sin problema, no le entretengo. ¿Le llamo mejor mañana a primera hora, o a media tarde?"
+        },
+        {
+          "type": "objection",
+          "q": "¿De dónde ha sacado mi número?",
+          "a": "De su página web. Si prefiere que no le llame más, lo apunto ahora mismo y no vuelvo a molestarle.",
+          "tip": "Si dicen que sí, escribe «no llamar» en las notas en ese momento."
+        }
+      ]
+    },
+    {
+      "title": "Buzón de voz",
+      "open": false,
+      "blocks": [
+        {
+          "type": "say",
+          "text": "Hola, soy Francisco, de Feina dev, una consultora de software de Barcelona. Le llamaba por el trabajo que se hace a mano con los pedidos y los presupuestos que mandan los clientes en [empresa]. Le volveré a llamar. Si prefiere llamarme usted, mi número es [número, despacio]. Gracias."
+        }
+      ]
+    },
+    {
+      "title": "Si usan estas palabras",
+      "open": false,
+      "blocks": [
+        {
+          "type": "note",
+          "text": "No hace falta que las uses tú. Basta con entenderlas cuando las digan, y si no entiendes algo, pregunta: «¿Eso cómo funciona?»"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Referencia o código: el código de cada producto. Cada fabricante tiene el suyo y el mayorista el propio.",
+            "Tarifa: la lista de precios que manda cada fabricante, normalmente en Excel, con sus descuentos.",
+            "Albarán: el papel que acompaña la mercancía; la factura llega después y tiene que cuadrar con él.",
+            "Instalador: el cliente típico, el electricista o la empresa que monta la instalación en la obra.",
+            "Telematel: un programa de gestión del sector de material eléctrico (no sabemos cuáles de esta lista lo usan)."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Después de la llamada",
+      "open": true,
+      "blocks": [
+        {
+          "type": "note",
+          "text": "Primero, en la tarjeta de la empresa, marca en cada dolor del que hablasteis qué te dijeron: «lo tiene», «ya lo resolvió» o «no lo sabe». Eso confirma o descarta el dolor y ordena la lista para las siguientes llamadas."
+        },
+        {
+          "type": "list",
+          "title": "Escribe en las notas de la empresa, en ese momento",
+          "items": [
+            "Fecha, con quién hablaste y el siguiente paso con día.",
+            "Su programa, y si puede importar pedidos desde un fichero.",
+            "Pedidos y presupuestos al día, y qué parte llega por correo o teléfono.",
+            "Si salió otro problema: cuál, con sus palabras, y cuánto tiempo les lleva.",
+            "Si fue un no: por qué, con sus palabras."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Tras 30 llamadas, los dolores confirmados y descartados nos dirán si este nicho y este discurso funcionan, y qué otros problemas salen. Y pasa directo al siguiente número."
+        }
+      ]
+    },
+    {
+      "title": "Empresas que piden otro enfoque",
+      "open": false,
+      "blocks": [
+        {
+          "type": "list",
+          "title": "Hacen software ellos mismos",
+          "items": [
+            "Elektro3: tiene equipo propio de desarrollo y su propio programa (E3ERP). Pregunta qué no les da tiempo a hacer a ellos."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Grandes o en un grupo: espera una decisión más lenta",
+          "items": [
+            "ABC Grup: 37 tiendas, 28 sociedades y se ha unido a Grudilec. Pregunta pronto quién decide.",
+            "Seitsa: más de 100 trabajadores y una red de centros por toda España."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Empieza por otro problema",
+          "items": [
+            "Mapel: más de 150.000 referencias, y cuando algo no está el cliente tiene que llamar para buscar una alternativa. Abre con la persona a la que todos preguntan por equivalencias.",
+            "Suministradora del Vallès: también gestionan la documentación de coordinación de actividades (CAE) para sus clientes."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Número de Google Maps",
+          "items": [
+            "Grupo Valle y Electro-Tarr: no publican número en su web. El de la lista es el de Google Maps: compruébalo en su ficha antes de llamar."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Muy pequeñas: el presupuesto puede ir justo",
+          "items": [
+            "Maelva y Esede Electric (unos 7–10 empleados)."
+          ]
+        }
+      ]
+    }
+  ]
+}

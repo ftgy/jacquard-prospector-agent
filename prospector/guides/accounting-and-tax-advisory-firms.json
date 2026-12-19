@@ -1,8 +1,8 @@
 {
   "title": "Asesorías y gestorías",
-  "updated": "2026-11-09",
-  "based_on": "34 asesorías con buen encaje investigadas en este nicho (4 A, 30 B).",
-  "summary": "Vende una sola cosa: las facturas y tickets que mandan los clientes se convierten en apuntes listos para que el contable los revise. 26 de las 34 asesorías muestran este problema, y para 19 es el principal. Pero 25 ya mencionan OCR o digitalizar facturas, así que no vendas «leer facturas». Pregunta qué deja sin hacer su herramienta actual. A3 aparece en 19 y Sage en 17. 17 tienen una alerta sobre regulación, así que deja claro pronto que el asesor sigue revisando y presentando.",
+  "updated": "2026-12-19",
+  "based_on": "41 asesorías del nicho (34 con buen encaje) y sus dolores: ofertas de empleo del sector, sus webs y reseñas, y lo que dicen A3 y Sage que ya hacen.",
+  "summary": "Una apertura de un tirón a quien conteste, con tres casos de trabajo que les llega de los clientes y hay que pasar a mano: las incidencias de nómina y las altas y bajas en el Sistema RED (24 y 21 ofertas de empleo del sector lo piden), los documentos que mandan los clientes por correo o WhatsApp y hay que clasificar y reclamar, y los buzones de Hacienda y de la Seguridad Social, cliente por cliente. No abras con «leer facturas»: A3 ya anuncia entrada automática de facturas, y hay al menos cuatro empresas vendiendo agentes de IA para eso sobre A3 y Sage. Si sale, pregunta qué se les queda fuera. Después de cada llamada, marca en la tarjeta qué te dijeron de cada dolor.",
   "sections": [
     {
       "title": "Antes de marcar",
@@ -12,133 +12,183 @@
           "type": "list",
           "items": [
             "Mira abajo la sección «Empresas que piden otro enfoque». A Delvy no hay que llamarla.",
-            "Abre la empresa y elige UNA señal para mencionar. Compruébala antes en su propia web, porque la investigación la ha recopilado una IA.",
-            "En una asesoría pequeña, pregunta por el dueño o un socio. En una más grande, por el responsable de contabilidad.",
+            "Abre la empresa abajo. Arriba salen sus dolores, los que tienen prueba primero: elige UNO para mencionar, y comprueba la cita en su web antes de llamar.",
+            "No pidas que te pasen con nadie. Di la apertura a quien conteste: la pregunta del final te lleva a la persona adecuada.",
+            "Si en las notas ya tienes un nombre de una llamada anterior, pregunta por esa persona antes de la apertura.",
+            "Llama desde un número fijo, en persona, nunca con un marcador automático. Si te piden que no vuelvas a llamar, apúntalo en las notas y no llames.",
             "No llames durante la campaña trimestral (los primeros 20 días de abril, julio y octubre, y casi todo enero) ni los últimos días de mes, cuando cierran nóminas.",
-            "A las 19 asesorías con número ya se les escribió por correo, así que puedes mencionarlo en una frase.",
-            "Llama en persona desde un número fijo. Si te piden que no vuelvas a llamar, apúntalo en las notas y no llames.",
-            "Objetivo de la llamada: una reunión de 20 minutos. Nada más."
+            "No necesitas saber de contabilidad. Ellos saben de su trabajo y tú de software: tu trabajo es preguntar y escuchar.",
+            "Objetivo de la llamada: una videollamada de 20 minutos. Nada más."
           ]
         }
       ]
     },
     {
-      "title": "Los cinco pasos",
+      "title": "Los cuatro pasos",
       "open": true,
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Permiso: treinta segundos, y deciden ellos.",
-            "Motivo: la única señal que has comprobado.",
-            "Pregunta: cómo llegan a la contabilidad las facturas de un cliente, y qué no resuelve su herramienta. Y deja de hablar.",
+            "Apertura: de un tirón, a quien conteste. Acaba en «¿con quién podría hablar de esto?».",
+            "Pregunta: con la persona adecuada, cuál de los tres casos les pasa más, y una o dos preguntas sobre ese. Si ninguno, la pregunta puente.",
             "Encaje: una frase, con sus palabras.",
-            "Reunión: treinta facturas ya contabilizadas, jueves o viernes."
+            "Videollamada: 20 minutos con casos reales suyos, sobre el problema que haya salido. Jueves o viernes."
           ]
         }
       ]
     },
     {
-      "title": "1 · Permiso",
+      "title": "1 · Apertura",
       "open": true,
       "blocks": [
         {
           "type": "say",
-          "text": "Buenos días, ¿hablo con [nombre o «el responsable de contabilidad»]?"
+          "text": "Buenas, ¿qué tal? Mi nombre es Francisco, le llamo desde Feina dev, le robo un minuto nada más."
         },
         {
           "type": "say",
-          "text": "Mire, le llamo en frío, así que voy al grano: le robo treinta segundos y, si no le encaja, me lo dice y le dejo tranquilo. ¿Le parece?"
-        },
-        {
-          "type": "note",
-          "text": "Di la primera frase despacio. Ofrecerles la salida es lo que les mantiene al teléfono."
-        }
-      ]
-    },
-    {
-      "title": "2 · Motivo",
-      "open": true,
-      "blocks": [
-        {
-          "type": "say",
-          "text": "Soy Francisco Narduzzi, ingeniero de software, le llamo desde Barcelona. Trabajo en un problema muy concreto: el tiempo que se va en pasar a la contabilidad las facturas y los tickets que mandan los clientes."
+          "text": "Somos una consultora de software: automatizamos procesos y organizamos el conocimiento de la empresa con inteligencia artificial."
         },
         {
           "type": "say",
-          "text": "Le llamo a usted porque he visto [la señal de la ficha]."
-        },
-        {
-          "type": "note",
-          "text": "Puedes añadir: «Les escribí un correo hace unas semanas, no hace falta que lo busque.»"
-        }
-      ]
-    },
-    {
-      "title": "3 · La pregunta",
-      "open": true,
-      "blocks": [
-        {
-          "type": "say",
-          "text": "Cuando un cliente les manda las facturas del trimestre, ¿quién las pasa a [A3 / Sage / su programa], y cuánto les lleva?"
-        },
-        {
-          "type": "note",
-          "text": "Y para. Cuenta hasta tres antes de decir nada. Quieres que hablen ellos el 70% del tiempo."
+          "text": "Veo que [el dato de la ficha: su web, una oferta de empleo suya o una reseña], e imagino que alguna de estas cosas les pasa:"
         },
         {
           "type": "list",
-          "title": "Si se abren, haz una o dos de estas",
           "items": [
-            "¿Tienen ya algo que las lea solo? ¿Qué pasa con lo que no lee: fotos malas, tickets, formatos raros?",
-            "¿Cuántos clientes llevan, y cuántas personas hay en contabilidad?",
-            "¿Cuánto tiempo se va en reclamar a los clientes lo que falta?",
-            "¿Cómo les llega la documentación: portal, correo, WhatsApp, papel?",
-            "Si esto se arreglara, ¿quién lo decidiría?"
+            "que los clientes mandan las horas, las bajas y las altas en un Excel o un correo, y alguien lo pasa a mano al programa de nóminas y al Sistema RED,",
+            "que los documentos de los clientes llegan por correo, WhatsApp o en papel, y alguien los clasifica, los guarda en su carpeta y reclama lo que falta,",
+            "o que alguien entra cada día en los buzones de Hacienda y de la Seguridad Social, cliente por cliente, a ver si ha llegado algo."
+          ]
+        },
+        {
+          "type": "say",
+          "text": "¿Con quién podría hablar de esto?"
+        },
+        {
+          "type": "note",
+          "text": "Y para. No rellenes el silencio. Di los tres casos despacio, con una pequeña pausa entre uno y otro."
+        },
+        {
+          "type": "note",
+          "text": "¿Marcada abajo como «correo enviado»? Puedes añadir, antes de los casos: «Les escribí un correo hace unas semanas, no hace falta que lo busque.»"
+        }
+      ]
+    },
+    {
+      "title": "Según lo que te contesten",
+      "open": true,
+      "blocks": [
+        {
+          "type": "say",
+          "text": "«Conmigo» / «Soy yo» / «Lo llevamos entre varios»: Perfecto. ¿Cuál de esas les pasa más? → sigue en el paso 2."
+        },
+        {
+          "type": "say",
+          "text": "«Es Fulano, ahora le paso»: cuando te pase, repite la apertura en corto: «Le comentaba a su compañera: somos una consultora de software, automatizamos trabajo manual de oficina con IA, e imagino que les pasa alguna de estas…»"
+        },
+        {
+          "type": "say",
+          "text": "«Es Fulano, pero ahora no está»: ¿Cómo se llama? ¿Y cuándo le pillo mejor? Muchas gracias, ¿y con quién he hablado?"
+        },
+        {
+          "type": "say",
+          "text": "«¿De qué se trata?»: De eso que le comentaba: el trabajo que se hace a mano con lo que mandan los clientes, las nóminas y los papeles. ¿Quién sería la mejor persona para comentarlo?"
+        },
+        {
+          "type": "note",
+          "text": "Apunta en las notas el nombre de la persona adecuada, cuándo llamarla y quién te atendió. La siguiente vez preguntas por ella con nombre: eso cambia mucho cómo te trata recepción."
+        }
+      ]
+    },
+    {
+      "title": "2 · La pregunta",
+      "open": true,
+      "blocks": [
+        {
+          "type": "say",
+          "text": "¿Cuál de esas les pasa más? ¿Cómo lo hacen hoy?"
+        },
+        {
+          "type": "note",
+          "text": "Y para. Cuenta hasta tres antes de decir nada. Quieres que hablen ellos el 70% del tiempo. Haz una o dos preguntas del caso que elijan, no más."
+        },
+        {
+          "type": "list",
+          "title": "Si son las nóminas y el Sistema RED (RED en 20 de 41 · 24 ofertas; nóminas en 15 · 21 ofertas)",
+          "items": [
+            "¿Cómo les llegan las incidencias de cada cliente: Excel, correo, WhatsApp?",
+            "¿Su programa de nóminas importa ese Excel, o alguien lo teclea persona por persona?",
+            "¿Y las altas y bajas en RED: salen solas del programa, o acaban entrando en RED a mano?"
           ]
         },
         {
           "type": "note",
-          "text": "Lo que su OCR no resuelve es la oportunidad. Averigua también cómo entran los apuntes en su programa, y no prometas una integración con A3 o Sage hasta saberlo."
+          "text": "Muchos usan A3 o Sage, que calculan bien la nómina: lo que suele quedar fuera es lo que llega del cliente. Wolters Kluwer ha lanzado un agente de IA en a3innuva Nómina: si lo usan, pregunta qué hace y qué no."
+        },
+        {
+          "type": "list",
+          "title": "Si son los documentos de los clientes (10 de 41, 16 ofertas; reclamar lo que falta, 11)",
+          "items": [
+            "¿Por dónde mandan los clientes las facturas y los justificantes?",
+            "¿Quién los abre, mira de quién son y los guarda en su carpeta? ¿Cuánto le lleva al trimestre?",
+            "¿Y quién va detrás de los clientes para que manden lo que falta, y cómo?"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Si son las notificaciones (12 de 41)",
+          "items": [
+            "¿Cuántos clientes llevan, y quién mira los buzones?",
+            "¿Tienen algo que les avise cuando llega una notificación a cualquier cliente, o alguien entra uno a uno?"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "En cualquier caso, al final: «Si esto se arreglara, ¿quién lo decidiría?»"
         }
       ]
     },
     {
-      "title": "Si el problema está en otro sitio",
-      "open": false,
+      "title": "2b · Si ninguna les pasa: la pregunta puente",
+      "open": true,
       "blocks": [
         {
           "type": "note",
-          "text": "Son los siguientes problemas más comunes en la investigación. Usa uno solo si las facturas no son el problema."
+          "text": "No cierres la llamada porque ninguno de los tres les duela. Pregunta en abierto y deja que te cuenten."
         },
         {
           "type": "say",
-          "text": "Nóminas y laboral (24 de 34): ¿Cuánto se va en altas, bajas e incidencias de nómina que llegan cada una de una forma?"
+          "text": "Perfecto, entonces eso lo tienen bien. Por curiosidad, ¿qué es lo que más se repite en la oficina en el día a día, eso que nadie quiere hacer?"
+        },
+        {
+          "type": "note",
+          "text": "Espera. Si se quedan en blanco, dales uno o dos ejemplos de estos y deja que elijan."
         },
         {
           "type": "say",
-          "text": "Picos de impuestos (23 de 34): En plena campaña, ¿dónde se les atasca más el trabajo?"
+          "text": "Por ejemplo, revisar antes de presentar el IVA que no falte ni sobre ninguna factura, puntear el banco con los apuntes… o que cuando alguien tiene una duda, cómo se lleva tal cliente o qué se hizo el año pasado, siempre acaban preguntándole a la misma persona."
         },
         {
-          "type": "say",
-          "text": "Documentación pendiente (14 de 34): ¿Quién persigue a los clientes para que manden lo que falta, y cómo?"
+          "type": "list",
+          "title": "Si sale uno de estos, pregunta",
+          "items": [
+            "Impuestos (24 de 41, 17 ofertas): antes de presentar un modelo, ¿quién compara los totales con las facturas buscando la que falta o la repetida? ¿Su programa ya les avisa?",
+            "Facturas (25 de 41): ¿Su programa ya lee las facturas? ¿Qué se queda fuera: fotos malas, tickets, formatos raros?",
+            "Banco (14 de 41): ¿El programa propone solo qué movimiento va con cada apunte, o lo puntean ustedes?",
+            "Contratos (16 ofertas): ¿Los contratos salen del programa con el convenio, o se copian de uno anterior?",
+            "La persona a la que todos preguntan: ¿Quién es? ¿Cuántas veces al día la interrumpen, y qué pasa cuando está de vacaciones?"
+          ]
         },
         {
-          "type": "say",
-          "text": "Consultas de clientes (14 de 34): ¿Cuántos correos llegan con las mismas preguntas o pidiendo el mismo certificado?"
-        },
-        {
-          "type": "say",
-          "text": "Clientes nuevos (10 de 34): Cuando les llega un cliente de otra asesoría, ¿cuánto cuesta pasar sus datos?"
-        },
-        {
-          "type": "say",
-          "text": "Notificaciones (5 de 34): ¿Quién revisa los buzones de Hacienda y Seguridad Social de cada cliente?"
+          "type": "note",
+          "text": "Si sale algo que no es leer, copiar, cuadrar o buscar información (una web, arreglar su programa de gestión), apúntalo en las notas y vuelve a lo que sí haces."
         }
       ]
     },
     {
-      "title": "4 · Encaje",
+      "title": "3 · Encaje",
       "open": true,
       "blocks": [
         {
@@ -147,43 +197,53 @@
         },
         {
           "type": "say",
-          "text": "Le entiendo. Lo que hago es montar una herramienta a medida que lee esas facturas y tickets y deja los apuntes preparados, con las dudas marcadas. Su asesor revisa: la contabilidad y lo que se presenta siguen siendo responsabilidad suya."
+          "text": "Si son las nóminas: Le entiendo. Lo que hago es una herramienta a medida que lee lo que manda cada cliente, sea Excel o correo, y deja las incidencias preparadas en su programa, con las dudas marcadas. Su técnico revisa: la nómina y lo que se presenta siguen siendo cosa suya."
+        },
+        {
+          "type": "say",
+          "text": "Si son los documentos: Le entiendo. Lo que hago es que cada documento que llega, venga por donde venga, quede guardado en la carpeta de su cliente, y que se sepa qué falta de cada uno para reclamarlo."
+        },
+        {
+          "type": "say",
+          "text": "Si son las notificaciones: Le entiendo. Lo que hago es que alguien reciba cada mañana un aviso con lo que ha llegado a cada cliente, en vez de entrar uno a uno."
+        },
+        {
+          "type": "say",
+          "text": "Si es otra cosa: Le entiendo. Ese es justo el tipo de trabajo que automatizo: [lo que te han contado, con sus palabras]. Una persona sigue revisando y decidiendo; la herramienta le quita la parte repetitiva."
         }
       ]
     },
     {
-      "title": "5 · La reunión",
+      "title": "4 · La videollamada",
       "open": true,
       "blocks": [
         {
           "type": "say",
-          "text": "No le quiero vender nada por teléfono. Le propongo algo fácil de comprobar: me pasa treinta facturas ya contabilizadas de un trimestre cerrado, con el acuerdo de confidencialidad que usted quiera, y le enseño en veinte minutos cómo quedan los apuntes y cuántos errores hay comparado con lo que hicieron ustedes. No le cuesta nada."
+          "text": "No le quiero vender nada por teléfono. ¿Le parece que lo veamos en una videollamada de veinte minutos? Le propongo algo fácil de comprobar, con el acuerdo de confidencialidad que usted quiera, y no le cuesta nada:"
+        },
+        {
+          "type": "say",
+          "text": "Si son las nóminas: me pasa los Excel y correos de incidencias de un mes ya cerrado y en veinte minutos le enseño cómo quedarían pasadas, comparado con lo que hicieron ustedes."
+        },
+        {
+          "type": "say",
+          "text": "Si son los documentos: me pasa lo que les mandaron unos cuantos clientes en un mes ya cerrado y le enseño cómo quedaría clasificado y qué faltaba de cada uno."
+        },
+        {
+          "type": "say",
+          "text": "Si es otro trabajo repetitivo: me enseña cómo lo hacen hoy con cinco casos reales ya cerrados, y en veinte minutos le digo si se puede automatizar y cómo quedaría."
+        },
+        {
+          "type": "say",
+          "text": "Si es la persona a la que todos preguntan: me pasa veinte o treinta preguntas que se hacen siempre, con dónde está la respuesta, y en veinte minutos le enseño cómo las contestaría."
         },
         {
           "type": "say",
           "text": "¿Le viene mejor el jueves por la mañana o el viernes?"
-        }
-      ]
-    },
-    {
-      "title": "Si contesta recepción",
-      "open": false,
-      "blocks": [
-        {
-          "type": "say",
-          "text": "Hola, buenos días. ¿Sería tan amable de pasarme con la persona que lleva la contabilidad?"
-        },
-        {
-          "type": "say",
-          "text": "Si preguntan de qué se trata: Es sobre el tiempo que se va en pasar las facturas de los clientes a la contabilidad. He estado mirando [empresa] en concreto. ¿Con quién sería mejor comentarlo?"
-        },
-        {
-          "type": "say",
-          "text": "Muchas gracias. ¿Y con quién tengo el gusto de hablar?"
         },
         {
           "type": "note",
-          "text": "Apunta los dos nombres. La próxima vez preguntas por alguien con nombre."
+          "text": "Elige solo la propuesta que encaje con lo que te han contado. No las leas todas."
         }
       ]
     },
@@ -193,40 +253,24 @@
       "blocks": [
         {
           "type": "objection",
-          "q": "Ya tenemos OCR / A3 ya lo hace",
-          "a": "Perfecto, entonces no le hablo de eso. Le pregunto por lo que se queda fuera: tickets con mala foto, formatos raros, lo que alguien acaba corrigiendo a mano. ¿Cuánto se les va en eso?",
-          "tip": "Si su herramienta de verdad funciona, díselo y cierra la llamada con educación. Esa honestidad vale más que la reunión."
+          "q": "Ya tenemos OCR / A3 o Sage ya lo hace",
+          "a": "Perfecto, entonces no le hablo de eso. Le pregunto por lo que se queda fuera: lo que llega en un Excel o un correo, lo que alguien acaba corrigiendo a mano. ¿Cuánto se les va en eso?",
+          "tip": "Si su herramienta de verdad funciona, díselo y cierra con educación. Esa honestidad vale más que la reunión."
         },
         {
           "type": "objection",
           "q": "Esto es responsabilidad nuestra / es un sector regulado",
-          "a": "Totalmente, y esa parte no la toco. Yo no presento nada: dejo el trabajo preparado y su asesor revisa y decide."
+          "a": "Totalmente, y esa parte no la toco. Yo no presento nada: dejo el trabajo preparado y su técnico revisa y decide."
         },
         {
           "type": "objection",
-          "q": "Son datos fiscales de nuestros clientes",
-          "a": "Con razón. Firmo el acuerdo de confidencialidad y el contrato de encargado del tratamiento que quiera su abogado. Trabajaríamos con un trimestre ya cerrado y, si lo prefiere, con los datos sensibles tachados."
+          "q": "Son datos fiscales y laborales de nuestros clientes",
+          "a": "Con razón. Firmo el acuerdo de confidencialidad y el contrato de encargado del tratamiento que quiera su abogado. Trabajaríamos con un mes ya cerrado y, si lo prefiere, con los datos sensibles tachados."
         },
         {
           "type": "objection",
           "q": "La IA se equivoca, y aquí un error cuesta",
-          "a": "Se equivocará a veces, por eso no contabiliza sola: propone, marca lo que duda y su asesor revisa. Y antes de hablar de nada medimos el error con sus propias facturas."
-        },
-        {
-          "type": "objection",
-          "q": "¿Lo ha hecho ya para otra asesoría?",
-          "a": "No, en su sector todavía no, y prefiero decírselo. Por eso le propongo comprobarlo con sus propias facturas, en vez de pedirle que me crea.",
-          "tip": "No lo suavices nunca. Se puede comprobar, y es el momento en que deciden si fiarse de ti."
-        },
-        {
-          "type": "objection",
-          "q": "Somos pocos / no tenemos presupuesto",
-          "a": "Lo entiendo. Justo por eso son proyectos pequeños y cerrados, sin cuotas obligatorias. Y la prueba no le cuesta nada: si no le ahorra horas de verdad, no tiene sentido seguir."
-        },
-        {
-          "type": "objection",
-          "q": "¿Cuánto cuesta?",
-          "a": "La prueba de las treinta facturas no le cuesta nada. Si luego tiene sentido construirlo, es un proyecto cerrado, desde cinco mil euros y a precio fijo. Para decirle algo más exacto necesito ver su volumen. ¿Lo vemos en veinte minutos?"
+          "a": "Se equivocará a veces, por eso no presenta nada sola: prepara, marca lo que duda y su técnico revisa. Y antes de hablar de nada medimos el error con sus propios casos."
         },
         {
           "type": "objection",
@@ -238,6 +282,27 @@
           "q": "Mándeme un email",
           "a": "Con mucho gusto. ¿Me confirma a qué dirección le escribo? Y, para no mandarle algo genérico, ¿cuántos clientes llevan, más o menos?",
           "tip": "Escribe solo si te dieron la dirección y te lo pidieron. Apúntalo en las notas de la empresa."
+        },
+        {
+          "type": "objection",
+          "q": "¿Lo ha hecho ya para otra empresa como la nuestra?",
+          "a": "No, en su sector todavía no, y prefiero decírselo. Por eso le propongo comprobarlo con sus propios casos, en vez de pedirle que me crea.",
+          "tip": "No lo suavices nunca. Se puede comprobar, y es el momento en que deciden si fiarse de ti."
+        },
+        {
+          "type": "objection",
+          "q": "¿Cuánto cuesta?",
+          "a": "La prueba no le cuesta nada. Si luego tiene sentido construirlo, es un proyecto cerrado, desde cinco mil euros y a precio fijo. Para decirle algo más exacto necesito ver su volumen. ¿Lo vemos en veinte minutos?"
+        },
+        {
+          "type": "objection",
+          "q": "Somos pocos / no tenemos presupuesto",
+          "a": "Lo entiendo. Justo por eso son proyectos pequeños y cerrados, sin cuotas obligatorias. Y la prueba no le cuesta nada: si no le ahorra horas de verdad, no tiene sentido seguir."
+        },
+        {
+          "type": "objection",
+          "q": "Ahora no es buen momento",
+          "a": "Sin problema, no le entretengo. ¿Le llamo mejor mañana a primera hora, o a media tarde?"
         },
         {
           "type": "objection",
@@ -253,7 +318,27 @@
       "blocks": [
         {
           "type": "say",
-          "text": "Hola, soy Francisco Narduzzi, ingeniero de software, de Barcelona. Le llamaba por el tiempo que se va en pasar a la contabilidad las facturas de los clientes en [empresa]. Le volveré a llamar. Si prefiere llamarme usted, mi número es [número, despacio]. Gracias."
+          "text": "Hola, soy Francisco, de Feina dev, una consultora de software de Barcelona. Le llamaba por el trabajo que se hace a mano con lo que mandan los clientes, las nóminas y los papeles, en [empresa]. Le volveré a llamar. Si prefiere llamarme usted, mi número es [número, despacio]. Gracias."
+        }
+      ]
+    },
+    {
+      "title": "Si usan estas palabras",
+      "open": false,
+      "blocks": [
+        {
+          "type": "note",
+          "text": "No hace falta que las uses tú. Basta con entenderlas cuando las digan, y si no entiendes algo, pregunta: «¿Eso cómo funciona?»"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Sistema RED: el sistema de la Seguridad Social por el que se mandan altas, bajas y cotizaciones de los trabajadores.",
+            "Incidencias: lo que cambia la nómina de un mes: horas extra, bajas, vacaciones, sustituciones.",
+            "Modelo 303: la declaración trimestral del IVA. «Campaña»: las semanas en que se presentan.",
+            "Puntear: marcar uno a uno los movimientos del banco contra los apuntes de la contabilidad.",
+            "A3 (Wolters Kluwer) y Sage: los programas de contabilidad, impuestos y nóminas más comunes en las asesorías."
+          ]
         }
       ]
     },
@@ -262,18 +347,23 @@
       "open": true,
       "blocks": [
         {
+          "type": "note",
+          "text": "Primero, en la tarjeta de la empresa, marca en cada dolor del que hablasteis qué te dijeron: «lo tiene», «ya lo resolvió» o «no lo sabe». Eso confirma o descarta el dolor y ordena la lista para las siguientes llamadas."
+        },
+        {
           "type": "list",
           "title": "Escribe en las notas de la empresa, en ese momento",
           "items": [
             "Fecha, con quién hablaste y el siguiente paso con día.",
-            "Su programa, y si ya usan OCR.",
-            "Clientes por contable, y qué se sigue haciendo a mano.",
+            "Su programa, y si ya lee facturas o importa incidencias.",
+            "Clientes y nóminas al mes, y cuánto les lleva lo que se hace a mano.",
+            "Si salió otro problema: cuál, con sus palabras, y cuánto tiempo les lleva.",
             "Si fue un no: por qué, con sus palabras."
           ]
         },
         {
           "type": "note",
-          "text": "Tras 30 llamadas, esas notas nos dirán si este nicho y este discurso funcionan. Y pasa directo al siguiente número."
+          "text": "Tras 30 llamadas, los dolores confirmados y descartados nos dirán si este nicho y este discurso funcionan, y qué otros problemas salen. Y pasa directo al siguiente número."
         }
       ]
     },

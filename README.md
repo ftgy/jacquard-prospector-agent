@@ -1,138 +1,141 @@
-# Prospect Research & Qualification Agent
+# Prospector: investigar y calificar empresas
 
-An AI agent that **finds** companies in a niche, researches them on the web, and
-scores them as potential clients against **your** Ideal Customer Profile — so you
-can find and prioritize businesses to pitch AI-automation services to.
+Un agente de IA que **encuentra** empresas de un nicho, las investiga en la web y las
+puntúa como posibles clientes según **tu** perfil de cliente ideal, para saber a quién
+ofrecer servicios de automatización con IA y por dónde empezar.
 
-Built on the Claude API. Search and reasoning are **separate, swappable backends**,
-so it runs against whatever your endpoint actually supports:
+Está hecho sobre la API de Claude. La búsqueda y el razonamiento son **piezas separadas
+e intercambiables**, así que funciona con lo que tu pasarela permita de verdad:
 
-- **Search** — a grounded model fetches live facts with citations
-  (Gemini + Google Search grounding, or Claude's native `web_search` tool).
-- **Reasoning + scoring** — Claude does the judgement work.
+- **Búsqueda**: un modelo con acceso a Google trae datos actuales con sus fuentes
+  (Gemini con Google Search, o la herramienta `web_search` de Claude).
+- **Razonamiento y puntuación**: los hace Claude.
 
-**Stage 0 — Discover** *(optional)*: give it a niche ("recruiting agencies in
-Barcelona") and it finds real companies that plausibly fit your ICP. Cheap wide net.
+**Paso 0 · Descubrir** *(opcional)*: le das un nicho («agencias de selección en
+Barcelona») y encuentra empresas reales que pueden encajar con tu perfil. Es barato y
+abarca mucho.
 
-Then, per prospect:
+Después, para cada empresa:
 
-1. **Research** — Claude searches the web for what the company does, its size,
-   tech maturity, hiring/growth signals, and manual workflows worth automating.
-2. **Qualify** — Claude scores that research against your ICP and returns a
-   structured verdict: fit score, tier (A/B/C/disqualified), pain points +
-   how an agent solves each, buying signals, red flags, and an outreach angle.
+1. **Investigar**: Claude busca en la web qué hace la empresa, su tamaño, su madurez
+   tecnológica, señales de contratación o crecimiento y trabajo manual que valga la
+   pena automatizar.
+2. **Calificar**: Claude compara esa investigación con tu perfil y devuelve un
+   veredicto ordenado: puntuación de encaje, nivel (A/B/C/descartada), problemas y
+   cómo los resolvería un agente, señales de compra, alertas y un ángulo de contacto.
 
-## Setup
+## Instalación
 
 ```bash
-cd leads_research_agent
-python3 -m venv .venv
-source .venv/bin/activate
+cd prospector-agent
+python3 -m venv venv
+source venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env     # then edit .env — see below
+cp .env.example .env     # y edita .env, ver abajo
 ```
 
-You can run against **either** endpoint. Both use the official Anthropic SDK;
-a proxy is just a `base_url` change, since LiteLLM serves the same `/v1/messages`
-endpoint the SDK speaks.
+Funciona con **cualquiera** de las dos pasarelas. Las dos usan el SDK oficial de
+Anthropic: una pasarela es solo otra `base_url`, porque LiteLLM sirve el mismo
+`/v1/messages` que habla el SDK.
 
-**Option A — LiteLLM** (no Anthropic credits needed). In `.env`:
+**Opción A · LiteLLM** (no hacen falta créditos de Anthropic). En `.env`:
 
 ```bash
 ANTHROPIC_BASE_URL=https://aigate.i2cat.net
-ANTHROPIC_API_KEY=<your LiteLLM virtual key>   # NOT an sk-ant-... key
-PROSPECT_MODEL=claude-sonnet-5-5               # LiteLLM's name for the model
-SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt   # Cloudflare signs the gateway's TLS
-SEARCH_BACKEND=gemini                          # see "How search works" below
+ANTHROPIC_API_KEY=<tu clave virtual de LiteLLM>   # NO una clave sk-ant-...
+PROSPECT_MODEL=claude-sonnet-5-5                  # el nombre del modelo en LiteLLM
+SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt  # Cloudflare firma el TLS de la pasarela
+SEARCH_BACKEND=gemini                             # ver «Cómo funciona la búsqueda»
 SEARCH_MODEL=gemini-3.8-flash
 ```
 
-**Option B — Anthropic direct.** Leave `ANTHROPIC_BASE_URL` unset and use a real
-`sk-ant-...` key (the account needs credits).
+**Opción B · Anthropic directo.** Deja `ANTHROPIC_BASE_URL` sin poner y usa una clave
+`sk-ant-...` de verdad (la cuenta necesita créditos).
 
-### Then verify your endpoint
+### Después, comprueba la pasarela
 
 ```bash
 python scripts/check_setup.py
 ```
 
-**Run this before anything else.** It lists the models your endpoint serves and
-probes the three features this agent needs — adaptive thinking, structured
-outputs, and the `web_search` server tool. A proxy can serve plain messages
-perfectly while silently dropping server-side tools, so this tells you what
-works *before* you spend a run finding out.
+**Ejecútalo antes que nada.** Lista los modelos que sirve tu pasarela y prueba las tres
+cosas que necesita el agente: razonamiento adaptativo, salida estructurada y la
+herramienta `web_search`. Una pasarela puede servir bien los mensajes normales y tirar
+en silencio las herramientas del servidor; esto te dice qué funciona *antes* de gastar
+en una investigación para descubrirlo.
 
-## Run
+## Uso
 
-Everything runs from the browser dashboard — browse stored prospects, filter
-them, and launch new research runs with live progress.
+Todo se hace desde el panel en el navegador: ver las empresas guardadas, filtrarlas y
+lanzar investigaciones nuevas viendo cómo avanzan.
 
 ```bash
-python run_server.py          # then open http://127.0.0.1:8000
+python run_server.py          # y abre http://127.0.0.1:8000
 ```
 
-Prospects are stored in a SQLite database (`prospector.db`) so runs accumulate
-over time. In the run panel you can **discover a niche** (find real companies,
-then research + qualify each) or **qualify named companies** directly.
+En esta máquina el panel corre como el servicio de usuario `prospector-web`, en
+http://127.0.0.1:8082 (`systemctl --user restart prospector-web` tras cambiar código).
 
-**Don't know where to start?** Type a city into *Suggest niches* and the agent
-proposes searchable niches grounded in that city's economy and your ICP (e.g.
-for Valencia: freight forwarders near the port, citrus exporters, the Castellón
-ceramic-tile cluster). Click one to load it straight into discovery. This is a
-single fast reasoning call — no web search — so it's cheap and instant; the
-grounded, real-company work happens later when you run discovery on the niche.
+Las empresas se guardan en una base SQLite (`prospector.db`), así que las
+investigaciones se acumulan. Desde el panel puedes **descubrir un nicho** (encontrar
+empresas reales e investigar y calificar cada una) o **calificar empresas concretas**
+por su nombre.
 
-**Cost tip:** discovery is ~2 API calls total, but qualification is ~2 calls
-*per company* — so a big discover-and-qualify run adds up. Start with a small
-count to sanity-check a niche before scaling it.
+**¿No sabes por dónde empezar?** Escribe una ciudad en *Sugerir nichos* y el agente
+propone nichos buscables según la economía de esa ciudad y tu perfil (por ejemplo,
+para Valencia: transitarios junto al puerto, exportadores de cítricos, el clúster
+cerámico de Castellón). Pulsa uno para cargarlo en el descubrimiento. Es una sola
+llamada rápida, sin búsqueda web, así que es barata e instantánea; el trabajo con
+empresas reales llega después, al descubrir el nicho.
 
-If you have an existing `results.json` from a previous version, backfill it into
-the database once:
+**Consejo de gasto:** descubrir son unas 2 llamadas en total, pero calificar son unas 2
+llamadas *por empresa*, así que una tanda grande suma. Empieza con pocas empresas para
+comprobar el nicho antes de ampliarlo.
+
+Si tienes un `results.json` de una versión anterior, pásalo a la base una vez:
 
 ```bash
 python scripts/import_results.py
 ```
 
-The dashboard is organized around what you research. Each section is a list with
-filters, and each item opens with everything the other sections know about it and
-buttons to research it further. The address says where you are
-(`#nichos/18/ofertas`, `#software/visualtrans`), so the browser's back button works.
+El panel se organiza por lo que investigas. Cada sección es una lista con filtros, y
+cada elemento se abre con todo lo que saben de él las demás secciones y botones para
+seguir investigándolo. La dirección dice dónde estás (`#nichos/18/ofertas`,
+`#software/visualtrans`), así que el botón de volver del navegador funciona.
 
-- **Dolores** — the centre of the app; see [Dolores](#dolores) below.
-- **Nichos** — every niche with how far each kind of research has gone: good-fit
-  companies and phones, job ads, problems, main software, call guide. *Nicho nuevo*
-  finds companies for a new niche (or suggests niches for a city). Opening a niche
-  shows a coverage strip (what's known, what's missing) and its tabs: companies and
-  the searches that found them, website and review signals, job ads, problems,
-  software and call guide. Its buttons find more companies, read websites and
-  reviews, analyse job ads and research problems. The name is click-to-rename
-  (renaming onto an existing name merges the two).
-- **Empresas** — every company once, across niches, filterable by niche, tier,
-  phone and signals. Tick some to read their website and Google reviews. A company
-  opens in the drawer, with its signals and an opening line for the call, the
-  programs it uses and the job ads it has published. *Investigar empresas concretas*
-  qualifies named companies (re-researching one keeps the old record too; *A fondo*
-  is a deeper, slower, dearer pass).
-- **Ofertas** — every job ad read, across niches, with the tasks an agent could do.
-  *Buscar ofertas* reads more for a niche.
-- **Software** — every program the research has named: who uses it, which ads ask
-  for it, and what pages say it does and doesn't do. *Investigar* reads its pages
-  (and optional paid searches); what it does then counts for every niche using it,
-  as "ya lo anuncia" on their tasks. Programs can be added by hand.
-- **Llamadas** — phone calls, niche by niche: companies and numbers beside the call
-  guide and the problems sheet. Guides are JSON files in `prospector/guides/`.
-  **Email sending is archived:** drafting and sending return 410 and auto-queue
-  won't start, while the code and the sent history stay. To restore it, set
-  `EMAIL_OUTREACH_ENABLED=1` in `.env`, and unhide the To do and Blocked views in
-  `prospector/static/index.html`.
+- **Dolores**: el centro de la aplicación; ver [Dolores](#dolores).
+- **Nichos**: cada nicho con lo avanzada que va cada investigación: empresas con buen
+  encaje y teléfonos, ofertas de empleo, problemas, programa principal y guía de
+  llamada. *Nicho nuevo* busca empresas para un nicho nuevo (o sugiere nichos para una
+  ciudad). Al abrir un nicho se ve una franja de cobertura (qué se sabe y qué falta) y
+  sus pestañas: empresas y las búsquedas que las encontraron, señales de webs y
+  reseñas, ofertas, dolores, software y guía. Sus botones buscan más empresas, leen
+  webs y reseñas, buscan teléfonos, analizan ofertas e investigan los dolores del
+  sector. El nombre se cambia pulsándolo (si pones el de otro nicho, se unen).
+- **Empresas**: cada empresa una sola vez, de todos los nichos, con filtros por nicho,
+  nivel, teléfono y señales. Marca varias para leer su web y sus reseñas de Google. Una
+  empresa se abre en el panel lateral con sus dolores, sus señales y una frase para
+  abrir la llamada, los programas que usa y las ofertas que ha publicado. *Investigar
+  empresas concretas* califica empresas por su nombre (volver a investigar una guarda
+  también la ficha anterior; *A fondo* es una pasada más profunda, lenta y cara).
+- **Ofertas**: cada oferta de empleo leída, de todos los nichos, con las tareas que
+  podría hacer un agente. *Buscar ofertas* lee más para un nicho.
+- **Software**: cada programa que ha nombrado la investigación: quién lo usa, qué
+  ofertas lo piden y qué dicen sus páginas que hace y que no hace. *Investigar* lee sus
+  páginas (y, si quieres, búsquedas de pago); lo que hace cuenta entonces en todos los
+  nichos que lo usan, como «ya lo anuncia» en sus tareas. Se pueden añadir a mano.
+- **Llamadas**: llamar, nicho a nicho: empresas y números junto a la guía de llamada y
+  la hoja de problemas. Las guías son ficheros JSON en `prospector/guides/`.
+  **El envío de correos está archivado:** redactar y enviar devuelven 410 y la cola
+  automática no arranca, aunque el código y el historial de envíos siguen. Para
+  recuperarlo, pon `EMAIL_OUTREACH_ENABLED=1` en `.env` y vuelve a mostrar las vistas
+  Pendientes y Bloqueadas en `prospector/static/index.html`.
 
-Research runs in the background, one task at a time (`tasks.py`); the pill in the
-tab bar shows it and, clicked, its log. Searches for companies run on their own and
-fill in as each company finishes. Both light and dark themes.
+Las investigaciones corren en segundo plano, una cada vez (`tasks.py`); la pastilla de
+la barra de pestañas la muestra y, al pulsarla, enseña su registro. Las búsquedas de
+empresas van rellenando la lista según termina cada empresa. Hay tema claro y oscuro.
 
 ### Dolores
-
-*(Documentación en español.)*
 
 Un **dolor** es un trabajo concreto que alguien hace a mano en la oficina y que un
 agente podría asumir: qué llega, qué se hace a mano y en qué programa termina. Cada
@@ -156,8 +159,8 @@ muestra el trabajo, y **supuesto** si solo lo supone la investigación. Una cita
 dice cómo les llega el trabajo (un formulario de contacto, «pídanos presupuesto») cuenta
 como suposición: muestra el canal, no el trabajo a mano. Las pruebas de su web y sus
 reseñas siguen a la última lectura, y las de Google se borran a los 30 días, como pide
-Google. La escalera de cada dolor muestra un
-cuadrado por empresa con ese estado, y los dolores se ordenan por lo probados que están.
+Google. La escalera de cada dolor muestra un cuadrado por empresa con ese estado, y los
+dolores se ordenan por lo probados que están.
 
 Cómo se llenan:
 
@@ -179,138 +182,148 @@ Cómo se llenan:
 El código está en `prospector/pain_map.py`; las tablas son `pains`, `evidence` y
 `pain_meta`.
 
-### Website and Google reviews
+### Webs y reseñas de Google
 
-`signals.py` reads a company's home page and up to five of its own pages most
-likely to show how work comes in (contact, orders, quotes, customer area…), and,
-with `GOOGLE_PLACES_API_KEY` in `.env`, its Google Maps place through the Places
-API (New): rating, phone and the up to five reviews Google returns. The model
-picks signals of manual office work, each with a quote checked against the page or
-review, and writes one line to open the call. The place must clearly be the
-company: same website, or a single result with the same name.
+`signals.py` lee la página de inicio de una empresa y hasta cinco páginas suyas que
+más probablemente muestren cómo les llega el trabajo (contacto, pedidos, presupuestos,
+área de clientes…) y, con `GOOGLE_PLACES_API_KEY` en `.env`, su ficha de Google Maps a
+través de Places API (New): valoración, teléfono y las hasta cinco reseñas que devuelve
+Google. El modelo elige señales de trabajo de oficina a mano, cada una con una cita
+comprobada contra la página o la reseña, y escribe una frase para abrir la llamada. La
+ficha tiene que ser claramente la empresa: la misma web, o un único resultado con el
+mismo nombre.
 
-Google's terms allow keeping Places content for at most 30 days: older reviews,
-rating and phone are dropped when read (only the place id stays), and so are the
-signals taken from reviews. Reviews are shown with their author, as Google asks.
-To get a key: Google Cloud console → enable *Places API (New)* → create an API
-key restricted to it.
+Las condiciones de Google permiten guardar el contenido de Places 30 días como mucho:
+al leerlas, las reseñas, la valoración y el teléfono más antiguos se descartan (solo se
+queda el identificador de la ficha), y con ellos las señales sacadas de reseñas. Las
+reseñas se muestran con su autor, como pide Google. Para conseguir una clave: consola
+de Google Cloud → activar *Places API (New)* → crear una clave de API limitada a ella.
 
-## Niche problems
+### Teléfonos
 
-Companies don't publish their problems, so `scripts/niche_pains.py` researches the
-**niche** instead: what its job ads ask people to do by hand, which programs it
-uses, what those programs already do, and what users and the trade press say.
+*Buscar teléfonos* en un nicho (`phones.py`) lee la web de cada empresa sin número y
+guarda el que publica, mejor un fijo que un móvil y nunca uno marcado como fax. Es
+gratis: no usa el modelo. Leer webs y reseñas también guarda el teléfono de la web si
+la empresa no tenía. El número de la propia web se guarda para siempre y sale como
+«✓ en su web». Si no hay, la lista de llamadas muestra el de Google Maps, marcado «de
+Google Maps», mientras dure la lectura (30 días): ese no se guarda como contacto.
+
+## Dolores del sector
+
+Las empresas no publican sus problemas, así que `scripts/niche_pains.py` investiga el
+**nicho**: qué piden hacer a mano sus ofertas de empleo, qué programas usa, qué hacen
+ya esos programas y qué dicen los usuarios y la prensa del sector.
 
 ```bash
-python scripts/niche_pains.py freight                      # 5 new job searches
+python scripts/niche_pains.py freight                      # 5 búsquedas de empleo nuevas
 python scripts/niche_pains.py freight --job-terms 15 --ad-pages 3 --max-ads 200
 python scripts/niche_pains.py freight --term "administrativo aduanas"
-python scripts/niche_pains.py freight --url https://…      # a page you found
-python scripts/niche_pains.py freight --searches 2         # paid Google searches
-python scripts/niche_pains.py freight --max-ads 0          # just redo the sheet
+python scripts/niche_pains.py freight --url https://…      # una página que encontraste
+python scripts/niche_pains.py freight --searches 2         # búsquedas de Google de pago
+python scripts/niche_pains.py freight --max-ads 0          # solo rehacer la hoja
 ```
 
-Every run **adds** to the earlier ones (kept in `pain_runs/`, not in git): it thinks
-up job searches it hasn't done and only pays to read what's new. The sheet goes to
-`prospector/pains/<niche>.json`.
+Cada pasada **suma** a las anteriores (guardadas en `pain_runs/`, fuera de git): piensa
+búsquedas de empleo que aún no ha hecho y solo paga por leer lo nuevo. La hoja va a
+`prospector/pains/<nicho>.json`.
 
-- **Job ads** come from Talent.com and Infoempleo, read directly (robots.txt is
-  respected, one request per second per site), so they cost no searches. InfoJobs
-  and LinkedIn don't allow it; paste what you find there with `--url` only if the
-  page opens, or add a portal in `job_ads.PORTALS`.
-- **Evidence** is worked out by the code: every quote is checked against its page
-  and dropped if it isn't there. Three or more separate sources is "varias fuentes",
-  none is "sin fuentes". A job ad proves the work exists, not that it bothers them.
-  What a vendor says about the sector's problems never counts.
-- **"Ya lo anuncia…"** means a page says a program already does it. No such tag means
-  we don't know, not that the feature is missing: ask.
-- **Cost**: `--max-usd` caps each run. `--searches` is the expensive part, since the
-  proxy bills every Google query the model makes (one broad question cost $1.24).
-  `PROSPECT_READER_MODEL` sets the model that reads the ads.
+- **Las ofertas** salen de Talent.com e Infoempleo, leídas directamente (se respeta
+  robots.txt, una petición por segundo y sitio), así que no gastan búsquedas. InfoJobs
+  y LinkedIn no lo permiten; pega lo que encuentres allí con `--url` solo si la página
+  abre, o añade un portal en `job_ads.PORTALS`.
+- **Las pruebas** las calcula el código: cada cita se comprueba contra su página y se
+  descarta si no está. Tres fuentes distintas o más es «varias fuentes»; ninguna es
+  «sin fuentes». Una oferta prueba que el trabajo existe, no que les moleste. Lo que
+  dice un proveedor sobre los problemas del sector nunca cuenta.
+- **«Ya lo anuncia…»** quiere decir que una página dice que un programa ya lo hace. Que
+  no aparezca no quiere decir que no lo haga, sino que no lo sabemos: pregunta.
+- **Gasto**: `--max-usd` pone tope a cada pasada. `--searches` es lo caro, porque la
+  pasarela cobra cada consulta a Google que hace el modelo (una pregunta amplia costó
+  1,24 $). `PROSPECT_READER_MODEL` elige el modelo que lee las ofertas.
 
-### Job ads in the dashboard
+### Ofertas de empleo en el panel
 
-A niche's *Analizar ofertas* does the job-ads part on its own, for any niche, with
-the spending knobs in the page. It shares `pain_runs/` with the script,
-so what one has read the other doesn't pay for again. Its sheet goes to
-`prospector/jobs/<niche>.json` (`jobs.py`). For each group of tasks from the ads:
+*Analizar ofertas* en un nicho hace por su cuenta la parte de las ofertas, para
+cualquier nicho, con los topes de gasto en la página. Comparte `pain_runs/` con el
+script, así que lo que lee uno el otro no lo vuelve a pagar. Su hoja va a
+`prospector/jobs/<nicho>.json` (`jobs.py`). Para cada grupo de tareas de las ofertas:
 
-- **verdict**: an agent does it (a person reviews), an agent prepares it (a person
-  decides), or it needs a person. Never above what the ads' readers said.
-- **where**: *entre programas* (the work arrives by email, PDF, WhatsApp, another
-  company's portal…) or *dentro del programa* (the data is already in their ERP,
-  where its own AI assistant will get first).
-- **ya lo anuncia…**: only when a page given under "Páginas de los programas"
-  says so, checked quote by quote.
+- **veredicto**: lo hace un agente (una persona revisa), lo prepara un agente (una
+  persona decide) o necesita a una persona. Nunca por encima de lo que dijeron quienes
+  leyeron las ofertas.
+- **dónde**: *entre programas* (el trabajo llega por correo, PDF, WhatsApp, el portal de
+  otra empresa…) o *dentro del programa* (los datos ya están en su ERP, donde llegará
+  antes su propio asistente de IA).
+- **ya lo anuncia…**: solo cuando lo dice una página puesta en «Páginas de los
+  programas», comprobado cita a cita.
 
+## Cómo funciona la búsqueda (y por qué es intercambiable)
 
-## How search works (and why it's swappable)
+`web_search` es una **herramienta del servidor de Anthropic**, no algo que sepa hacer el
+modelo: solo funciona si tu pasarela llega a Anthropic y permite esa función. Hay dos
+opciones, con `SEARCH_BACKEND`:
 
-`web_search` is an **Anthropic server-side tool**, not a model capability — so it
-only works if your endpoint routes to Anthropic and permits the feature. Two
-backends, set via `SEARCH_BACKEND`:
-
-| `SEARCH_BACKEND` | What it does | Use when |
+| `SEARCH_BACKEND` | Qué hace | Cuándo usarla |
 |---|---|---|
-| `gemini` | Gemini + Google Search grounding, over the OpenAI-compatible endpoint. Returns cited sources. | Anthropic's `web_search` is unavailable (default behind a proxy). |
-| `anthropic` | Claude's native `web_search` server tool. | You're on the Anthropic API directly, or a proxy that passes it through. |
+| `gemini` | Gemini con Google Search, por el punto de acceso compatible con OpenAI. Devuelve las fuentes. | Cuando `web_search` de Anthropic no está disponible (lo normal detrás de una pasarela). |
+| `anthropic` | La herramienta `web_search` de Claude. | Con la API de Anthropic directa, o una pasarela que la deje pasar. |
 
-Either way Claude still does all reasoning and scoring — only fact-gathering moves.
+En los dos casos Claude sigue haciendo todo el razonamiento y la puntuación: solo cambia
+quién trae los datos.
 
-**Why the default is `gemini` here:** this LiteLLM instance serves Claude via
-Vertex AI, where a GCP org policy
-(`constraints/vertexai.allowedPartnerModelFeatures`) blocks `web_search` for
-Anthropic *partner* models. Gemini is *first-party* on Vertex, so that policy
-doesn't apply and its grounding works. `check_setup.py` verifies which you have.
+**Por qué aquí es `gemini`:** esta LiteLLM sirve Claude a través de Vertex AI, donde una
+política de la organización de GCP (`constraints/vertexai.allowedPartnerModelFeatures`)
+bloquea `web_search` para los modelos *de socios* como los de Anthropic. Gemini es
+*propio* de Vertex, así que la política no le afecta y su búsqueda funciona.
+`check_setup.py` comprueba cuál tienes.
 
-## Output language
+## Idioma de lo que escribe
 
-Research output (discovery notes, research summaries, and qualification verdicts)
-and the outreach emails are written in the language set by **`OUTPUT_LANGUAGE`** —
-one switch in `prospector/config.py`, overridable per-environment in `.env`:
+Lo que escribe la investigación (notas de descubrimiento, resúmenes y veredictos) y los
+correos van en el idioma de **`OUTPUT_LANGUAGE`**, un solo ajuste en
+`prospector/config.py` que se puede cambiar en `.env`:
 
 ```bash
-OUTPUT_LANGUAGE=spanish   # or: english
+OUTPUT_LANGUAGE=spanish   # o: english
 ```
 
-Flip it and the whole pipeline changes language. English is the model's default
-(no extra prompt); Spanish uses idiomatic business phrasing and addresses the
-reader as *usted*. Company names, URLs, and other proper nouns are kept verbatim.
-**This repo ships set to `spanish`.** The outreach email follows the same default,
-but the dashboard's per-email language toggle still overrides it for a given email.
+Cámbialo y todo el proceso cambia de idioma. El inglés es el idioma por defecto del
+modelo (sin instrucción extra); el español usa un registro de empresa natural y trata
+de *usted*. Los nombres de empresa, las direcciones web y otros nombres propios se
+dejan tal cual. **Este repositorio viene en `spanish`.** El correo sigue el mismo ajuste,
+aunque el selector de idioma de cada correo en el panel manda para ese correo.
 
-Only *new* runs are affected — prospects already stored keep the language they
-were generated in.
+Solo afecta a las investigaciones *nuevas*: las empresas ya guardadas mantienen el
+idioma en que se escribieron.
 
-## Avoiding duplicate work
+## Sin trabajo repetido
 
-**Discovery** never re-researches a company you already have. Before spending on
-research, a discovery run drops candidates that match an existing prospect by
-**company name or website domain** (case- and URL-insensitive), plus repeats
-within the same batch. A company whose research previously *failed* stays
-eligible, so a transient error can be retried rather than skipped forever.
+**Descubrir** nunca vuelve a investigar una empresa que ya tienes. Antes de gastar,
+descarta las candidatas que coinciden con una empresa guardada por **nombre o dominio
+web** (sin importar mayúsculas ni la forma de la dirección), y las repetidas dentro de
+la misma tanda. Una empresa cuya investigación *falló* sigue disponible, para que un
+error pasajero se pueda reintentar.
 
-The **Research companies** subtab is the deliberate exception: it never filters, so
-you can re-research a company on demand. A re-run keeps the earlier record and
-adds the fresh one as a new run group — nothing is deleted, so you can compare or
-clean up the old one yourself.
+*Investigar empresas concretas* es la excepción a propósito: nunca filtra, para que
+puedas volver a investigar una empresa cuando quieras. Volver a investigar guarda la
+ficha anterior y añade la nueva como otra tanda: no se borra nada, así que puedes
+compararlas o limpiar la vieja tú.
 
-Because of that dedup, a repeated discovery on the same niche would otherwise
-return nothing new. Discovery instead **keeps trying**: it re-asks the model with
-a growing "we already have these — find different ones" list until it collects the
-number of fresh companies you asked for, or the niche is genuinely exhausted — so
-re-running a search surfaces *new* prospects instead of an empty result. The knobs
-(`MAX_DISCOVERY_ATTEMPTS`, `DISCOVERY_OVERSHOOT`, `MAX_EXCLUDE_HINTS`) sit at the
-top of `prospector/service.py`.
+Por ese filtro, repetir el descubrimiento en el mismo nicho no devolvería nada nuevo.
+Por eso descubrir **sigue intentándolo**: vuelve a preguntar al modelo con una lista
+creciente de «ya tenemos estas, busca otras» hasta reunir las empresas nuevas que
+pediste o agotar de verdad el nicho. Los ajustes (`MAX_DISCOVERY_ATTEMPTS`,
+`DISCOVERY_OVERSHOOT`, `MAX_EXCLUDE_HINTS`) están al principio de
+`prospector/service.py`.
 
-The unattended `scripts/populate.py` cron driver uses the same dedup, so it only
-ever researches companies new to the database.
+`scripts/populate.py`, el que corre solo con cron, usa el mismo filtro, así que solo
+investiga empresas que no están en la base.
 
-## Tune your targeting
+## Ajustar a quién buscas
 
-Edit **`prospector/icp.py`** — that one file describes who you are and what a
-good-fit client looks like. The qualifier reads it verbatim; the sharper it is,
-the better the scores. No other code needs to change.
+Edita **`prospector/icp.py`**: ese fichero describe quién eres y cómo es un cliente que
+encaja. La calificación lo lee tal cual; cuanto más preciso, mejores puntuaciones. No
+hay que cambiar nada más.
 
 ## Tests
 
@@ -319,97 +332,96 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-The suite covers persistence, the service/orchestration layer, the HTTP API, and
-the JSON-parsing helpers. It never hits the model or the network: each test runs
-against a throwaway SQLite file, and the agent's model calls are stubbed — so the
-tests are fast and free to run.
+Cubren la base de datos, la capa de servicio, la API HTTP, los dolores y las funciones
+que leen JSON. Nunca llaman al modelo ni a la red: cada test usa un fichero SQLite
+desechable y las llamadas al modelo están simuladas, así que son rápidos y gratis.
 
-## Project layout
+## Estructura
 
-The code lives in a `prospector/` package; entry points sit at the project root.
+El código vive en el paquete `prospector/`; los puntos de entrada, en la raíz.
 
-| Path | What it does |
-|------|--------------|
-| `prospector/icp.py`     | Your Ideal Customer Profile — **edit this to change targeting**. |
-| `prospector/config.py`  | Client + model setup; switches between Anthropic and LiteLLM. |
-| `prospector/search.py`  | Grounded web search; swappable backend (Gemini / Anthropic). |
-| `prospector/agent.py`   | Core: `discover_candidates()`, `research_company()`, `qualify_company()`, `run_prospect()`. |
-| `prospector/pains.py`, `job_ads.py`, `webpages.py` | [Niche problems](#niche-problems): job ads, software pages and the sheet built from them. |
-| `prospector/niches.py`, `jobs.py`, `software.py`, `signals.py` | The dashboard's entities: niche coverage, job ads, software, website and review signals. |
-| `prospector/pain_map.py` | [Dolores](#dolores): each niche's pains, their evidence and call outcomes. |
-| `prospector/tasks.py`   | The one background research task the dashboard runs at a time. |
-| `prospector/db.py`      | SQLite persistence (`prospector.db`): prospects + runs. |
-| `prospector/gmailer.py` | Gmail send + reply detection for the Outreach tab. See [docs/gmail-setup.md](docs/gmail-setup.md). |
-| `prospector/service.py` | Bridges the agent and the database; shared by the CLI and the web server. |
-| `prospector/server.py`  | FastAPI backend + dashboard (`prospector/static/index.html`). |
-| `run_server.py`         | Web entry: launches the dashboard server. |
-| `scripts/check_setup.py`   | Diagnostic: what your endpoint serves and supports. **Run first.** |
-| `scripts/niche_pains.py`   | Research a niche's problems, adding to earlier runs. |
-| `scripts/gmail_auth.py`    | One-time Gmail authorization for the Outreach tab. |
-| `scripts/import_results.py`| Backfill the database from an existing `results.json`. |
+| Ruta | Qué hace |
+|------|----------|
+| `prospector/icp.py`     | Tu perfil de cliente ideal: **edítalo para cambiar a quién buscas**. |
+| `prospector/config.py`  | Cliente y modelos; cambia entre Anthropic y LiteLLM. |
+| `prospector/search.py`  | Búsqueda web con fuentes; intercambiable (Gemini / Anthropic). |
+| `prospector/agent.py`   | El núcleo: `discover_candidates()`, `research_company()`, `qualify_company()`, `run_prospect()`. |
+| `prospector/pains.py`, `job_ads.py`, `webpages.py` | [Dolores del sector](#dolores-del-sector): ofertas, páginas de programas y la hoja hecha con ellas. |
+| `prospector/niches.py`, `jobs.py`, `software.py`, `signals.py`, `phones.py` | Las entidades del panel: cobertura de nichos, ofertas, software, señales de webs y reseñas, teléfonos. |
+| `prospector/pain_map.py` | [Dolores](#dolores): los dolores de cada nicho, sus pruebas y lo que contestan en las llamadas. |
+| `prospector/calls.py`   | La vista de Llamadas y las guías de cada nicho. |
+| `prospector/tasks.py`   | La única investigación en segundo plano que corre el panel a la vez. |
+| `prospector/db.py`      | La base SQLite (`prospector.db`): empresas, tandas, dolores y pruebas. |
+| `prospector/gmailer.py` | Envío por Gmail y detección de respuestas (archivado). Ver [docs/gmail-setup.md](docs/gmail-setup.md). |
+| `prospector/service.py` | Une el agente y la base; lo comparten los scripts y el servidor web. |
+| `prospector/server.py`  | El servidor FastAPI y el panel (`prospector/static/index.html`). |
+| `run_server.py`         | Arranca el panel. |
+| `scripts/check_setup.py`   | Diagnóstico: qué sirve y qué permite tu pasarela. **Ejecútalo primero.** |
+| `scripts/niche_pains.py`   | Investiga los dolores de un nicho, sumando a las pasadas anteriores. |
+| `scripts/gmail_auth.py`    | Autorización de Gmail, una sola vez. |
+| `scripts/import_results.py`| Pasa a la base un `results.json` antiguo. |
 
-## Troubleshooting
+## Problemas frecuentes
 
-*(En español.)* **La pasarela devuelve 302 «Please authenticate via the warp client».**
-La pasarela `aigate.i2cat.net` está detrás de Cloudflare Access: con WARP conectado
-hace falta además una sesión de Access vigente. Ejecuta `warp-cli debug access-reauth`
-e inicia sesión en la página que se abre. La dirección antigua
-(`http://192.168.132.144:4000`) ya no acepta conexiones.
+**La pasarela devuelve 302 «Please authenticate via the warp client».** La pasarela
+`aigate.i2cat.net` está detrás de Cloudflare Access: con WARP conectado hace falta
+además una sesión de Access vigente. Ejecuta `warp-cli debug access-reauth` e inicia
+sesión en la página que se abre. La dirección antigua (`http://192.168.132.144:4000`)
+ya no acepta conexiones.
 
+**«Your credit balance is too low»**: la clave funciona, pero la cuenta necesita
+créditos. Añádelos en console.anthropic.com → Plans & Billing, o apunta
+`ANTHROPIC_BASE_URL` a LiteLLM.
 
-**"Your credit balance is too low"** — the API key works, but the account needs
-credits. Add them at console.anthropic.com → Plans & Billing, or point
-`ANTHROPIC_BASE_URL` at LiteLLM instead.
+**LiteLLM: «Invalid proxy server token passed»**: estás mandando una clave de
+Anthropic. LiteLLM quiere su propia *clave virtual* (en su interfaz, o con
+`POST /key/generate`).
 
-**LiteLLM: "Invalid proxy server token passed"** — you're sending an Anthropic
-key. LiteLLM wants its own *virtual key* (LiteLLM UI, or `POST /key/generate`).
+**LiteLLM: `NotFoundError` / modelo desconocido**: LiteLLM nombra los modelos según su
+configuración, que puede no coincidir con los nombres públicos de Anthropic. Ejecuta
+`check_setup.py` para ver cuáles sirve y pon `PROSPECT_MODEL` en `.env`.
 
-**LiteLLM: `NotFoundError` / unknown model** — LiteLLM names models per its own
-config, which may not match Anthropic's public IDs. Run `check_setup.py` to list
-what it serves, then set `PROSPECT_MODEL` in `.env`.
+**`web_search` rechazada / «Organization Policy constraint ... allowedPartnerModelFeatures»**:
+tu organización de GCP bloquea la función para los modelos de Anthropic en Vertex. O un
+administrador de GCP permite `publishers/anthropic/models/<modelo>:web_search`, o pones
+`SEARCH_BACKEND=gemini` (lo que hace este proyecto por defecto).
 
-**`web_search` rejected / "Organization Policy constraint ... allowedPartnerModelFeatures"**
-— your GCP org blocks the feature for Anthropic partner models on Vertex. Either
-have a GCP admin allow `publishers/anthropic/models/<model>:web_search`, or just
-set `SEARCH_BACKEND=gemini` (what this project does by default).
+**La búsqueda no devuelve fuentes o parece contestar de memoria**: buscar lo decide el
+modelo, y puede saltárselo si cree que ya sabe la respuesta. Las instrucciones de
+investigación le obligan a buscar. Si `check_setup.py` dice «cited no sources»,
+comprueba que tu pasarela deja pasar `web_search_options` a Vertex. Con aigate, las
+fuentes llegan en `vertex_ai_grounding_metadata`, y `search.py` ya las lee de ahí.
 
-**Search returns no sources / seems to answer from memory** — grounding is the
-model's own choice; it may skip searching for questions it thinks it knows. The
-research prompts force a search. If `check_setup.py` reports "cited no sources",
-confirm your proxy passes `web_search_options` through to Vertex.
+**La salida estructurada se «ignora en silencio»**: es lo esperado por esta ruta:
+LiteLLM/Vertex acepta `output_config.format` y devuelve texto igualmente. `agent.py` lo
+detecta con `config.use_native_structured_output()` y pasa a pedir JSON en las
+instrucciones, leyéndolo con cuidado. Puedes forzar un modo con
+`STRUCTURED_OUTPUT=native|prompted`.
 
-**Structured outputs "silently ignored"** — expected on this route: LiteLLM/Vertex
-accepts `output_config.format` and returns prose anyway. `agent.py` detects this
-via `config.use_native_structured_output()` and falls back to prompted JSON with
-defensive parsing. Force either mode with `STRUCTURED_OUTPUT=native|prompted`.
-
-**TLS / `CERTIFICATE_VERIFY_FAILED`** — some networks (corporate/VPN) intercept
-TLS. `curl` works because it trusts the system CA store; Python doesn't, because
-the SDK verifies against `certifi`'s bundle. `config.make_client()` auto-points at
-the system bundle, but if you call the agent directly from your own script:
+**TLS / `CERTIFICATE_VERIFY_FAILED`**: algunas redes (de empresa o VPN) interceptan el
+TLS. `curl` funciona porque confía en los certificados del sistema; Python no, porque
+el SDK comprueba contra el paquete de `certifi`. `config.make_client()` ya apunta a los
+del sistema, pero si llamas al agente desde un script tuyo:
 
 ```bash
 export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
 ```
 
-Never "fix" this by disabling verification — this keeps verification on, just
-against the trust store that already has the proxy's CA.
+Nunca lo «arregles» desactivando la verificación: así se sigue verificando, solo que
+contra los certificados que ya incluyen el de la pasarela.
 
-## Cost
+## Gasto
 
-Each prospect is ~2 Claude calls (research + qualify) plus web searches. Opus 4.8
-is $5/$25 per million tokens; expect a few cents per prospect. To cut cost, swap
-`MODEL` in `agent.py` to `claude-sonnet-5` ($3/$15) — quality stays strong for
-this task.
+Investigar y calificar una empresa son unas 2 llamadas a Claude más búsquedas web, y
+cada consulta a Google que hace Gemini a través de la pasarela cuesta unos 0,035 $.
+Cada investigación del panel tiene su tope de gasto y escribe en su registro lo que ha
+gastado. La pasarela devuelve el coste de cada llamada (`x-litellm-response-cost`), y
+`pains.CostMeter` lo suma.
 
-## Ideas to extend
+## Ideas para ampliar
 
-- **CRM push**: write tier-A results to a Google Sheet, Airtable, or HubSpot.
-- **Alerting**: notify (email/Slack) when an unattended `populate.py` run lands a
-  tier-A prospect.
-- **More languages**: `OUTPUT_LANGUAGE` currently knows English and Spanish — the
-  map in `prospector/config.py` is the only thing to extend.
-
-*(Outreach drafting, contact-finding, Gmail send + reply tracking, and dedup are
-already built in — see above.)*
-```
+- **Mandar a un CRM**: escribir las empresas A en una hoja de Google, Airtable o HubSpot.
+- **Avisos**: avisar (por correo o Slack) cuando una pasada de `populate.py` encuentre
+  una empresa A.
+- **Más idiomas**: `OUTPUT_LANGUAGE` conoce inglés y español; solo hay que ampliar el
+  mapa de `prospector/config.py`.
