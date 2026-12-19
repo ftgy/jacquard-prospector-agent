@@ -25,7 +25,7 @@ from urllib.parse import urljoin, urlparse
 import anthropic
 import httpx
 
-from . import db, pains
+from . import db, pains, phones
 from .agent import _output_language_note, _structure
 from .config import get_reader_model, load_env
 from .quotes import plain, quoted_in
@@ -240,6 +240,8 @@ def read_companies(ids: list[int], make_client, max_usd: float = 1.0, reviews: b
                 log(f"{p['company']}: sin web legible ni ficha en Google Maps.")
                 continue
             found = extract(client, p["company"], pages, (spot or {}).get("reviews", []))
+            if (phone := phones.from_pages(pages)) and phones.store(pid, phone):
+                log(f"{p['company']}: teléfono en su web, {phone}")
             db.set_signals(pid, {"signals": found["signals"], "opening": found["opening"],
                                  "pages": [x["url"] for x in pages], "place": spot,
                                  "read": date.today().isoformat()})

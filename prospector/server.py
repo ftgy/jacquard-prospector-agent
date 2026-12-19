@@ -765,6 +765,19 @@ def api_companies_signals(req: SignalsRequest):
     return _start_task("signals", f"Web y reseñas · {label}", work, {"companies": ids})
 
 
+class PhonesRequest(BaseModel):
+    ids: list[int] = Field(min_length=1, max_length=500)
+
+
+@app.post("/api/companies/phones")
+def api_companies_phones(req: PhonesRequest):
+    """Look for the phone of these companies on their own websites. Free: no model."""
+    from . import phones
+    ids = list(dict.fromkeys(req.ids))
+    return _start_task("phones", f"Teléfonos en sus webs · {len(ids)} empresas",
+                       lambda log: phones.find(ids, log), {"companies": ids})
+
+
 def _niches_of(ids: list[int]) -> list[dict]:
     found = {}
     for pid in ids:

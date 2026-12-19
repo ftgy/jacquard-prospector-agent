@@ -92,13 +92,6 @@
   .stat .v { font-size: 26px; font-weight: 650; letter-spacing: -.02em; margin-top: 3px;
              font-variant-numeric: tabular-nums; }
   .stat .v small { font-size: 13px; color: var(--muted); font-weight: 500; }
-  .stat.tierA .v { color: var(--tier-a); } .stat.tierB .v { color: var(--tier-b); }
-  .stat.tierC .v { color: var(--tier-c); } .stat.tierD .v { color: var(--tier-d); }
-  .stat.dist { display: flex; flex-direction: column; justify-content: center; }
-  .distbar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; margin-top: 8px;
-             background: var(--surface-2); gap: 2px; }
-  .distbar .sA { background: var(--tier-a); } .distbar .sB { background: var(--tier-b); }
-  .distbar .sC { background: var(--tier-c); } .distbar .sD { background: var(--tier-d); }
 
   /* panel + forms */
   .panel { background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px;
@@ -129,46 +122,14 @@
   .niche-chip .txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .nf-note { font-size: 12px; color: var(--muted); font-family: var(--mono); width: 100%; }
 
-  /* filters */
-  .filters { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
   .chip { border: 1px solid var(--hairline); background: var(--surface); color: var(--ink-2);
           border-radius: 999px; padding: 5px 13px; cursor: pointer; font-size: 13px;
           display: inline-flex; align-items: center; gap: 7px; }
   .chip:hover { border-color: var(--accent); }
   .chip.on { background: var(--ink); color: var(--surface); border-color: var(--ink); }
   .chip .swatch { width: 8px; height: 8px; border-radius: 50%; }
-  .filters .grow { flex: 1; }
-  .filters .slider { display: flex; align-items: center; gap: 9px; font-size: 12px; color: var(--muted); }
-  .filters input[type=range] { accent-color: var(--accent); }
-  #search { min-width: 180px; }
 
-  /* result groups */
-  .group { background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px;
-           overflow: hidden; margin-bottom: 16px; box-shadow: var(--shadow); }
-  .group-head { display: flex; align-items: center; gap: 12px; padding: 13px 16px;
-                border-bottom: 1px solid var(--hairline); flex-wrap: wrap; }
-  .group.collapsed .group-head { border-bottom: 0; }
-  .group.collapsed .group-body { display: none; }
-  .group-toggle { background: none; border: 0; color: var(--muted); cursor: pointer;
-                  font-size: 13px; padding: 0 2px; transition: transform .15s; }
-  .group.collapsed .group-toggle { transform: rotate(-90deg); }
-  .kind-badge { font-family: var(--mono); font-size: 10px; text-transform: uppercase;
-                letter-spacing: .05em; padding: 3px 8px; border-radius: 6px;
-                background: color-mix(in srgb, var(--accent) 14%, var(--surface));
-                color: var(--accent-ink); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); }
-  .kind-badge.imported { background: var(--surface-2); color: var(--muted); border-color: var(--hairline); }
-  .group-query { font-weight: 650; letter-spacing: -.01em; font-size: 15px; }
-  .group-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: auto; }
-  .group-del { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 14px;
-               line-height: 1; padding: 4px 7px; border-radius: 6px; }
-  .group-del:hover { color: var(--tier-d); background: color-mix(in srgb, var(--tier-d) 12%, transparent); }
-  .group-prog { flex-basis: 100%; height: 6px; background: var(--surface-2); border-radius: 4px;
-                overflow: hidden; border: 1px solid var(--hairline-2); }
-  .group-prog i { display: block; height: 100%; background: var(--accent); transition: width .4s ease; }
-  .group-note { padding: 18px 16px; color: var(--muted); font-size: 13px; }
-  .group-note.err { color: var(--tier-d); font-family: var(--mono); font-size: 12.5px; }
-  .cat-name { cursor: pointer; }
-  .cat-name:hover { color: var(--accent-ink); text-decoration: underline dotted; text-underline-offset: 3px; }
+  #search { min-width: 180px; }
 
   /* the searches that fed a niche category */
   .cat-runs { display: flex; flex-wrap: wrap; gap: 7px; padding: 12px 16px;
@@ -413,13 +374,7 @@
   .draft-prog.on { color: var(--accent-ink); }
   .oblocked .orecent > li:hover { background: var(--surface-2); }
 
-  /* "To contact" star, first column of every prospect table. */
   td.mark { width: 1%; padding-right: 0; }
-  .star { background: none; border: 0; cursor: pointer; font-size: 17px; line-height: 1;
-    color: var(--muted); opacity: .45; padding: 4px; border-radius: 6px; }
-  tbody tr:hover .star, .star:focus-visible { opacity: 1; }
-  .star:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
-  .star.on { color: var(--accent); opacity: 1; }
 
   /* Outreach history timeline in the detail drawer. */
   .email-autosave { font-family: var(--mono); font-size: 11px; color: var(--muted); min-height: 16px; margin-top: 4px; }
@@ -496,7 +451,6 @@
     vertical-align: baseline; }
 
   /* calls: companies beside the niche's call guide */
-  .star { display: none; }
   .calls-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
   .calls-bar label { font-size: 12px; color: var(--muted); }
   .calls-bar select { font: inherit; color: var(--ink); background: var(--surface);
@@ -562,10 +516,7 @@
   .ent .knobs { display: grid; grid-template-columns: 1fr auto; gap: 8px 10px; align-items: center;
     font-size: 13px; color: var(--ink-2); margin-bottom: 10px; }
   .ent .knobs input[type=number] { width: 84px; }
-  .ent .knobs-text label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 3px; }
-  .ent .knobs-text textarea { width: 100%; min-height: 58px; resize: vertical; font: inherit; font-size: 13px;
-    color: var(--ink); background: var(--surface-2); border: 1px solid var(--hairline); border-radius: 8px; padding: 7px 10px; }
-  .ent .run-btn { width: 100%; margin-top: 12px; justify-content: center; }
+
   .ent .jlog { font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); white-space: pre-wrap;
     overflow-wrap: anywhere; margin: 10px 0 0; max-height: 220px; overflow: auto; }
   .ent .jlog:empty { display: none; }
@@ -807,8 +758,7 @@
 
   @media (max-width: 780px) {
     .stats { grid-template-columns: 1fr 1fr; }
-    .stat.dist { grid-column: 1 / -1; }
-    .group-meta { margin-left: 0; }
+
   }
   @media (max-width: 520px) {
     .tabs button { padding: 10px 9px; }
@@ -1309,6 +1259,7 @@ function phoneCell(c){
   if (c.phone && isMobilePhone(c.phone)) tags.appendChild(el("span", "ctag stop", "móvil · no llamar"));
   if (c.phone_status === "confirmed") tags.appendChild(el("span", "ctag ok", "✓ en su web"));
   if (c.phone_status === "unconfirmed") tags.appendChild(el("span", "ctag warn", "sin confirmar"));
+  if (c.phone_status === "google") tags.appendChild(el("span", "ctag warn", "de Google Maps"));
   if (c.emailed) tags.appendChild(el("span", "ctag", "correo enviado"));
   if (c.hiring) tags.appendChild(el("span", "ctag ok", "contratando"));
   if (tags.children.length) cell.appendChild(tags);
@@ -1979,7 +1930,7 @@ function renderNiche(d, sub){
   const actions = el("div", "actions"), form = el("div", "panel rform");
   form.hidden = true;
   const ACTIONS = [["companies", "Buscar más empresas"], ["signals", "Leer webs y reseñas"],
-                   ["jobs", "Analizar ofertas"], ["problems", "Buscar dolores del sector"]];
+                   ["phones", "Buscar teléfonos"], ["jobs", "Analizar ofertas"], ["problems", "Buscar dolores del sector"]];
   for (const [k, label] of ACTIONS){
     const b = el("button", "icon-btn", label);
     b.setAttribute("aria-expanded", String(niche.form === k));
@@ -2095,6 +2046,18 @@ const NICHE_FORMS = {
       const ids = ($("#f-which").value === "good" ? good : unread).map(c => c.id);
       if (!ids.length) return toast("No hay empresas que leer.");
       startTask("/api/companies/signals", { ids, reviews: $("#f-rev").checked, max_usd: num("f-usd", 1) }, e.target);
+    };
+    return f;
+  },
+  phones(d){
+    const missing = d.companies.filter(c => ["A", "B", "C"].includes(c.tier) && !c.error && !c.phone);
+    const f = el("div");
+    f.innerHTML = `<h2>Buscar teléfonos en sus webs</h2>
+      <div class="go"><button class="icon-btn primary" id="f-go">▶ Buscar (${missing.length})</button>
+      <span class="run-hint">Lee la web de cada empresa sin número y guarda el que publica, mejor un fijo que un móvil. Gratis: no usa la IA. Si no aparece, la lista de llamadas muestra el de Google Maps mientras dure la lectura (30 días).</span></div>`;
+    f.querySelector("#f-go").onclick = e => {
+      if (!missing.length) return toast("Todas tienen número.");
+      startTask("/api/companies/phones", { ids: missing.map(c => c.id) }, e.target);
     };
     return f;
   },

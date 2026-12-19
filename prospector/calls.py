@@ -81,6 +81,16 @@ def niches() -> list[dict]:
                                        -n["with_phone"], n["name"]))
 
 
+def _google_phone(c: dict) -> dict:
+    """A company with no number of its own shows Google Maps' while its signals are
+    fresh: Google's terms let us keep it 30 days, so it's never stored as a contact."""
+    if c["phone"]:
+        return c
+    from . import signals
+    spot = (signals.load(c["id"]) or {}).get("place") or {}
+    return {**c, "phone": spot["phone"], "phone_status": "google"} if spot.get("phone") else c
+
+
 def niche_detail(category_id: int) -> dict | None:
     """One niche's companies and call guide, or None if the category is unknown."""
     if category_id == UNFILED_ID:
@@ -93,7 +103,7 @@ def niche_detail(category_id: int) -> dict | None:
     ads = {h["company_id"]: h for h in (pains["jobs"]["hiring"] if pains else []) if h["company_id"]}
     from . import pain_map
     lines = pain_map.call_lines(category)
-    companies = [{**c, "hiring": ads.get(c["id"]), "top_pain": lines.get(c["id"])}
+    companies = [_google_phone({**c, "hiring": ads.get(c["id"]), "top_pain": lines.get(c["id"])})
                  for c in db.call_list(category_id)]
     return {"category": category, "companies": companies,
             "guide": load_guide(category["slug"]), "pains": pains}

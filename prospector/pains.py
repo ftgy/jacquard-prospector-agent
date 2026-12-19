@@ -40,7 +40,7 @@ from .agent import _output_language_note, _structure
 from .config import ROOT, get_reader_model
 from .quotes import mentions, plain, quoted_in
 from .search import grounded_search
-from .webpages import read_page
+from .webpages import is_redirector, read_page
 
 RUNS = ROOT / "pain_runs"
 
@@ -198,7 +198,8 @@ def read_pages(hunts: list[dict], urls: list[str], have: list[dict]) -> list[dic
     point to."""
     wanted = [(u, "enlace añadido a mano") for u in urls]
     wanted += [(s["url"], h["kind"]) for h in hunts for s in h["sources"] if s.get("url")]
-    pages = list(have)
+    # Search sources once failed on the redirector's robots.txt: read them again.
+    pages = [p for p in have if p["text"] or not is_redirector(p["url"])]
     asked = {p["asked"] for p in pages}
     final = {p["url"] for p in pages}
     for url, kind in wanted:

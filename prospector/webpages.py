@@ -98,6 +98,15 @@ def _decode(body: bytes, header: str) -> str:
     return body.decode("cp1252", "replace")
 
 
+def is_redirector(url: str) -> bool:
+    """A Google search source: a link that only redirects to the real page. Its
+    robots.txt keeps crawlers out of the redirector, not out of the page it points
+    to, so it's followed like a click and the page's own robots.txt applies."""
+    parts = urlparse(url)
+    return parts.hostname == "vertexaisearch.cloud.google.com" and \
+        parts.path.startswith("/grounding-api-redirect/")
+
+
 def fetch(url: str) -> dict:
     """{url, html, error}: the final address after redirects and its markup."""
     def failed(why):
@@ -108,7 +117,7 @@ def fetch(url: str) -> dict:
             for _ in range(6):
                 if not is_public(url):
                     return failed("dirección no permitida")
-                if not _allowed(web, url):
+                if not is_redirector(url) and not _allowed(web, url):
                     return failed("la web no permite leerla (robots.txt)")
                 _wait_turn(urlparse(url).netloc)
                 with web.stream("GET", url) as r:

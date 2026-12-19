@@ -228,3 +228,20 @@ def test_website_and_review_evidence_follows_the_current_signals(niche, monkeypa
     sig["signals"] = []                        # read again, or the review is past 30 days
     pain_map.collect(cat)
     assert not any(e["kind"] == "review" for e in pain_map._pending(cat["id"], 50))
+
+
+def test_phone_from_the_company_website():
+    from prospector import phones
+    assert phones.from_pages([{"text": "Tel. 93 412 55 66 · Fax: 93 412 55 67"}]) == "93 412 55 66"
+    assert phones.from_pages([{"text": "Móvil 600 123 456 · oficina +34 961.234.567"}]) == "961 23 45 67"
+    assert phones.from_pages([{"text": "CP 08001, CIF B12345678"}]) is None
+
+
+def test_search_sources_are_read_through_googles_redirector(monkeypatch):
+    from prospector import pains, webpages
+    link = "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AbC"
+    assert webpages.is_redirector(link) and not webpages.is_redirector("https://a3.es/x")
+    failed = {"url": link, "asked": link, "text": "", "error": "robots.txt", "kind": "software"}
+    monkeypatch.setattr(pains, "read_page", lambda u: {"url": "https://a3.es/x", "text": "hola", "error": None})
+    got = pains.read_pages([{"kind": "software", "sources": [{"url": link}]}], [], [failed])
+    assert [p["url"] for p in got] == ["https://a3.es/x"]
